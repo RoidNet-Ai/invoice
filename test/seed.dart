@@ -59,6 +59,110 @@ AppState seedState({bool arabic = false}) {
           createdAt: '2026-11-01',
         );
 
+  final extraClients = arabic
+      ? const [
+          Client(
+              id: 'c2',
+              name: 'سارة المنصوري',
+              company: 'استوديو النخبة للتصميم',
+              email: 'sara@nokhba.sa',
+              phone: '+966 54 222 3344',
+              address: 'الرياض، حي الياسمين',
+              createdAt: '2026-10-12'),
+          Client(
+              id: 'c3',
+              name: 'عبدالله الشمري',
+              company: 'شركة البناء الحديث',
+              email: 'abdullah@modernbuild.sa',
+              phone: '+966 56 777 8899',
+              address: 'الدمام، حي الشاطئ',
+              createdAt: '2026-09-03'),
+          Client(
+              id: 'c4',
+              name: 'نورة القحطاني',
+              company: 'متجر أناقة',
+              email: 'noura@anaqa.store',
+              phone: '+966 55 444 1122',
+              address: 'جدة، حي السلامة',
+              createdAt: '2026-11-10'),
+          Client(
+              id: 'c5',
+              name: 'فهد العتيبي',
+              company: 'مؤسسة الأفق للتجارة',
+              email: 'fahad@ofoq.trade',
+              phone: '+966 53 888 2211',
+              address: 'الرياض، طريق الملك فهد',
+              createdAt: '2026-08-21'),
+          Client(
+              id: 'c6',
+              name: 'ريم الدوسري',
+              company: 'مقهى ريف',
+              email: 'reem@reef.cafe',
+              phone: '+966 50 333 9988',
+              address: 'الخبر، حي العقربية',
+              createdAt: '2026-07-15'),
+          Client(
+              id: 'c7',
+              name: 'ماجد الحربي',
+              company: 'ورشة الإتقان',
+              email: 'majed@itqan.work',
+              phone: '+966 59 111 6655',
+              address: 'جدة، حي الروضة',
+              createdAt: '2026-06-02'),
+
+        ]
+      : const [
+          Client(
+              id: 'c2',
+              name: 'Sara Al-Mansouri',
+              company: 'Nokhba Design Studio',
+              email: 'sara@nokhba.sa',
+              phone: '+966 54 222 3344',
+              address: 'Riyadh, Al Yasmin',
+              createdAt: '2026-10-12'),
+          Client(
+              id: 'c3',
+              name: 'Abdullah Al-Shammari',
+              company: 'Modern Build Co.',
+              email: 'abdullah@modernbuild.sa',
+              phone: '+966 56 777 8899',
+              address: 'Dammam, Al Shati',
+              createdAt: '2026-09-03'),
+          Client(
+              id: 'c4',
+              name: 'Noura Al-Qahtani',
+              company: 'Anaqa Store',
+              email: 'noura@anaqa.store',
+              phone: '+966 55 444 1122',
+              address: 'Jeddah, Al Salama',
+              createdAt: '2026-11-10'),
+          Client(
+              id: 'c5',
+              name: 'Fahad Al-Otaibi',
+              company: 'Ofoq Trading Est.',
+              email: 'fahad@ofoq.trade',
+              phone: '+966 53 888 2211',
+              address: 'Riyadh, King Fahd Rd',
+              createdAt: '2026-08-21'),
+          Client(
+              id: 'c6',
+              name: 'Reem Al-Dossari',
+              company: 'Reef Cafe',
+              email: 'reem@reef.cafe',
+              phone: '+966 50 333 9988',
+              address: 'Khobar, Al Aqrabiyah',
+              createdAt: '2026-07-15'),
+          Client(
+              id: 'c7',
+              name: 'Majed Al-Harbi',
+              company: 'Itqan Workshop',
+              email: 'majed@itqan.work',
+              phone: '+966 59 111 6655',
+              address: 'Jeddah, Al Rawdah',
+              createdAt: '2026-06-02'),
+
+        ];
+
   final items = arabic
       ? const [
           CatalogItem(
@@ -191,11 +295,65 @@ AppState seedState({bool arabic = false}) {
     updatedAt: '2026-11-15',
   );
 
+  final invoice2 = InvoiceDocument(
+    id: 'd4',
+    type: DocType.invoice,
+    number: 'INV-0002',
+    clientId: 'c2',
+    clientName: extraClients[0].name,
+    clientCompany: extraClients[0].company,
+    issueDate: '2026-11-08',
+    dueDate: '2026-11-22',
+    currency: 'SAR',
+    items: lineItems.take(2).toList(),
+    taxRate: 15,
+    amountPaid: 0,
+    status: DocStatus.sent,
+    createdAt: '2026-11-08',
+    updatedAt: '2026-11-08',
+  );
+
+  final estimate2 = InvoiceDocument(
+    id: 'd5',
+    type: DocType.estimate,
+    number: 'EST-0001',
+    clientId: 'c3',
+    clientName: extraClients[1].name,
+    clientCompany: extraClients[1].company,
+    issueDate: '2026-11-05',
+    dueDate: '2026-12-05',
+    currency: 'SAR',
+    items: lineItems.take(3).toList(),
+    taxRate: 15,
+    status: DocStatus.accepted,
+    linkedDocId: 'd1',
+    createdAt: '2026-11-05',
+    updatedAt: '2026-11-12',
+  );
+
+  final invoice3 = InvoiceDocument(
+    id: 'd6',
+    type: DocType.invoice,
+    number: 'INV-0001',
+    clientId: 'c4',
+    clientName: extraClients[2].name,
+    clientCompany: extraClients[2].company,
+    issueDate: '2026-10-28',
+    dueDate: '2026-11-11',
+    currency: 'SAR',
+    items: lineItems.take(1).toList(),
+    taxRate: 15,
+    amountPaid: 5175,
+    status: DocStatus.paid,
+    createdAt: '2026-10-28',
+    updatedAt: '2026-11-09',
+  );
+
   return AppState(
     business: business,
-    clients: [client],
+    clients: [client, ...extraClients],
     catalog: items,
-    documents: [invoice, estimate, receipt],
+    documents: [invoice, estimate, receipt, invoice2, estimate2, invoice3],
     localeCode: arabic ? 'ar' : 'en',
     onboardingDone: true,
   );

@@ -157,6 +157,7 @@ class Strings {
       'noClientsYet': 'No clients yet',
       'noClientsBody': 'Save clients once and invoice them in two taps.',
       'clientInvoices': '{count} documents · {total}',
+      'clientInvoicesOne': '{count} document · {total}',
       'clientRequired': 'A name or company is required.',
       'deleteClientTitle': 'Delete client?',
       'deleteClientBody':
@@ -451,6 +452,8 @@ class Strings {
       'noClientsYet': 'لا عملاء بعد',
       'noClientsBody': 'احفظ عملاءك مرة واحدة وأصدر لهم فواتير بضغطتين.',
       'clientInvoices': '{count} مستندات · {total}',
+      'clientInvoicesOne': 'مستند واحد · {total}',
+      'clientInvoicesTwo': 'مستندان · {total}',
       'clientRequired': 'الاسم أو الشركة مطلوب.',
       'deleteClientTitle': 'حذف العميل؟',
       'deleteClientBody': 'المستندات الصادرة لهذا العميل تحتفظ ببياناته.',

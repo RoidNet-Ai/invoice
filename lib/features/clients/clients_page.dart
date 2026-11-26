@@ -86,11 +86,22 @@ class ClientsPage extends ConsumerWidget {
                           if (c.phone.isNotEmpty) Text(c.phone),
                           if (docs.isNotEmpty)
                             Text(
-                              context.tr('clientInvoices', {
-                                'count': '${docs.length}',
-                                'total': formatMoneyCompact(total,
-                                    app.business.defaultCurrency, lang),
-                              }),
+                              context.tr(
+                                lang == 'ar'
+                                    ? (docs.length == 1
+                                        ? 'clientInvoicesOne'
+                                        : docs.length == 2
+                                            ? 'clientInvoicesTwo'
+                                            : 'clientInvoices')
+                                    : (docs.length == 1
+                                        ? 'clientInvoicesOne'
+                                        : 'clientInvoices'),
+                                {
+                                  'count': '${docs.length}',
+                                  'total': formatMoneyCompact(total,
+                                      app.business.defaultCurrency, lang),
+                                },
+                              ),
                               style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.primary),
                             ),
