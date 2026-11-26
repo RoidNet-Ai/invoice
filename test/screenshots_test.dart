@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:invoice/core/store/app_store.dart';
+import 'package:invoice/core/theme/app_theme.dart';
 import 'package:invoice/features/clients/clients_page.dart';
 import 'package:invoice/features/documents/document_detail_page.dart';
 import 'package:invoice/features/documents/documents_page.dart';
@@ -68,6 +69,9 @@ void main() {
           locale: Locale(arabic ? 'ar' : 'en'),
           supportedLocales: const [Locale('en'), Locale('ar')],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          theme: appTheme(Brightness.light,
+              Color(seedState(arabic: arabic).business.accentColor),
+              arabic: arabic),
           home: page,
         ),
       ),

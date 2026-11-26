@@ -9,8 +9,8 @@ ThemeData appTheme(Brightness brightness, Color seedColor,
     brightness: brightness,
   );
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
-  final textTheme =
-      arabic ? base.textTheme.apply(fontFamily: 'Almarai') : base.textTheme;
+  // Almarai (OFL) is the brand font in both languages.
+  final textTheme = base.textTheme.apply(fontFamily: 'Almarai');
 
   return base.copyWith(
     textTheme: textTheme,

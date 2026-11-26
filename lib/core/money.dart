@@ -83,9 +83,9 @@ String formatMoneyCompact(double amount, String currencyCode, String languageCod
   final hasFraction = amount != amount.roundToDouble();
   final pattern = info.decimals == 0 || !hasFraction ? '#,##0' : '#,##0.00';
   final formatted = NumberFormat(pattern, locale).format(amount);
-  return languageCode == 'ar'
-      ? '$formatted ${info.symbol}'
-      : '${info.symbol}$formatted';
+  if (languageCode == 'ar') return '$formatted\u00A0${info.symbol}';
+  final ascii = info.symbol.codeUnits.every((u) => u < 128);
+  return ascii ? '${info.symbol}$formatted' : '${info.code} $formatted';
 }
 
 /// Formats an ISO date key (yyyy-MM-dd) as a readable local date.

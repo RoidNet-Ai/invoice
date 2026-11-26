@@ -190,7 +190,7 @@ class DocumentDetailPage extends ConsumerWidget {
                       _row(context, context.tr('discount'),
                           '-${formatMoney(doc.discountAmount, doc.currency, lang)}'),
                     if (doc.taxRate > 0)
-                      _row(context, '${context.tr('tax')} (${doc.taxRate}%)',
+                      _row(context, '${context.tr('tax')} (${doc.taxRate == doc.taxRate.roundToDouble() ? doc.taxRate.toInt() : doc.taxRate}%)',
                           formatMoney(doc.taxAmount, doc.currency, lang)),
                     if (doc.shipping > 0)
                       _row(context, context.tr('shipping'),
@@ -232,7 +232,7 @@ class DocumentDetailPage extends ConsumerWidget {
                                     style: theme.textTheme.bodyMedium),
                               ),
                               Text(
-                                '${i.quantity} × ${formatMoney(i.unitPrice, doc.currency, lang)}',
+                                '${i.quantity == i.quantity.roundToDouble() ? i.quantity.toInt() : i.quantity} × ${formatMoney(i.unitPrice, doc.currency, lang)}',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                     color:
                                         theme.colorScheme.onSurfaceVariant),
