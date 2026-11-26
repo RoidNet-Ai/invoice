@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:invoice/core/models/models.dart';
+
 import 'package:invoice/features/pdf/pdf_builder.dart';
 
 import 'seed.dart';
