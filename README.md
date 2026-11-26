@@ -1,0 +1,55 @@
+# Invoice Generator (فواتير وعروض أسعار)
+
+Offline-first invoice maker for Android: invoices, estimates (quotes) and
+receipts, in Arabic (RTL) and English, with branded PDF export.
+
+- **Package:** `com.roidnet.invoice`
+- **Store title (EN):** Invoice Generator & Receipt
+- **Store title (AR):** إنشاء فواتير وعروض أسعار
+
+## Features
+
+- Invoices, estimates and receipts with per-type numbering (INV-/EST-/RCT-)
+- One-tap estimate → invoice conversion, receipt issuing from invoices
+- Payment tracking: partial payments, balance due, overdue detection
+- Clients list and catalog of reusable items/services
+- 39 currencies with localized EN/AR money formatting
+- Discounts (percent or fixed), tax rate, shipping
+- 6 original PDF templates × 10 accent colors, logo, EN/AR PDF language
+- Branded PDF share & print (A4) via the `pdf`/`printing` plugins
+- Full data ownership: JSON backup export/import, no account, no lock-in
+- Dark/light theme, app language independent of system
+
+## Design rules
+
+- Works fully offline; no analytics, no ads, no tracking
+- No payment SDK wired (RevenueCat planned later — see `IAPConfig`)
+- Fonts: Almarai (OFL 1.1, bundled with license in `assets/fonts/almarai/`)
+- All templates, icons and assets are original or OFL-licensed
+
+## Structure
+
+- `lib/core/` — models, money, strings (EN/AR), store (Riverpod + JSON file)
+- `lib/features/` — splash, home, documents, clients, items, settings, pdf, premium
+- `test/` — unit tests, widget tests, screenshot generator
+
+## CI
+
+- **CI** (`ci.yml`): analyze + test + release APK (debug-signed) on every push
+- **Release** (`android_release.yml`): signed APK/AAB + GitHub Release +
+  Telegram delivery. Requires repo secrets:
+  `KEYSTORE_BASE64`, `KEYSTORE_STORE_PASSWORD`, `KEYSTORE_KEY_PASSWORD`,
+  `KEYSTORE_KEY_ALIAS`, `TELEGRAM_API_ID`, `TELEGRAM_API_HASH`,
+  `TELEGRAM_SESSION`, `TELEGRAM_CHAT_ID`
+- **Screenshots** (`screenshots.yml`): generates EN/AR in-app screenshots
+  (goldens) and uploads them as an artifact
+- **Firebase** (`firebase_setup.yml`): optional, for later Crashlytics
+  integration (requires `FIREBASE_SA_JSON`)
+
+## Screenshots
+
+```
+GENERATE_SCREENSHOTS=1 flutter test test/screenshots_test.dart --update-goldens
+```
+
+Outputs to `test/goldens/` (git-ignored).
