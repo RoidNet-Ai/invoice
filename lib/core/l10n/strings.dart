@@ -309,6 +309,45 @@ class Strings {
       'done': 'Done',
       'today': 'Today',
       'optional': 'optional',
+
+      // Reports
+      'reports': 'Reports',
+      'periodThisMonth': 'Month',
+      'periodLastMonth': 'Last',
+      'periodThisYear': 'Year',
+      'periodAllTime': 'All',
+      'exportCsv': 'Export CSV',
+      'reportEmpty': 'No invoices in this period yet.',
+      'reportInvoiced': 'Invoiced',
+      'reportCollected': 'Collected',
+      'reportOutstanding': 'Outstanding',
+      'reportOverdueCount': 'Overdue ({count})',
+      'reportInvoiceCount': '{count} invoices',
+      'reportInvoiceCountOne': '{count} invoice',
+      'reportCollectedAmount': 'Collected {total}',
+      'perClient': 'Per client',
+
+      // Recurring invoices
+      'repeat': 'Repeat…',
+      'repeatWeekly': 'Every week',
+      'repeatMonthly': 'Every month',
+      'repeatYearly': 'Every year',
+      'recurringTitle': 'Recurring invoices',
+      'recurringSettingsSub': 'Auto-create repeat invoices',
+      'recurringEmpty':
+          'No recurring invoices yet. Open an invoice and choose "Repeat…" to bill a client on a schedule.',
+      'recurringSub': '{freq} · next {date} · {total}',
+      'recurringCreated': 'Recurring invoice scheduled',
+
+      // Due-date reminders
+      'remindersTitle': 'Due-date reminders',
+      'remindersSub': 'Notify me when invoices are due or overdue',
+      'remindersDenied':
+          'Notifications are off for this app. Enable them in system settings to use reminders.',
+      'notifDueTitle': 'Invoice due today',
+      'notifDueBody': 'Invoice {number} for {client} is due today.',
+      'notifOverdueTitle': 'Invoice overdue',
+      'notifOverdueBody': 'Invoice {number} for {client} is still unpaid.',
     },
 
     'ar': {
@@ -603,6 +642,46 @@ class Strings {
       'done': 'تم',
       'today': 'اليوم',
       'optional': 'اختياري',
+
+      // Reports
+      'reports': 'التقارير',
+      'periodThisMonth': 'الشهر',
+      'periodLastMonth': 'الماضي',
+      'periodThisYear': 'السنة',
+      'periodAllTime': 'الكل',
+      'exportCsv': 'تصدير CSV',
+      'reportEmpty': 'لا توجد فواتير في هذه الفترة بعد.',
+      'reportInvoiced': 'المُفوتر',
+      'reportCollected': 'المُحصَّل',
+      'reportOutstanding': 'المستحق',
+      'reportOverdueCount': 'متأخرة ({count})',
+      'reportInvoiceCount': '{count} فواتير',
+      'reportInvoiceCountOne': 'فاتورة واحدة',
+      'reportInvoiceCountTwo': 'فاتورتان',
+      'reportCollectedAmount': 'حُصِّل {total}',
+      'perClient': 'حسب العميل',
+
+      // Recurring invoices
+      'repeat': 'تكرار…',
+      'repeatWeekly': 'كل أسبوع',
+      'repeatMonthly': 'كل شهر',
+      'repeatYearly': 'كل سنة',
+      'recurringTitle': 'الفواتير المتكررة',
+      'recurringSettingsSub': 'إنشاء فواتير دورية تلقائياً',
+      'recurringEmpty':
+          'لا توجد فواتير متكررة بعد. افتح فاتورة واختر "تكرار…" لفوترة عميل بجدول ثابت.',
+      'recurringSub': '{freq} · التالية {date} · {total}',
+      'recurringCreated': 'تم جدولة الفاتورة المتكررة',
+
+      // Due-date reminders
+      'remindersTitle': 'تذكيرات الاستحقاق',
+      'remindersSub': 'نبّهني عند استحقاق الفواتير أو تأخرها',
+      'remindersDenied':
+          'الإشعارات متوقفة لهذا التطبيق. فعّلها من إعدادات النظام لاستخدام التذكيرات.',
+      'notifDueTitle': 'فاتورة تستحق اليوم',
+      'notifDueBody': 'الفاتورة {number} للعميل {client} تستحق اليوم.',
+      'notifOverdueTitle': 'فاتورة متأخرة',
+      'notifOverdueBody': 'الفاتورة {number} للعميل {client} ما زالت غير مدفوعة.',
     },
   };
 }

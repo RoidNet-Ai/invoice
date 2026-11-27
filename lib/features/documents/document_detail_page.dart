@@ -73,6 +73,51 @@ class DocumentDetailPage extends ConsumerWidget {
                 if (context.mounted) {
                   context.pushReplacement('/doc/${saved.id}');
                 }
+              } else if (v == 'repeat') {
+                final freq = await showModalBottomSheet<RecurringFrequency>(
+                  context: context,
+                  showDragHandle: true,
+                  builder: (context) => SafeArea(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ListTile(
+                          leading: const Icon(Icons.calendar_view_week_rounded),
+                          title: Text(context.tr('repeatWeekly')),
+                          onTap: () =>
+                              Navigator.pop(context, RecurringFrequency.weekly),
+                        ),
+                        ListTile(
+                          leading: const Icon(Icons.calendar_month_rounded),
+                          title: Text(context.tr('repeatMonthly')),
+                          onTap: () => Navigator.pop(
+                              context, RecurringFrequency.monthly),
+                        ),
+                        ListTile(
+                          leading: const Icon(Icons.event_repeat_rounded),
+                          title: Text(context.tr('repeatYearly')),
+                          onTap: () => Navigator.pop(
+                              context, RecurringFrequency.yearly),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+                if (freq != null) {
+                  final base = doc.issueDate.isNotEmpty
+                      ? doc.issueDate
+                      : dateKey(DateTime.now());
+                  ctrl.saveRecurringRule(RecurringRule(
+                    id: '',
+                    template: doc.copyWith(type: DocType.invoice),
+                    frequency: freq,
+                    nextRun: RecurringRule.step(base, freq),
+                  ));
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                        content: Text(context.tr('recurringCreated'))));
+                  }
+                }
               } else if (v == 'delete') {
                 final confirm = await showDialog<bool>(
                   context: context,
@@ -98,6 +143,15 @@ class DocumentDetailPage extends ConsumerWidget {
               }
             },
             itemBuilder: (context) => [
+              if (doc.type == DocType.invoice)
+                PopupMenuItem(
+                    value: 'repeat',
+                    child: ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.autorenew_rounded),
+                      title: Text(context.tr('repeat')),
+                    )),
               PopupMenuItem(
                   value: 'duplicate',
                   child: ListTile(

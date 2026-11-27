@@ -9,6 +9,8 @@ import 'package:invoice/features/clients/clients_page.dart';
 import 'package:invoice/features/documents/document_detail_page.dart';
 import 'package:invoice/features/documents/documents_page.dart';
 import 'package:invoice/features/home/home_page.dart';
+import 'package:invoice/features/reports/reports_page.dart';
+import 'package:invoice/features/settings/recurring_page.dart';
 import 'package:invoice/features/settings/settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -95,6 +97,10 @@ void main() {
           (t) => shot(t, 'clients', const ClientsPage(), arabic: arabic));
       testWidgets('settings ${arabic ? "AR" : "EN"}',
           (t) => shot(t, 'settings', const SettingsPage(), arabic: arabic));
+      testWidgets('reports ${arabic ? "AR" : "EN"}',
+          (t) => shot(t, 'reports', const ReportsPage(), arabic: arabic));
+      testWidgets('recurring ${arabic ? "AR" : "EN"}',
+          (t) => shot(t, 'recurring', const RecurringPage(), arabic: arabic));
     }
   });
 }

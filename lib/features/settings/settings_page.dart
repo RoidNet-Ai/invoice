@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/notifications/reminder_service.dart';
 import '../../core/store/app_store.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -57,6 +58,35 @@ class SettingsPage extends ConsumerWidget {
               subtitle: Text(context.tr('designAndTemplatesSub')),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => context.push('/settings/design'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.autorenew_rounded),
+              title: Text(context.tr('recurringTitle')),
+              subtitle: Text(context.tr('recurringSettingsSub')),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push('/settings/recurring'),
+            ),
+            SwitchListTile(
+              secondary: const Icon(Icons.notification_important_outlined),
+              title: Text(context.tr('remindersTitle')),
+              subtitle: Text(context.tr('remindersSub')),
+              value: app.remindersEnabled,
+              onChanged: (v) async {
+                if (v) {
+                  final granted =
+                      await ReminderService.instance.requestPermission();
+                  if (!granted) {
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(context.tr('remindersDenied'))));
+                    }
+                    return;
+                  }
+                } else {
+                  await ReminderService.instance.cancelAll();
+                }
+                ref.read(appProvider.notifier).setRemindersEnabled(v);
+              },
             ),
             ListTile(
               leading: const Icon(Icons.backup_outlined),

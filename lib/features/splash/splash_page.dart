@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/store/app_store.dart';
 
 /// Standardized boot screen: brand mark, progress bar, localized status
 /// texts, and a minimum 1.8 s delay before landing on Home.
@@ -35,6 +36,9 @@ class _SplashPageState extends ConsumerState<SplashPage>
               : 'splashReady';
       if (key != _statusKey && mounted) setState(() => _statusKey = key);
     });
+
+    // Generate any due recurring invoices before landing on Home.
+    ref.read(appProvider.notifier).processRecurring();
 
     // Minimum boot delay keeps the brand moment readable (RoidNet standard).
     Future.delayed(const Duration(milliseconds: 1800), () {

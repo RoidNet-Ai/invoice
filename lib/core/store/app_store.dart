@@ -2,10 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart' show WidgetsBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../l10n/strings.dart';
 import '../models/models.dart';
+import '../notifications/reminder_service.dart';
 
 /// Root application state: everything the app stores, in one JSON document.
 class AppState {
@@ -14,36 +17,44 @@ class AppState {
     this.clients = const [],
     this.catalog = const [],
     this.documents = const [],
+    this.recurringRules = const [],
     this.localeCode = 'system',
     this.themeCode = 'system',
     this.onboardingDone = false,
+    this.remindersEnabled = false,
   });
 
   final BusinessProfile business;
   final List<Client> clients;
   final List<CatalogItem> catalog;
   final List<InvoiceDocument> documents;
+  final List<RecurringRule> recurringRules;
   final String localeCode;
   final String themeCode;
   final bool onboardingDone;
+  final bool remindersEnabled;
 
   AppState copyWith({
     BusinessProfile? business,
     List<Client>? clients,
     List<CatalogItem>? catalog,
     List<InvoiceDocument>? documents,
+    List<RecurringRule>? recurringRules,
     String? localeCode,
     String? themeCode,
     bool? onboardingDone,
+    bool? remindersEnabled,
   }) =>
       AppState(
         business: business ?? this.business,
         clients: clients ?? this.clients,
         catalog: catalog ?? this.catalog,
         documents: documents ?? this.documents,
+        recurringRules: recurringRules ?? this.recurringRules,
         localeCode: localeCode ?? this.localeCode,
         themeCode: themeCode ?? this.themeCode,
         onboardingDone: onboardingDone ?? this.onboardingDone,
+        remindersEnabled: remindersEnabled ?? this.remindersEnabled,
       );
 
   Map<String, dynamic> toJson() => {
@@ -52,9 +63,11 @@ class AppState {
         'clients': clients.map((c) => c.toJson()).toList(),
         'catalog': catalog.map((i) => i.toJson()).toList(),
         'documents': documents.map((d) => d.toJson()).toList(),
+        'recurringRules': recurringRules.map((r) => r.toJson()).toList(),
         'locale': localeCode,
         'theme': themeCode,
         'onboardingDone': onboardingDone,
+        'remindersEnabled': remindersEnabled,
       };
 
   factory AppState.fromJson(Map<String, dynamic> j) => AppState(
@@ -73,9 +86,14 @@ class AppState {
             .map((e) =>
                 InvoiceDocument.fromJson(Map<String, dynamic>.from(e as Map)))
             .toList(),
+        recurringRules: ((j['recurringRules'] as List?) ?? const [])
+            .map((e) =>
+                RecurringRule.fromJson(Map<String, dynamic>.from(e as Map)))
+            .toList(),
         localeCode: (j['locale'] as String?) ?? 'system',
         themeCode: (j['theme'] as String?) ?? 'system',
         onboardingDone: (j['onboardingDone'] as bool?) ?? false,
+        remindersEnabled: (j['remindersEnabled'] as bool?) ?? false,
       );
 }
 
@@ -114,7 +132,21 @@ class AppController extends Notifier<AppState> {
   void _set(AppState s) {
     state = s;
     _persist(s);
+    _syncReminders(s);
   }
+
+  /// Reschedule local due-date reminders after any state change.
+  /// Fire-and-forget: reminders never block the UI.
+  void _syncReminders(AppState s) {
+    if (!s.remindersEnabled) return;
+    final code = s.localeCode == 'system'
+        ? WidgetsBinding.instance.platformDispatcher.locale.languageCode
+        : s.localeCode;
+    ReminderService.instance.syncDocs(s.documents, Strings(code));
+  }
+
+  void setRemindersEnabled(bool enabled) =>
+      _set(state.copyWith(remindersEnabled: enabled));
 
   String _newId() => DateTime.now().microsecondsSinceEpoch.toRadixString(36) +
       (state.documents.length + state.clients.length).toRadixString(36);
@@ -242,6 +274,76 @@ class AppController extends Notifier<AppState> {
 
   void deleteDocument(String id) => _set(state.copyWith(
       documents: state.documents.where((d) => d.id != id).toList()));
+
+  // ── Recurring invoices ──
+
+  RecurringRule saveRecurringRule(RecurringRule rule) {
+    final withId = rule.id.isEmpty
+        ? RecurringRule(
+            id: _newId(),
+            template: rule.template,
+            frequency: rule.frequency,
+            nextRun: rule.nextRun,
+            active: rule.active)
+        : rule;
+    final list = [...state.recurringRules];
+    final idx = list.indexWhere((r) => r.id == withId.id);
+    if (idx >= 0) {
+      list[idx] = withId;
+    } else {
+      list.add(withId);
+    }
+    _set(state.copyWith(recurringRules: list));
+    return withId;
+  }
+
+  void deleteRecurringRule(String id) => _set(state.copyWith(
+      recurringRules:
+          state.recurringRules.where((r) => r.id != id).toList()));
+
+  /// Creates draft invoices for every active rule whose nextRun is due
+  /// (today or in the past), then advances the rule. Called on app start
+  /// so invoices are ready before the billing day is forgotten.
+  void processRecurring({DateTime? now}) {
+    final today = dateKey(now ?? DateTime.now());
+    var changed = false;
+    final rules = [...state.recurringRules];
+    for (var i = 0; i < rules.length; i++) {
+      var rule = rules[i];
+      while (rule.active && rule.nextRun.isNotEmpty && rule.nextRun.compareTo(today) <= 0) {
+        final t = rule.template;
+        final issue = rule.nextRun;
+        final due = dateKey(parseDateKey(issue)
+            .add(Duration(days: state.business.defaultDueDays)));
+        saveDocument(InvoiceDocument(
+          id: '',
+          type: DocType.invoice,
+          number: allocateNumber(DocType.invoice),
+          clientId: t.clientId,
+          clientName: t.clientName,
+          clientCompany: t.clientCompany,
+          clientEmail: t.clientEmail,
+          clientPhone: t.clientPhone,
+          clientAddress: t.clientAddress,
+          issueDate: issue,
+          dueDate: due,
+          currency: t.currency,
+          items: t.items,
+          discountType: t.discountType,
+          discountValue: t.discountValue,
+          taxRate: t.taxRate,
+          shipping: t.shipping,
+          notes: t.notes,
+          terms: t.terms,
+        ));
+        rule = rule.copyWith(
+            nextRun: RecurringRule.step(rule.nextRun, rule.frequency));
+        changed = true;
+      }
+      rules[i] = rule;
+    }
+    if (changed) _set(state.copyWith(recurringRules: rules));
+  }
 
   void setDocStatus(String id, DocStatus status) {
     final doc = state.documents.where((d) => d.id == id).firstOrNull;

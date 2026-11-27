@@ -338,6 +338,76 @@ class LineItem {
       );
 }
 
+/// How often a recurring invoice rule fires.
+enum RecurringFrequency { weekly, monthly, yearly }
+
+RecurringFrequency recurringFrequencyFrom(String? v) =>
+    RecurringFrequency.values.firstWhere((f) => f.name == v,
+        orElse: () => RecurringFrequency.monthly);
+
+/// A rule that auto-creates a draft invoice from a template document.
+class RecurringRule {
+  const RecurringRule({
+    required this.id,
+    required this.template,
+    required this.frequency,
+    required this.nextRun,
+    this.active = true,
+  });
+
+  final String id;
+
+  /// Snapshot of the invoice to recreate (type is always invoice).
+  final InvoiceDocument template;
+  final RecurringFrequency frequency;
+
+  /// Next issue date (yyyy-MM-dd).
+  final String nextRun;
+  final bool active;
+
+  RecurringRule copyWith({
+    String? nextRun,
+    bool? active,
+  }) =>
+      RecurringRule(
+        id: id,
+        template: template,
+        frequency: frequency,
+        nextRun: nextRun ?? this.nextRun,
+        active: active ?? this.active,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'template': template.toJson(),
+        'frequency': frequency.name,
+        'nextRun': nextRun,
+        'active': active,
+      };
+
+  factory RecurringRule.fromJson(Map<String, dynamic> j) => RecurringRule(
+        id: (j['id'] as String?) ?? '',
+        template:
+            InvoiceDocument.fromJson(Map<String, dynamic>.from(j['template'] as Map)),
+        frequency: recurringFrequencyFrom(j['frequency'] as String?),
+        nextRun: (j['nextRun'] as String?) ?? '',
+        active: (j['active'] as bool?) ?? true,
+      );
+
+  /// Advance [nextRun] by one frequency step past [from] (yyyy-MM-dd).
+  static String step(String fromDateKey, RecurringFrequency f) {
+    final d = parseDateKey(fromDateKey);
+    final next = switch (f) {
+      RecurringFrequency.weekly => d.add(const Duration(days: 7)),
+      RecurringFrequency.monthly =>
+        DateTime(d.year, d.month + 1, d.day > 28 ? 28 : d.day),
+      RecurringFrequency.yearly =>
+        DateTime(d.year + 1, d.month, d.day > 28 ? 28 : d.day),
+    };
+    return dateKey(next);
+  }
+}
+
 /// An invoice, estimate (quote) or receipt.
 class InvoiceDocument {
   const InvoiceDocument({

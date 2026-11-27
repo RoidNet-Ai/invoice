@@ -4,12 +4,18 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'core/notifications/reminder_service.dart';
 import 'core/store/app_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final initial = await loadInitialState();
+  try {
+    await ReminderService.instance.init();
+  } catch (e) {
+    debugPrint('Reminder init failed: $e');
+  }
 
   // Smart review prompt: 2nd open, 3 s after launch.
   try {

@@ -24,7 +24,16 @@ class HomePage extends ConsumerWidget {
         : context.tr(hour < 18 ? 'goodAfternoon' : 'goodEvening');
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('dashboardTitle'))),
+      appBar: AppBar(
+        title: Text(context.tr('dashboardTitle')),
+        actions: [
+          IconButton(
+            tooltip: context.tr('reports'),
+            icon: const Icon(Icons.insights_rounded),
+            onPressed: () => context.push('/reports'),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),

@@ -22,6 +22,8 @@ import 'features/settings/business_profile_page.dart';
 import 'features/settings/defaults_page.dart';
 import 'features/settings/design_page.dart';
 import 'features/settings/settings_page.dart';
+import 'features/reports/reports_page.dart';
+import 'features/settings/recurring_page.dart';
 import 'features/splash/splash_page.dart';
 
 final _router = GoRouter(
@@ -96,6 +98,11 @@ final _router = GoRouter(
         path: '/settings/design', builder: (_, _) => const DesignPage()),
     GoRoute(
         path: '/settings/backup', builder: (_, _) => const BackupPage()),
+    GoRoute(
+        path: '/settings/recurring',
+        builder: (_, _) => const RecurringPage()),
+    GoRoute(
+        path: '/reports', builder: (_, _) => const ReportsPage()),
     GoRoute(path: '/premium', builder: (_, _) => const PremiumPage()),
   ],
 );

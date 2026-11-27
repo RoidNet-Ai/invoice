@@ -354,6 +354,14 @@ AppState seedState({bool arabic = false}) {
     clients: [client, ...extraClients],
     catalog: items,
     documents: [invoice, estimate, receipt, invoice2, estimate2, invoice3],
+    recurringRules: [
+      RecurringRule(
+        id: 'r1',
+        template: invoice,
+        frequency: RecurringFrequency.monthly,
+        nextRun: '2026-12-20',
+      ),
+    ],
     localeCode: arabic ? 'ar' : 'en',
     onboardingDone: true,
   );
