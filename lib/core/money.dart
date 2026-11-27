@@ -207,7 +207,10 @@ String formatDate(String key, String languageCode) {
   try {
     final p = key.split('-').map(int.parse).toList();
     final d = DateTime(p[0], p[1], p[2]);
-    return DateFormat.yMMMd(languageCode == 'ar' ? 'ar' : 'en').format(d);
+    const locales = {'en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'};
+    return DateFormat.yMMMd(
+            locales.contains(languageCode) ? languageCode : 'en')
+        .format(d);
   } catch (_) {
     return key;
   }

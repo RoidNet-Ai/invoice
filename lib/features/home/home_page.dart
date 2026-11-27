@@ -155,6 +155,26 @@ class HomePage extends ConsumerWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: _QuickAction(
+                    icon: Icons.article_outlined,
+                    label: context.tr('newProforma'),
+                    onTap: () => context.push('/doc/new/proforma'),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.shopping_cart_outlined,
+                    label: context.tr('newPO'),
+                    onTap: () => context.push('/doc/new/purchaseOrder'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
                     icon: Icons.person_add_alt_rounded,
                     label: context.tr('newClient'),
                     onTap: () => context.push('/client/new'),

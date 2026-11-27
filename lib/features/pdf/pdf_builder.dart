@@ -19,11 +19,12 @@ class PdfBuilder {
   static bool _dateDataReady = false;
 
   static Future<pw.Font> _loadFont(String file) async {
+    final dir = file.startsWith('Inter') ? 'inter' : 'almarai';
     try {
       return pw.Font.ttf(
-          await rootBundle.load('assets/fonts/almarai/$file'));
+          await rootBundle.load('assets/fonts/$dir/$file'));
     } catch (_) {
-      final bytes = await File('assets/fonts/almarai/$file').readAsBytes();
+      final bytes = await File('assets/fonts/$dir/$file').readAsBytes();
       return pw.Font.ttf(bytes.buffer.asByteData());
     }
   }
@@ -34,26 +35,33 @@ class PdfBuilder {
     required InvoiceDocument doc,
     required BusinessProfile business,
     required String appLocale,
+    bool watermark = false,
   }) async {
     if (!_dateDataReady) {
       try {
-        await initializeDateFormatting('ar');
-        await initializeDateFormatting('en');
+        await Future.wait(['en', 'ar', 'tr', 'es', 'de', 'fr', 'pt']
+            .map(initializeDateFormatting));
       } catch (_) {}
       _dateDataReady = true;
     }
 
+    const supported = {'en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'};
     final pdfLang = business.pdfLanguage == 'auto'
-        ? (appLocale == 'ar' ? 'ar' : 'en')
+        ? (supported.contains(appLocale) ? appLocale : 'en')
         : business.pdfLanguage;
     final arabic = pdfLang == 'ar';
     final strings = Strings(pdfLang);
     String s(String key) => strings.t(key);
 
     final template = pdfTemplateById(business.templateId);
-    final regular = await _loadFont('Almarai-Regular.ttf');
-    final bold = await _loadFont('Almarai-Bold.ttf');
-    final extraBold = await _loadFont('Almarai-ExtraBold.ttf');
+    // Latin Extended-A (Turkish etc.) needs Inter; Almarai covers en/ar.
+    final latinExt = {'tr', 'es', 'de', 'fr', 'pt'}.contains(pdfLang);
+    final regular =
+        await _loadFont(latinExt ? 'Inter-Regular.ttf' : 'Almarai-Regular.ttf');
+    final bold =
+        await _loadFont(latinExt ? 'Inter-Bold.ttf' : 'Almarai-Bold.ttf');
+    final extraBold = await _loadFont(
+        latinExt ? 'Inter-ExtraBold.ttf' : 'Almarai-ExtraBold.ttf');
 
     String money(double amount) => formatMoney(amount, doc.currency, pdfLang);
     String date(String key) => formatDate(key, pdfLang);
@@ -65,6 +73,7 @@ class PdfBuilder {
         : business.accentColor);
     const ink = PdfColor.fromInt(0xFF1A1A1A);
     const grey = PdfColor.fromInt(0xFF6B7280);
+    const linkBlue = PdfColor.fromInt(0xFF1D4ED8);
     final a = business.accentColor;
     int ch(int shift) => (a >> shift) & 0xFF;
     int tintCh(int c) => c + ((255 - c) * 0.88).round();
@@ -102,6 +111,8 @@ class PdfBuilder {
       DocType.invoice => s('pdfInvoice'),
       DocType.estimate => s('pdfEstimate'),
       DocType.receipt => s('pdfReceipt'),
+      DocType.proforma => s('pdfProforma'),
+      DocType.purchaseOrder => s('pdfPurchaseOrder'),
     };
 
     final style = template.style;
@@ -254,8 +265,11 @@ class PdfBuilder {
         s('pdfItem'),
         s('pdfQty'),
         s('pdfPrice'),
+        if (doc.hasPerLineTax) s('taxPct'),
         s('pdfAmount'),
       ];
+      String rateStr(double r) =>
+          r == r.roundToDouble() ? r.toStringAsFixed(0) : r.toStringAsFixed(2);
       final headerBg = switch (style) {
         PdfTemplateStyle.minimal => PdfColors.white,
         PdfTemplateStyle.elegant => PdfColors.white,
@@ -293,12 +307,45 @@ class PdfBuilder {
         ),
       ];
 
+      pw.ImageProvider? itemImage(LineItem item) {
+        final p = item.imagePath;
+        if (p == null || p.isEmpty) return null;
+        try {
+          final f = File(p);
+          if (!f.existsSync()) return null;
+          return pw.MemoryImage(f.readAsBytesSync());
+        } catch (_) {
+          return null;
+        }
+      }
+
       for (final item in doc.items) {
-        final cells = [
-          item.description,
-          qty(item.quantity),
-          money(item.unitPrice),
-          money(item.total),
+        final img = itemImage(item);
+        pw.Widget descCell() {
+          if (img == null) return t(item.description, size: 9.5 * fontScale);
+          final parts = <pw.Widget>[
+            pw.Container(
+              width: 30,
+              height: 30,
+              decoration: pw.BoxDecoration(
+                borderRadius: pw.BorderRadius.circular(4),
+                image: pw.DecorationImage(image: img, fit: pw.BoxFit.cover),
+              ),
+            ),
+            pw.SizedBox(width: 6),
+            pw.Expanded(child: t(item.description, size: 9.5 * fontScale)),
+          ];
+          return pw.Row(
+              children: arabic ? parts.reversed.toList() : parts);
+        }
+
+        final cells = <pw.Widget>[
+          descCell(),
+          t(qty(item.quantity), size: 9.5 * fontScale),
+          t(money(item.unitPrice), size: 9.5 * fontScale),
+          if (doc.hasPerLineTax)
+            t(rateStr(doc.taxRateFor(item)), size: 9.5 * fontScale),
+          t(money(item.total), size: 9.5 * fontScale),
         ];
         rows.add(pw.TableRow(
           decoration: const pw.BoxDecoration(
@@ -307,23 +354,31 @@ class PdfBuilder {
                     color: PdfColor.fromInt(0xFFE5E7EB), width: 0.5)),
           ),
           children: (arabic ? cells.reversed.toList() : cells)
-              .map((c) => pw.Padding(
+              .map((w) => pw.Padding(
                     padding: pw.EdgeInsets.symmetric(
                         vertical: (isCompact ? 4 : 7) * fontScale,
                         horizontal: 6),
-                    child: t(c, size: 9.5 * fontScale),
+                    child: w,
                   ))
               .toList(),
         ));
       }
 
       return pw.Table(
-        columnWidths: const {
-          0: pw.FlexColumnWidth(3),
-          1: pw.FlexColumnWidth(1),
-          2: pw.FlexColumnWidth(1.4),
-          3: pw.FlexColumnWidth(1.4),
-        },
+        columnWidths: doc.hasPerLineTax
+            ? const {
+                0: pw.FlexColumnWidth(2.6),
+                1: pw.FlexColumnWidth(0.9),
+                2: pw.FlexColumnWidth(1.3),
+                3: pw.FlexColumnWidth(0.9),
+                4: pw.FlexColumnWidth(1.3),
+              }
+            : const {
+                0: pw.FlexColumnWidth(3),
+                1: pw.FlexColumnWidth(1),
+                2: pw.FlexColumnWidth(1.4),
+                3: pw.FlexColumnWidth(1.4),
+              },
         children: rows,
       );
     }
@@ -354,12 +409,14 @@ class PdfBuilder {
         row(s('pdfSubtotal'), money(doc.subtotal)),
         if (doc.discountAmount > 0)
           row(s('pdfDiscount'), '- ${money(doc.discountAmount)}'),
-        if (doc.taxRate > 0)
+        if (doc.taxAmount > 0)
           row(
-              strings.t('pdfTax', {
-                'rate': doc.taxRate.toStringAsFixed(
-                    doc.taxRate == doc.taxRate.roundToDouble() ? 0 : 2)
-              }),
+              doc.hasPerLineTax
+                  ? s('tax')
+                  : strings.t('pdfTax', {
+                      'rate': doc.taxRate.toStringAsFixed(
+                          doc.taxRate == doc.taxRate.roundToDouble() ? 0 : 2)
+                    }),
               money(doc.taxAmount)),
         if (doc.shipping > 0) row(s('pdfShipping'), money(doc.shipping)),
       ];
@@ -457,12 +514,55 @@ class PdfBuilder {
         ));
       }
 
+      if (doc.paymentLink.trim().isNotEmpty) {
+        widgets.add(pw.Padding(
+          padding: pw.EdgeInsets.only(top: 14 * fontScale),
+          child: pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              t(s('pdfPayOnline'),
+                  size: 9 * fontScale,
+                  color: isMinimal ? ink : accent,
+                  font: bold),
+              pw.SizedBox(height: 3),
+              pw.UrlLink(
+                destination: doc.paymentLink.trim(),
+                child: t(doc.paymentLink.trim(),
+                    size: 9 * fontScale, color: linkBlue),
+              ),
+            ],
+          ),
+        ));
+      }
       section(s('pdfNotes'), doc.notes);
       section(s('pdfTerms'), doc.terms);
       return pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: widgets,
       );
+    }
+
+    pw.Widget signatureBlock() {
+      final path = doc.signaturePath.trim();
+      if (path.isEmpty) return pw.SizedBox.shrink();
+      try {
+        final bytes = File(path).readAsBytesSync();
+        return pw.Padding(
+          padding: pw.EdgeInsets.only(top: 16 * fontScale),
+          child: pw.Column(
+            crossAxisAlignment: arabic
+                ? pw.CrossAxisAlignment.start
+                : pw.CrossAxisAlignment.end,
+            children: [
+              pw.Image(pw.MemoryImage(bytes), height: 64),
+              pw.SizedBox(height: 2),
+              t(s('pdfSignature'), size: 8.5 * fontScale, color: grey),
+            ],
+          ),
+        );
+      } catch (_) {
+        return pw.SizedBox.shrink();
+      }
     }
 
     final contentPadding = (isBold || isModern)
@@ -478,6 +578,24 @@ class PdfBuilder {
               ? pw.EdgeInsets.zero
               : pw.EdgeInsets.all(isCompact ? 28 : 40),
           textDirection: dir,
+          buildBackground: !watermark
+              ? null
+              : (context) => pw.FullPage(
+                    ignoreMargins: true,
+                    child: pw.Center(
+                      child: pw.Transform.rotate(
+                        angle: -0.5,
+                        child: pw.Opacity(
+                          opacity: 0.08,
+                          child: pw.Text(
+                            'Invoice Generator - FREE',
+                            style: pw.TextStyle(
+                                font: extraBold, fontSize: 52),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
         ),
         header: (context) => context.pageNumber == 1
             ? ((isBold || isModern)
@@ -525,6 +643,7 @@ class PdfBuilder {
                         ? pw.Alignment.centerLeft
                         : pw.Alignment.centerRight,
                     child: paidBlock()),
+                signatureBlock(),
                 notesBlock(),
               ],
             ),

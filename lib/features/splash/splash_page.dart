@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/config/iap_config.dart';
+import '../onboarding/onboarding_page.dart';
+
 import '../../core/l10n/strings.dart';
 import '../../core/store/app_store.dart';
 
@@ -41,8 +44,11 @@ class _SplashPageState extends ConsumerState<SplashPage>
     ref.read(appProvider.notifier).processRecurring();
 
     // Minimum boot delay keeps the brand moment readable (RoidNet standard).
-    Future.delayed(const Duration(milliseconds: 1800), () {
-      if (mounted) context.go('/home');
+    Future.delayed(const Duration(milliseconds: 1800), () async {
+      if (!mounted) return;
+      final showOnboarding =
+          IAPConfig.paymentsEnabled && !await OnboardingPage.isDone();
+      if (mounted) context.go(showOnboarding ? '/onboarding' : '/home');
     });
   }
 

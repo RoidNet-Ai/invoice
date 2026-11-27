@@ -1,0 +1,32 @@
+Factura & Presupuesto - facturas, presupuestos y recibos profesionales en segundos.
+
+Hecha para autónomos y pequeños negocios que quieren facturar desde el móvil sin hojas de cálculo. Escribe las líneas, elige el cliente y comparte un PDF impecable antes de salir de la reunión.
+
+TODO LO QUE NECESITAS PARA FACTURAR
+
+- Facturas, presupuestos y recibos con numeración automática
+- Convierte un presupuesto en factura con un toque
+- Líneas con cantidad, precio, descuento e IVA calculados al escribir
+- 154 monedas con símbolos y formato correctos
+- Tu logo, datos fiscales y color en cada PDF
+
+COBRA A TIEMPO
+
+- Vencimientos, saldos y pagos parciales por factura
+- Recordatorios locales de facturas vencidas o por vencer
+- Facturas recurrentes creadas automáticamente
+- Informes de ingresos, pendientes y vencidos, con CSV
+
+TUS DATOS SON TUYOS
+
+- Funciona sin conexión: sin cuenta y sin registro
+- Clientes y artículos guardados para reutilizar con un toque
+- Copia de seguridad y restauración en un archivo que controlas
+- Interfaz completa en 7 idiomas
+
+Diseñada para la velocidad: la mayoría de las facturas tardan menos de un minuto. Tu cliente recibe un PDF limpio y profesional; tú ves claro quién pagó y quién no.
+
+Descárgala y envía tu primera factura hoy.
+
+Soporte: info@roidnet.com
+Condiciones de uso: https://roidnet.com/links/app-terms.html

@@ -1,0 +1,9 @@
+Notre Première Version
+
+- Factures, devis et reçus en PDF impeccables
+- Suivi des paiements avec échéances et acomptes
+- Factures récurrentes et rappels d'échéance
+- Rapports avec export CSV
+- 154 devises, 7 langues
+- Fonctionne hors ligne, sauvegarde et restauration
+- Si l'app vous plaît, une note sur l'App Store nous aide.

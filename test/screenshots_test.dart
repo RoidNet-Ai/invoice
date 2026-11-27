@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:invoice/core/store/app_store.dart';
 import 'package:invoice/core/theme/app_theme.dart';
 import 'package:invoice/features/clients/clients_page.dart';
@@ -13,13 +14,15 @@ import 'package:invoice/features/reports/reports_page.dart';
 import 'package:invoice/features/settings/recurring_page.dart';
 import 'package:invoice/features/documents/document_editor_page.dart';
 import 'package:invoice/features/items/items_page.dart';
+import 'package:invoice/features/onboarding/onboarding_page.dart';
+import 'package:invoice/features/premium/paywall_page.dart';
 import 'package:invoice/features/settings/settings_page.dart';
 import 'package:invoice/features/settings/backup_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'seed.dart';
 
-/// Generates store-ready in-app screenshots (golden PNGs) for both locales.
+/// Generates store-ready in-app screenshots (golden PNGs) for all locales.
 /// Only runs when GENERATE_SCREENSHOTS=1 (screenshots workflow); skipped in CI.
 ///
 /// Run locally:
@@ -32,6 +35,7 @@ void main() {
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues({'onboarding_done': true});
     // Settings page shows the app version; no plugin in tests.
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
@@ -56,6 +60,17 @@ void main() {
         ..addFont(Future.value(ByteData.view(data.buffer)));
       await loader.load();
     }
+    for (final f in [
+      'Inter-Regular.ttf',
+      'Inter-Bold.ttf',
+      'Inter-ExtraBold.ttf',
+      'Inter-Light.ttf',
+    ]) {
+      final data = File('assets/fonts/inter/$f').readAsBytesSync();
+      final loader = FontLoader('Inter')
+        ..addFont(Future.value(ByteData.view(data.buffer)));
+      await loader.load();
+    }
     final flutterRoot = Platform.environment['FLUTTER_ROOT'];
     if (flutterRoot != null) {
       final icons = File(
@@ -71,8 +86,9 @@ void main() {
     WidgetTester tester,
     String name,
     Widget page, {
-    required bool arabic,
+    required String locale,
   }) async {
+    final arabic = locale == 'ar';
     // Store targets: phone (Play feature frames), apple (App Store iPhone
     // Dynamic Island medium, 1179x2556), ipad (App Store iPad 13-inch).
     final sizeNameEnv = Platform.environment['GOLDEN_SIZE'] ?? 'phone';
@@ -93,46 +109,62 @@ void main() {
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          locale: Locale(arabic ? 'ar' : 'en'),
-          supportedLocales: const [Locale('en'), Locale('ar')],
+          locale: Locale(locale),
+          supportedLocales: const [
+            Locale('en'),
+            Locale('ar'),
+            Locale('tr'),
+            Locale('es'),
+            Locale('de'),
+            Locale('fr'),
+            Locale('pt'),
+          ],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           theme: appTheme(Brightness.light,
               Color(seedState(arabic: arabic).business.accentColor),
-              arabic: arabic),
+              arabic: arabic,
+              fontFamily: brandFontFor(locale)),
           home: page,
         ),
       ),
     );
     await tester.pumpAndSettle();
     await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('$dir/${name}_${arabic ? 'ar' : 'en'}.png'));
+        matchesGoldenFile('$dir/${name}_$locale.png'));
   }
 
+  const locales = ['en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'];
   group('screenshots', () {
-    for (final arabic in [false, true]) {
-      testWidgets('home ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'home', const HomePage(), arabic: arabic));
-      testWidgets('documents ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'documents', const DocumentsPage(), arabic: arabic));
+    for (final locale in locales) {
+      final tag = locale.toUpperCase();
       testWidgets(
-          'detail ${arabic ? "AR" : "EN"}',
+          'home $tag', (t) => shot(t, 'home', const HomePage(), locale: locale));
+      testWidgets('documents $tag',
+          (t) => shot(t, 'documents', const DocumentsPage(), locale: locale));
+      testWidgets(
+          'detail $tag',
           (t) => shot(t, 'detail', const DocumentDetailPage(docId: 'd1'),
-              arabic: arabic));
-      testWidgets('clients ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'clients', const ClientsPage(), arabic: arabic));
-      testWidgets('settings ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'settings', const SettingsPage(), arabic: arabic));
-      testWidgets('reports ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'reports', const ReportsPage(), arabic: arabic));
-      testWidgets('recurring ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'recurring', const RecurringPage(), arabic: arabic));
-      testWidgets('editor ${arabic ? "AR" : "EN"}',
+              locale: locale));
+      testWidgets('clients $tag',
+          (t) => shot(t, 'clients', const ClientsPage(), locale: locale));
+      testWidgets('settings $tag',
+          (t) => shot(t, 'settings', const SettingsPage(), locale: locale));
+      testWidgets('reports $tag',
+          (t) => shot(t, 'reports', const ReportsPage(), locale: locale));
+      testWidgets('recurring $tag',
+          (t) => shot(t, 'recurring', const RecurringPage(), locale: locale));
+      testWidgets(
+          'editor $tag',
           (t) => shot(t, 'editor', const DocumentEditorPage(docId: 'd1'),
-              arabic: arabic));
-      testWidgets('items ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'items', const ItemsPage(), arabic: arabic));
-      testWidgets('backup ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'backup', const BackupPage(), arabic: arabic));
+              locale: locale));
+      testWidgets('items $tag',
+          (t) => shot(t, 'items', const ItemsPage(), locale: locale));
+      testWidgets('backup $tag',
+          (t) => shot(t, 'backup', const BackupPage(), locale: locale));
+      testWidgets('paywall $tag',
+          (t) => shot(t, 'paywall', const PaywallPage(), locale: locale));
+      testWidgets('onboarding $tag',
+          (t) => shot(t, 'onboarding', const OnboardingPage(), locale: locale));
     }
   });
 }

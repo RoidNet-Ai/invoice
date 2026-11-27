@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:printing/printing.dart';
 
+import '../../core/premium/pro_controller.dart';
 import '../../core/store/app_store.dart';
 import 'pdf_builder.dart';
 
@@ -30,6 +31,7 @@ class PdfPreviewPage extends ConsumerWidget {
           doc: doc,
           business: state.business,
           appLocale: Localizations.localeOf(context).languageCode,
+          watermark: pdfHasWatermark(ref.read(proProvider).isPro),
         ),
         canChangeOrientation: false,
         canChangePageFormat: false,
@@ -57,6 +59,7 @@ Future<void> shareDocPdf({
     doc: doc,
     business: state.business,
     appLocale: appLocale,
+    watermark: pdfHasWatermark(ref.read(proProvider).isPro),
   );
   await Printing.sharePdf(bytes: bytes, filename: '${doc.number}.pdf');
 }

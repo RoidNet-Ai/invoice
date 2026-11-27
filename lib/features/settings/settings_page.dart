@@ -9,6 +9,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/notifications/reminder_service.dart';
+import '../../core/config/iap_config.dart';
+import '../../core/premium/pro_controller.dart';
 import '../../core/store/app_store.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -102,6 +104,11 @@ class SettingsPage extends ConsumerWidget {
               subtitle: Text(switch (app.localeCode) {
                 'en' => context.tr('langEn'),
                 'ar' => context.tr('langAr'),
+                'tr' => context.tr('langTr'),
+                'es' => context.tr('langEs'),
+                'de' => context.tr('langDe'),
+                'fr' => context.tr('langFr'),
+                'pt' => context.tr('langPt'),
                 _ => context.tr('langSystem'),
               }),
               trailing: const Icon(Icons.chevron_right_rounded),
@@ -126,6 +133,16 @@ class SettingsPage extends ConsumerWidget {
                               value: 'en', title: Text(context.tr('langEn'))),
                           RadioListTile<String>(
                               value: 'ar', title: Text(context.tr('langAr'))),
+                          RadioListTile<String>(
+                              value: 'tr', title: Text(context.tr('langTr'))),
+                          RadioListTile<String>(
+                              value: 'es', title: Text(context.tr('langEs'))),
+                          RadioListTile<String>(
+                              value: 'de', title: Text(context.tr('langDe'))),
+                          RadioListTile<String>(
+                              value: 'fr', title: Text(context.tr('langFr'))),
+                          RadioListTile<String>(
+                              value: 'pt', title: Text(context.tr('langPt'))),
                         ],
                       ),
                     ),
@@ -175,9 +192,14 @@ class SettingsPage extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.workspace_premium_rounded),
               title: Text(context.tr('premium')),
-              subtitle: Text(context.tr('premiumSub')),
+              subtitle: Text(IAPConfig.paymentsEnabled &&
+                      ref.watch(proProvider).isPro
+                  ? context.tr('proActiveSub')
+                  : context.tr('premiumSub')),
               trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => context.push('/premium'),
+              onTap: () => context.push(IAPConfig.paymentsEnabled
+                  ? '/paywall'
+                  : '/premium'),
             ),
             header(context.tr('sectionSupport')),
             ListTile(

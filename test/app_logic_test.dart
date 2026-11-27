@@ -26,6 +26,49 @@ void main() {
       expect(doc.total, closeTo(263.75, 0.0001));
     });
 
+    test('per-line tax rates aggregate, fallback to document rate', () {
+      const doc = InvoiceDocument(
+        id: 'x',
+        type: DocType.invoice,
+        items: [
+          LineItem(description: 'a', quantity: 1, unitPrice: 100, taxRate: 20),
+          LineItem(description: 'b', quantity: 1, unitPrice: 50, taxRate: 8),
+          LineItem(description: 'c', quantity: 2, unitPrice: 25),
+        ],
+        taxRate: 15,
+      );
+      expect(doc.hasPerLineTax, isTrue);
+      // 100*20% + 50*8% + 50*15% = 20 + 4 + 7.5
+      expect(doc.taxAmount, closeTo(31.5, 0.0001));
+      expect(doc.total, closeTo(231.5, 0.0001));
+    });
+
+    test('per-line tax scales with document discount', () {
+      const doc = InvoiceDocument(
+        id: 'x',
+        type: DocType.invoice,
+        items: [
+          LineItem(description: 'a', quantity: 1, unitPrice: 100, taxRate: 20),
+          LineItem(description: 'b', quantity: 1, unitPrice: 100, taxRate: 10),
+        ],
+        discountType: DiscountType.percent,
+        discountValue: 50,
+      );
+      // Raw tax 30, discount halves the base -> 15
+      expect(doc.taxAmount, closeTo(15, 0.0001));
+      expect(doc.total, closeTo(115, 0.0001));
+    });
+
+    test('per-line tax round-trips through JSON', () {
+      const item = LineItem(
+          description: 'a', quantity: 1, unitPrice: 10, taxRate: 7.5);
+      final restored = LineItem.fromJson(item.toJson());
+      expect(restored.taxRate, 7.5);
+      const plain = LineItem(description: 'b');
+      expect(plain.toJson().containsKey('taxRate'), isFalse);
+      expect(LineItem.fromJson(plain.toJson()).taxRate, isNull);
+    });
+
     test('fixed discount clamps at subtotal', () {
       const doc = InvoiceDocument(
         id: 'x',

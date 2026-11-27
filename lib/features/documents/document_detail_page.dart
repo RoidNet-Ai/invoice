@@ -6,6 +6,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/money.dart';
 import '../../core/store/app_store.dart';
+import '../premium/paywall_gate.dart';
 import '../../core/utils/ext.dart';
 import 'document_widgets.dart';
 
@@ -68,6 +69,7 @@ class DocumentDetailPage extends ConsumerWidget {
                   shipping: doc.shipping,
                   notes: doc.notes,
                   terms: doc.terms,
+                  paymentLink: doc.paymentLink,
                 );
                 final saved = ctrl.saveDocument(copy);
                 if (context.mounted) {
@@ -243,8 +245,12 @@ class DocumentDetailPage extends ConsumerWidget {
                     if (doc.discountAmount > 0)
                       _row(context, context.tr('discount'),
                           '-${formatMoney(doc.discountAmount, doc.currency, lang)}'),
-                    if (doc.taxRate > 0)
-                      _row(context, '${context.tr('tax')} (${doc.taxRate == doc.taxRate.roundToDouble() ? doc.taxRate.toInt() : doc.taxRate}%)',
+                    if (doc.taxAmount > 0)
+                      _row(
+                          context,
+                          doc.hasPerLineTax
+                              ? context.tr('tax')
+                              : '${context.tr('tax')} (${doc.taxRate == doc.taxRate.roundToDouble() ? doc.taxRate.toInt() : doc.taxRate}%)',
                           formatMoney(doc.taxAmount, doc.currency, lang)),
                     if (doc.shipping > 0)
                       _row(context, context.tr('shipping'),
@@ -341,7 +347,10 @@ class DocumentDetailPage extends ConsumerWidget {
 
             // ── Actions ──
             FilledButton.icon(
-              onPressed: () => context.push('/doc/${doc.id}/preview'),
+              onPressed: () async {
+                await maybeShowPdfPaywall(context, ref);
+                if (context.mounted) context.push('/doc/${doc.id}/preview');
+              },
               icon: const Icon(Icons.share_rounded),
               label: Text(context.tr('sharePdf')),
             ),
@@ -396,7 +405,8 @@ class DocumentDetailPage extends ConsumerWidget {
                 label: Text(context.tr('issueReceipt')),
               ),
             ],
-            if (doc.type == DocType.estimate) ...[
+            if (doc.type == DocType.estimate ||
+                doc.type == DocType.proforma) ...[
               if (doc.status == DocStatus.draft) ...[
                 const SizedBox(height: 8),
                 OutlinedButton.icon(

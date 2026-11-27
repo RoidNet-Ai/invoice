@@ -5,7 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/money.dart';
+import 'dart:io';
+
+import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
+
 import '../../core/store/app_store.dart';
+import 'signature_pad.dart';
 import '../../core/utils/ext.dart';
 
 /// Editor for invoices, estimates and receipts. Creates or edits a document.
@@ -32,6 +38,8 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
   final _number = TextEditingController();
   final _notes = TextEditingController();
   final _terms = TextEditingController();
+  final _paymentLink = TextEditingController();
+  String _signaturePath = '';
   final _taxRate = TextEditingController();
   final _shipping = TextEditingController();
   final _discountValue = TextEditingController();
@@ -58,7 +66,7 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
   void dispose() {
     for (final c in [
       _clientName, _clientCompany, _clientEmail, _clientPhone,
-      _clientAddress, _number, _notes, _terms, _taxRate,
+      _clientAddress, _number, _notes, _terms, _paymentLink, _taxRate,
       _shipping, _discountValue,
     ]) {
       c.dispose();
@@ -87,6 +95,8 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
       _numberAllocated = true;
       _notes.text = existing.notes;
       _terms.text = existing.terms;
+      _paymentLink.text = existing.paymentLink;
+      _signaturePath = existing.signaturePath;
       _taxRate.text =
           existing.taxRate == 0 ? '' : existing.taxRate.toString();
       _shipping.text =
@@ -114,6 +124,7 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
           : app.business.defaultTaxRate.toString();
       _notes.text = app.business.defaultNotes;
       _terms.text = app.business.defaultTerms;
+      _paymentLink.text = app.business.defaultPaymentLink;
       if (_type == DocType.invoice) {
         _dueDate = dateKey(DateTime.now()
             .add(Duration(days: app.business.defaultDueDays)));
@@ -131,12 +142,30 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
           (double.tryParse(_discountValue.text) ?? 0).clamp(0, _subtotal),
       };
 
+  /// Tax with per-line rates: each line uses its own rate when set,
+  /// otherwise the document rate. Discount scales the tax base.
+  double get _taxAmount {
+    final docRate = double.tryParse(_taxRate.text) ?? 0;
+    if (_items.any((i) => i.tax.text.trim().isNotEmpty)) {
+      var sum = 0.0;
+      for (final i in _items) {
+        final r = i.tax.text.trim().isEmpty
+            ? docRate
+            : double.tryParse(i.tax.text) ?? 0;
+        sum += i.total * r / 100;
+      }
+      if (_subtotal > 0 && _discountAmount > 0) {
+        sum *= (_subtotal - _discountAmount) / _subtotal;
+      }
+      return sum;
+    }
+    return (_subtotal - _discountAmount) * docRate / 100;
+  }
+
   double get _total =>
       _subtotal -
       _discountAmount +
-      (_subtotal - _discountAmount) *
-          (double.tryParse(_taxRate.text) ?? 0) /
-          100 +
+      _taxAmount +
       (double.tryParse(_shipping.text) ?? 0);
 
   Future<void> _pickDate(bool issue) async {
@@ -253,6 +282,8 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
       amountPaid: _amountPaid,
       notes: _notes.text.trim(),
       terms: _terms.text.trim(),
+      paymentLink: _paymentLink.text.trim(),
+      signaturePath: _signaturePath,
       status: _status,
       linkedDocId: _linkedDocId,
       createdAt: _createdAt,
@@ -276,6 +307,8 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
       DocType.invoice => 'editInvoice',
       DocType.estimate => 'editEstimate',
       DocType.receipt => 'editReceipt',
+      DocType.proforma => 'editProforma',
+      DocType.purchaseOrder => 'editPO',
     };
 
     return Scaffold(
@@ -433,6 +466,10 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                               _items.remove(entry.value);
                             })
                         : null,
+                    onPickImage: () => _pickItemImage(entry.value),
+                    onRemoveImage: entry.value.imagePath != null
+                        ? () => setState(() => entry.value.imagePath = null)
+                        : null,
                   ),
                 )),
             OutlinedButton.icon(
@@ -517,7 +554,10 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
             _TotalsPreview(
               subtotal: _subtotal,
               discount: _discountAmount,
-              taxRate: double.tryParse(_taxRate.text) ?? 0,
+              taxAmount: _taxAmount,
+              taxLabel: _items.any((i) => i.tax.text.trim().isNotEmpty)
+                  ? context.tr('tax')
+                  : '${context.tr('tax')} (${double.tryParse(_taxRate.text) ?? 0}%)',
               shipping: double.tryParse(_shipping.text) ?? 0,
               total: _total,
               currency: _currency,
@@ -532,6 +572,66 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                 maxLines: 2,
                 decoration:
                     InputDecoration(hintText: context.tr('notesHint')),
+              ),
+            ),
+            const SizedBox(height: 8),
+            _LabeledField(
+              label: context.tr('paymentLink'),
+              child: TextField(
+                controller: _paymentLink,
+                keyboardType: TextInputType.url,
+                decoration: InputDecoration(
+                    hintText: context.tr('paymentLinkHint')),
+              ),
+            ),
+            const SizedBox(height: 8),
+            _LabeledField(
+              label: context.tr('signature'),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () async {
+                  final path = await SignaturePadPage.show(context);
+                  if (path != null) setState(() => _signaturePath = path);
+                },
+                child: Container(
+                  height: 64,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    border:
+                        Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+                  ),
+                  child: Row(
+                    children: [
+                      if (_signaturePath.isNotEmpty &&
+                          File(_signaturePath).existsSync())
+                        Expanded(
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Image.file(File(_signaturePath),
+                                height: 48, fit: BoxFit.contain),
+                          ),
+                        )
+                      else
+                        Expanded(
+                          child: Text(context.tr('signHereHint'),
+                              style: TextStyle(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant)),
+                        ),
+                      if (_signaturePath.isNotEmpty)
+                        IconButton(
+                          tooltip: context.tr('removeLogo'),
+                          icon: const Icon(Icons.delete_outline_rounded),
+                          onPressed: () =>
+                              setState(() => _signaturePath = ''),
+                        )
+                      else
+                        const Icon(Icons.draw_rounded),
+                    ],
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 8),
@@ -554,6 +654,17 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _pickItemImage(_EditableItem item) async {
+    final picked = await ImagePicker()
+        .pickImage(source: ImageSource.gallery, maxWidth: 1024);
+    if (picked == null) return;
+    final dir = await getApplicationDocumentsDirectory();
+    final ext = picked.path.split('.').last;
+    final saved = await File(picked.path).copy(
+        '${dir.path}/item_${DateTime.now().millisecondsSinceEpoch}.$ext');
+    setState(() => item.imagePath = saved.path);
   }
 
   Future<void> _showCatalogPicker(AppState app) async {
@@ -616,6 +727,8 @@ class _EditableItem {
     e.qty.text = item.quantity.toString();
     e.price.text = item.unitPrice.toString();
     e.unit.text = item.unit;
+    e.tax.text = item.taxRate?.toString() ?? '';
+    e.imagePath = item.imagePath;
     return e;
   }
 
@@ -623,6 +736,8 @@ class _EditableItem {
   final qty = TextEditingController(text: '1');
   final price = TextEditingController();
   final unit = TextEditingController();
+  final tax = TextEditingController();
+  String? imagePath;
 
   double get total =>
       (double.tryParse(qty.text) ?? 0) * (double.tryParse(price.text) ?? 0);
@@ -632,6 +747,8 @@ class _EditableItem {
         quantity: double.tryParse(qty.text) ?? 1,
         unitPrice: double.tryParse(price.text) ?? 0,
         unit: unit.text.trim(),
+        taxRate: tax.text.trim().isEmpty ? null : double.tryParse(tax.text),
+        imagePath: imagePath,
       );
 
   void dispose() {
@@ -639,6 +756,7 @@ class _EditableItem {
     qty.dispose();
     price.dispose();
     unit.dispose();
+    tax.dispose();
   }
 }
 
@@ -649,12 +767,16 @@ class _ItemCard extends StatelessWidget {
     required this.currency,
     required this.onChanged,
     this.onRemove,
+    this.onPickImage,
+    this.onRemoveImage,
   });
 
   final _EditableItem item;
   final String currency;
   final VoidCallback onChanged;
   final VoidCallback? onRemove;
+  final VoidCallback? onPickImage;
+  final VoidCallback? onRemoveImage;
 
   @override
   Widget build(BuildContext context) {
@@ -727,6 +849,64 @@ class _ItemCard extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                SizedBox(
+                  width: 100,
+                  child: TextField(
+                    controller: item.tax,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    onChanged: (_) => onChanged(),
+                    decoration: InputDecoration(
+                      hintText: context.tr('taxPct'),
+                      isDense: true,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    context.tr('lineTaxHint'),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                ),
+              ],
+            ),
+            if (onPickImage != null) ...[
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  if (item.imagePath != null) ...[
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.file(
+                        File(item.imagePath!),
+                        width: 44,
+                        height: 44,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => Icon(
+                            Icons.broken_image_outlined,
+                            color: theme.colorScheme.onSurfaceVariant),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: context.tr('itemPhotoRemove'),
+                      icon: Icon(Icons.delete_outline_rounded,
+                          color: theme.colorScheme.error),
+                      onPressed: onRemoveImage,
+                    ),
+                  ] else
+                    TextButton.icon(
+                      onPressed: onPickImage,
+                      icon: const Icon(Icons.photo_library_outlined, size: 18),
+                      label: Text(context.tr('itemPhoto')),
+                    ),
+                ],
+              ),
+            ],
           ],
         ),
       ),
@@ -738,7 +918,8 @@ class _TotalsPreview extends StatelessWidget {
   const _TotalsPreview({
     required this.subtotal,
     required this.discount,
-    required this.taxRate,
+    required this.taxAmount,
+    required this.taxLabel,
     required this.shipping,
     required this.total,
     required this.currency,
@@ -746,7 +927,8 @@ class _TotalsPreview extends StatelessWidget {
 
   final double subtotal;
   final double discount;
-  final double taxRate;
+  final double taxAmount;
+  final String taxLabel;
   final double shipping;
   final double total;
   final String currency;
@@ -783,8 +965,7 @@ class _TotalsPreview extends StatelessWidget {
           children: [
             row(context.tr('subtotal'), subtotal),
             if (discount > 0) row(context.tr('discount'), -discount),
-            if (taxRate > 0) row('${context.tr('tax')} ($taxRate%)',
-                (subtotal - discount) * taxRate / 100),
+            if (taxAmount > 0) row(taxLabel, taxAmount),
             if (shipping > 0) row(context.tr('shipping'), shipping),
             const Divider(height: 16),
             row(context.tr('total'), total, bold: true),

@@ -1,0 +1,9 @@
+Our First Release
+
+- Invoices, estimates and receipts as polished PDFs
+- Payment tracking with due dates and partial payments
+- Recurring invoices and due-date reminders
+- Reports with CSV export
+- 154 currencies, Arabic and English
+- Works fully offline, with backup and restore
+- If you enjoy the app, a rating on the App Store helps us keep improving.

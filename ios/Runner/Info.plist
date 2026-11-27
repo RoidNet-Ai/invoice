@@ -2,18 +2,20 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-1953373847953177~9015136075</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>NSCameraUsageDescription</key>
-	<string>Take progress photos for your challenge. Photos stay on your device.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Import contacts as clients for your invoices. Contacts stay on your device.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Choose progress photos for your challenge. Photos stay on your device.</string>
+	<string>Choose your business logo for your invoices. Photos stay on your device.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>75 Soft Challenge Tracker</string>
+	<string>Invoice Generator</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

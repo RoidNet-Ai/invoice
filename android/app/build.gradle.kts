@@ -53,7 +53,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Google test AdMob app ID in debug; real ID in release.
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        }
         release {
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-1953373847953177~9291134176"
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

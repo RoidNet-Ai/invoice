@@ -6,6 +6,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/money.dart';
 import '../../core/store/app_store.dart';
+import 'contacts_import.dart';
 
 class ClientsPage extends ConsumerWidget {
   const ClientsPage({super.key});
@@ -17,7 +18,16 @@ class ClientsPage extends ConsumerWidget {
     final lang = Localizations.localeOf(context).languageCode;
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('clientsTitle'))),
+      appBar: AppBar(
+        title: Text(context.tr('clientsTitle')),
+        actions: [
+          IconButton(
+            tooltip: context.tr('importContacts'),
+            icon: const Icon(Icons.import_contacts_rounded),
+            onPressed: () => showContactsImport(context, ref),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/client/new'),
         icon: const Icon(Icons.person_add_alt_rounded),

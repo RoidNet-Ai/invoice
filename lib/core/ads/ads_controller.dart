@@ -1,0 +1,64 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
+import '../config/ad_config.dart';
+
+/// AdMob lifecycle: UMP consent first, then ads only while the user is not
+/// Pro. Everything is dormant while [AdConfig.adsEnabled] is false.
+class AdsController {
+  AdsController._();
+  static final AdsController instance = AdsController._();
+
+  bool _initialized = false;
+  bool _consentReady = false;
+
+  /// Call once at startup AND again whenever Pro status flips. Ads only ever
+  /// initialize for non-Pro users, and only after the UMP consent flow has
+  /// run (EEA users get the consent form, everyone else is marked through).
+  Future<void> ensureStarted({required bool isPro}) async {
+    if (!AdConfig.adsEnabled) return;
+    if (isPro) return;
+    if (_initialized) return;
+    try {
+      await _gatherConsent();
+      if (!_consentReady) return;
+      await MobileAds.instance.initialize();
+      _initialized = true;
+    } catch (e) {
+      debugPrint('Ads init failed: $e');
+    }
+  }
+
+  Future<void> _gatherConsent() async {
+    final info = ConsentInformation.instance;
+    try {
+      final updated = Completer<bool>();
+      info.requestConsentInfoUpdate(
+        ConsentRequestParameters(),
+        () async {
+          if (await info.isConsentFormAvailable()) {
+            final shown = Completer<void>();
+            ConsentForm.loadAndShowConsentFormIfRequired((error) {
+              if (error != null) {
+                debugPrint('UMP form error: ${error.message}');
+              }
+              shown.complete();
+            });
+            await shown.future;
+          }
+          updated.complete(await info.canRequestAds());
+        },
+        (error) {
+          debugPrint('UMP update failed: ${error.message}');
+          updated.complete(false);
+        },
+      );
+      _consentReady = await updated.future;
+    } catch (e) {
+      debugPrint('UMP consent failed: $e');
+      _consentReady = false;
+    }
+  }
+}

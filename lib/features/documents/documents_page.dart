@@ -63,6 +63,8 @@ class _DocumentsPageState extends ConsumerState<DocumentsPage> {
                   _chip(DocType.estimate, context.tr('filterEstimates')),
                   const SizedBox(width: 8),
                   _chip(DocType.receipt, context.tr('filterReceipts')),
+                  _chip(DocType.proforma, context.tr('filterProforma')),
+                  _chip(DocType.purchaseOrder, context.tr('filterPO')),
                 ],
               ),
             ),

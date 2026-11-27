@@ -15,7 +15,10 @@ import 'features/documents/documents_page.dart';
 import 'features/home/home_page.dart';
 import 'features/items/item_editor_page.dart';
 import 'features/items/items_page.dart';
+import 'features/onboarding/onboarding_page.dart';
 import 'features/pdf/pdf_preview_page.dart';
+import 'features/premium/paywall_gate.dart';
+import 'features/premium/paywall_page.dart';
 import 'features/premium/premium_page.dart';
 import 'features/settings/backup_page.dart';
 import 'features/settings/business_profile_page.dart';
@@ -52,8 +55,19 @@ final _router = GoRouter(
     ),
     GoRoute(
       path: '/doc/new/:type',
-      builder: (_, state) =>
-          DocumentEditorPage(docType: docTypeFrom(state.pathParameters['type'])),
+      builder: (_, state) => NewDocumentGate(
+          docType: docTypeFrom(state.pathParameters['type'])),
+    ),
+    GoRoute(
+      path: '/onboarding',
+      builder: (_, _) => const OnboardingPage(),
+    ),
+    GoRoute(
+      path: '/paywall',
+      builder: (_, state) => PaywallPage(
+          trigger: state.extra is PaywallTrigger
+              ? state.extra as PaywallTrigger
+              : PaywallTrigger.settings),
     ),
     GoRoute(
       path: '/doc/:id',
@@ -130,15 +144,28 @@ class InvoiceApp extends ConsumerWidget {
       routerConfig: _router,
       onGenerateTitle: (context) => context.tr('appName'),
       locale: locale,
-      supportedLocales: const [Locale('en'), Locale('ar')],
+      supportedLocales: const [
+        Locale('en'),
+        Locale('ar'),
+        Locale('tr'),
+        Locale('es'),
+        Locale('de'),
+        Locale('fr'),
+        Locale('pt'),
+      ],
       localeResolutionCallback: (l, supported) {
-        if (l != null && l.languageCode == 'ar') return const Locale('ar');
+        const codes = {'en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'};
+        if (l != null && codes.contains(l.languageCode)) {
+          return Locale(l.languageCode);
+        }
         return const Locale('en');
       },
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       themeMode: mode,
-      theme: appTheme(Brightness.light, accent, arabic: arabic),
-      darkTheme: appTheme(Brightness.dark, accent, arabic: arabic),
+      theme: appTheme(Brightness.light, accent,
+            arabic: arabic, fontFamily: brandFontFor(effectiveCode)),
+      darkTheme: appTheme(Brightness.dark, accent,
+            arabic: arabic, fontFamily: brandFontFor(effectiveCode)),
     );
   }
 }

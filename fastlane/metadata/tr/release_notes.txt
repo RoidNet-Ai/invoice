@@ -1,0 +1,9 @@
+İlk Sürümümüz
+
+- Şık PDF'ler halinde fatura, teklif ve makbuz
+- Vade ve kısmi ödeme ile ödeme takibi
+- Yinelenen faturalar ve vade hatırlatmaları
+- CSV dışa aktarma ile raporlar
+- 154 para birimi, 7 dil
+- Tamamen çevrimdışı, yedekleme ve geri yükleme
+- Beğendiyseniz App Store puanınız gelişmemize yardım eder.

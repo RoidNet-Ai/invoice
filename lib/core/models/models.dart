@@ -2,7 +2,7 @@
 /// All serialization is hand-written JSON (no codegen) for CI stability.
 library;
 
-enum DocType { invoice, estimate, receipt }
+enum DocType { invoice, estimate, receipt, proforma, purchaseOrder }
 
 enum DocStatus {
   draft,
@@ -48,12 +48,17 @@ class BusinessProfile {
     this.defaultNotes = '',
     this.defaultTerms = '',
     this.defaultDueDays = 14,
+    this.defaultPaymentLink = '',
     this.invoicePrefix = 'INV-',
     this.estimatePrefix = 'EST-',
     this.receiptPrefix = 'RCT-',
+    this.proformaPrefix = 'PRO-',
+    this.poPrefix = 'PO-',
     this.nextInvoiceNumber = 1,
     this.nextEstimateNumber = 1,
     this.nextReceiptNumber = 1,
+    this.nextProformaNumber = 1,
+    this.nextPoNumber = 1,
     this.templateId = 'classic',
     this.accentColor = 0xFF1B5E20,
     this.pdfLanguage = 'auto',
@@ -71,13 +76,18 @@ class BusinessProfile {
   final double defaultTaxRate;
   final String defaultNotes;
   final String defaultTerms;
+  final String defaultPaymentLink;
   final int defaultDueDays;
   final String invoicePrefix;
   final String estimatePrefix;
   final String receiptPrefix;
+  final String proformaPrefix;
+  final String poPrefix;
   final int nextInvoiceNumber;
   final int nextEstimateNumber;
   final int nextReceiptNumber;
+  final int nextProformaNumber;
+  final int nextPoNumber;
   final String templateId;
   final int accentColor;
 
@@ -97,13 +107,18 @@ class BusinessProfile {
     double? defaultTaxRate,
     String? defaultNotes,
     String? defaultTerms,
+    String? defaultPaymentLink,
     int? defaultDueDays,
     String? invoicePrefix,
     String? estimatePrefix,
     String? receiptPrefix,
+    String? proformaPrefix,
+    String? poPrefix,
     int? nextInvoiceNumber,
     int? nextEstimateNumber,
     int? nextReceiptNumber,
+    int? nextProformaNumber,
+    int? nextPoNumber,
     String? templateId,
     int? accentColor,
     String? pdfLanguage,
@@ -121,6 +136,7 @@ class BusinessProfile {
         defaultTaxRate: defaultTaxRate ?? this.defaultTaxRate,
         defaultNotes: defaultNotes ?? this.defaultNotes,
         defaultTerms: defaultTerms ?? this.defaultTerms,
+        defaultPaymentLink: defaultPaymentLink ?? this.defaultPaymentLink,
         defaultDueDays: defaultDueDays ?? this.defaultDueDays,
         invoicePrefix: invoicePrefix ?? this.invoicePrefix,
         estimatePrefix: estimatePrefix ?? this.estimatePrefix,
@@ -128,6 +144,10 @@ class BusinessProfile {
         nextInvoiceNumber: nextInvoiceNumber ?? this.nextInvoiceNumber,
         nextEstimateNumber: nextEstimateNumber ?? this.nextEstimateNumber,
         nextReceiptNumber: nextReceiptNumber ?? this.nextReceiptNumber,
+        proformaPrefix: proformaPrefix ?? this.proformaPrefix,
+        poPrefix: poPrefix ?? this.poPrefix,
+        nextProformaNumber: nextProformaNumber ?? this.nextProformaNumber,
+        nextPoNumber: nextPoNumber ?? this.nextPoNumber,
         templateId: templateId ?? this.templateId,
         accentColor: accentColor ?? this.accentColor,
         pdfLanguage: pdfLanguage ?? this.pdfLanguage,
@@ -146,6 +166,7 @@ class BusinessProfile {
         'defaultTaxRate': defaultTaxRate,
         'defaultNotes': defaultNotes,
         'defaultTerms': defaultTerms,
+        'defaultPaymentLink': defaultPaymentLink,
         'defaultDueDays': defaultDueDays,
         'invoicePrefix': invoicePrefix,
         'estimatePrefix': estimatePrefix,
@@ -153,6 +174,10 @@ class BusinessProfile {
         'nextInvoiceNumber': nextInvoiceNumber,
         'nextEstimateNumber': nextEstimateNumber,
         'nextReceiptNumber': nextReceiptNumber,
+        'proformaPrefix': proformaPrefix,
+        'poPrefix': poPrefix,
+        'nextProformaNumber': nextProformaNumber,
+        'nextPoNumber': nextPoNumber,
         'templateId': templateId,
         'accentColor': accentColor,
         'pdfLanguage': pdfLanguage,
@@ -171,13 +196,18 @@ class BusinessProfile {
         defaultTaxRate: (j['defaultTaxRate'] as num?)?.toDouble() ?? 0,
         defaultNotes: (j['defaultNotes'] as String?) ?? '',
         defaultTerms: (j['defaultTerms'] as String?) ?? '',
+        defaultPaymentLink: (j['defaultPaymentLink'] as String?) ?? '',
         defaultDueDays: (j['defaultDueDays'] as int?) ?? 14,
         invoicePrefix: (j['invoicePrefix'] as String?) ?? 'INV-',
         estimatePrefix: (j['estimatePrefix'] as String?) ?? 'EST-',
         receiptPrefix: (j['receiptPrefix'] as String?) ?? 'RCT-',
+        proformaPrefix: (j['proformaPrefix'] as String?) ?? 'PRO-',
+        poPrefix: (j['poPrefix'] as String?) ?? 'PO-',
         nextInvoiceNumber: (j['nextInvoiceNumber'] as int?) ?? 1,
         nextEstimateNumber: (j['nextEstimateNumber'] as int?) ?? 1,
         nextReceiptNumber: (j['nextReceiptNumber'] as int?) ?? 1,
+        nextProformaNumber: (j['nextProformaNumber'] as int?) ?? 1,
+        nextPoNumber: (j['nextPoNumber'] as int?) ?? 1,
         templateId: (j['templateId'] as String?) ?? 'classic',
         accentColor: (j['accentColor'] as int?) ?? 0xFF1B5E20,
         pdfLanguage: (j['pdfLanguage'] as String?) ?? 'auto',
@@ -301,12 +331,20 @@ class LineItem {
     this.quantity = 1,
     this.unitPrice = 0,
     this.unit = '',
+    this.taxRate,
+    this.imagePath,
   });
 
   final String description;
   final double quantity;
   final double unitPrice;
   final String unit;
+
+  /// Per-line tax rate in percent. Null inherits the document-level rate.
+  final double? taxRate;
+
+  /// Optional photo of the item, stored in the app documents directory.
+  final String? imagePath;
 
   double get total => quantity * unitPrice;
 
@@ -315,12 +353,16 @@ class LineItem {
     double? quantity,
     double? unitPrice,
     String? unit,
+    double? taxRate,
+    String? imagePath,
   }) =>
       LineItem(
         description: description ?? this.description,
         quantity: quantity ?? this.quantity,
         unitPrice: unitPrice ?? this.unitPrice,
         unit: unit ?? this.unit,
+        taxRate: taxRate ?? this.taxRate,
+        imagePath: imagePath ?? this.imagePath,
       );
 
   Map<String, dynamic> toJson() => {
@@ -328,6 +370,8 @@ class LineItem {
         'quantity': quantity,
         'unitPrice': unitPrice,
         'unit': unit,
+        if (taxRate != null) 'taxRate': taxRate,
+        if (imagePath != null) 'imagePath': imagePath,
       };
 
   factory LineItem.fromJson(Map<String, dynamic> j) => LineItem(
@@ -335,6 +379,8 @@ class LineItem {
         quantity: (j['quantity'] as num?)?.toDouble() ?? 1,
         unitPrice: (j['unitPrice'] as num?)?.toDouble() ?? 0,
         unit: (j['unit'] as String?) ?? '',
+        taxRate: (j['taxRate'] as num?)?.toDouble(),
+        imagePath: j['imagePath'] as String?,
       );
 }
 
@@ -431,6 +477,8 @@ class InvoiceDocument {
     this.amountPaid = 0,
     this.notes = '',
     this.terms = '',
+    this.paymentLink = '',
+    this.signaturePath = '',
     this.status = DocStatus.draft,
     this.linkedDocId,
     this.createdAt = '',
@@ -460,6 +508,12 @@ class InvoiceDocument {
   final double amountPaid;
   final String notes;
   final String terms;
+
+  /// Optional online-payment URL printed on the PDF (user-pasted).
+  final String paymentLink;
+
+  /// Local PNG path of the captured client signature (empty = none).
+  final String signaturePath;
   final DocStatus status;
 
   /// estimate -> invoice it was converted to; receipt -> invoice it settles.
@@ -477,7 +531,27 @@ class InvoiceDocument {
       };
 
   double get taxable => subtotal - discountAmount;
-  double get taxAmount => taxable * taxRate / 100;
+
+  /// True when at least one line carries its own tax rate.
+  bool get hasPerLineTax => items.any((i) => i.taxRate != null);
+
+  /// Effective tax rate for a line: its own rate, else the document rate.
+  double taxRateFor(LineItem item) => item.taxRate ?? taxRate;
+
+  double get taxAmount {
+    if (hasPerLineTax) {
+      var sum = 0.0;
+      for (final item in items) {
+        sum += item.total * taxRateFor(item) / 100;
+      }
+      // Document discount reduces the tax base proportionally.
+      if (subtotal > 0 && discountAmount > 0) {
+        sum *= (subtotal - discountAmount) / subtotal;
+      }
+      return sum;
+    }
+    return taxable * taxRate / 100;
+  }
   double get total => taxable + taxAmount + shipping;
   double get balanceDue => total - amountPaid;
 
@@ -508,6 +582,8 @@ class InvoiceDocument {
     double? amountPaid,
     String? notes,
     String? terms,
+    String? paymentLink,
+    String? signaturePath,
     DocStatus? status,
     String? Function()? linkedDocId,
     String? updatedAt,
@@ -533,6 +609,8 @@ class InvoiceDocument {
         amountPaid: amountPaid ?? this.amountPaid,
         notes: notes ?? this.notes,
         terms: terms ?? this.terms,
+        paymentLink: paymentLink ?? this.paymentLink,
+        signaturePath: signaturePath ?? this.signaturePath,
         status: status ?? this.status,
         linkedDocId: linkedDocId != null ? linkedDocId() : this.linkedDocId,
         createdAt: createdAt,
@@ -560,6 +638,8 @@ class InvoiceDocument {
         'amountPaid': amountPaid,
         'notes': notes,
         'terms': terms,
+        'paymentLink': paymentLink,
+        'signaturePath': signaturePath,
         'status': status.name,
         'linkedDocId': linkedDocId,
         'createdAt': createdAt,
@@ -591,6 +671,8 @@ class InvoiceDocument {
         amountPaid: (j['amountPaid'] as num?)?.toDouble() ?? 0,
         notes: (j['notes'] as String?) ?? '',
         terms: (j['terms'] as String?) ?? '',
+        paymentLink: (j['paymentLink'] as String?) ?? '',
+        signaturePath: (j['signaturePath'] as String?) ?? '',
         status: docStatusFrom(j['status'] as String?),
         linkedDocId: j['linkedDocId'] as String?,
         createdAt: (j['createdAt'] as String?) ?? '',

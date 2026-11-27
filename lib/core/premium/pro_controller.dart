@@ -1,0 +1,176 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../config/iap_config.dart';
+import '../models/models.dart';
+
+/// Pro entitlements, RevenueCat offerings and free-tier limits.
+///
+/// While [IAPConfig.paymentsEnabled] is false the controller never touches the
+/// SDK: [isPro] reports true so the whole app stays unlocked, exactly as the
+/// app shipped before monetization.
+class ProState {
+  const ProState({
+    this.isPro = true,
+    this.offerings,
+    this.ready = false,
+    this.purchasing = false,
+  });
+
+  final bool isPro;
+  final Offerings? offerings;
+  final bool ready;
+  final bool purchasing;
+
+  ProState copyWith({
+    bool? isPro,
+    Offerings? offerings,
+    bool? ready,
+    bool? purchasing,
+  }) =>
+      ProState(
+        isPro: isPro ?? this.isPro,
+        offerings: offerings ?? this.offerings,
+        ready: ready ?? this.ready,
+        purchasing: purchasing ?? this.purchasing,
+      );
+}
+
+final proProvider = NotifierProvider<ProController, ProState>(ProController.new);
+
+class ProController extends Notifier<ProState> {
+  @override
+  ProState build() {
+    if (!IAPConfig.paymentsEnabled) return const ProState(isPro: true);
+    _init();
+    return const ProState(isPro: false);
+  }
+
+  Future<void> _init() async {
+    try {
+      final key = defaultTargetPlatform == TargetPlatform.iOS
+          ? IAPConfig.revenueCatIosKey
+          : IAPConfig.revenueCatAndroidKey;
+      if (key.isEmpty) return;
+      await Purchases.configure(PurchasesConfiguration(key));
+      Purchases.addCustomerInfoUpdateListener(_onCustomerInfo);
+      final info = await Purchases.getCustomerInfo();
+      final offerings = await Purchases.getOfferings();
+      state = state.copyWith(
+        isPro: _hasPro(info),
+        offerings: offerings,
+        ready: true,
+      );
+    } catch (e) {
+      debugPrint('Pro init failed: $e');
+    }
+  }
+
+  void _onCustomerInfo(CustomerInfo info) {
+    state = state.copyWith(isPro: _hasPro(info));
+  }
+
+  bool _hasPro(CustomerInfo info) =>
+      info.entitlements.all[IAPConfig.entitlement]?.isActive ?? false;
+
+  /// The main offering's packages, or null when offerings aren't loaded.
+  List<Package>? get packages {
+    final offerings = state.offerings;
+    if (offerings == null) return null;
+    for (final id in IAPConfig.offeringIds) {
+      final o = offerings.all[id];
+      if (o != null) return o.availablePackages;
+    }
+    return offerings.current?.availablePackages;
+  }
+
+  Package? packageFor(String productId) {
+    for (final p in packages ?? const <Package>[]) {
+      if (p.storeProduct.identifier == productId) return p;
+    }
+    return null;
+  }
+
+  /// The discounted welcome-offer package, when the store exposes it.
+  /// The catalog keeps it in the separate "welcome" offering.
+  Package? get welcomePackage {
+    final offering = state.offerings?.all[IAPConfig.welcomeOfferingId];
+    for (final p in offering?.availablePackages ?? const <Package>[]) {
+      if (p.storeProduct.identifier == IAPConfig.welcomeYearlyId) return p;
+    }
+    return null;
+  }
+
+  Future<bool> purchase(Package package) async {
+    if (state.purchasing) return false;
+    state = state.copyWith(purchasing: true);
+    try {
+      final result = await Purchases.purchase(PurchaseParams.package(package));
+      final pro = _hasPro(result.customerInfo);
+      state = state.copyWith(isPro: pro, purchasing: false);
+      if (pro) {
+        await _markTrialReminderIfNeeded(package);
+      }
+      return pro;
+    } catch (e) {
+      state = state.copyWith(purchasing: false);
+      debugPrint('Purchase failed: $e');
+      rethrow;
+    }
+  }
+
+  /// True when at least one entitlement came back active after restore.
+  Future<bool> restore() async {
+    try {
+      final info = await Purchases.restorePurchases();
+      final pro = _hasPro(info);
+      state = state.copyWith(isPro: pro);
+      return pro;
+    } catch (e) {
+      debugPrint('Restore failed: $e');
+      return false;
+    }
+  }
+
+  /// Schedules the day-6 trial reminder line promised on the paywall when a
+  /// yearly package carrying a free trial is purchased.
+  Future<void> _markTrialReminderIfNeeded(Package package) async {
+    if (package.storeProduct.identifier != IAPConfig.yearlyId) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final trialEnd = DateTime.now()
+          .add(const Duration(days: IAPConfig.yearlyTrialDays))
+          .millisecondsSinceEpoch;
+      await prefs.setInt('pro_trial_end', trialEnd);
+      // The reminder notification itself is scheduled by ReminderService,
+      // which reads this marker on the next app start.
+    } catch (e) {
+      debugPrint('Trial marker failed: $e');
+    }
+  }
+}
+
+/// Invoices created in the current calendar month (free-tier meter).
+int invoicesThisMonth(List<InvoiceDocument> docs) {
+  final now = DateTime.now();
+  final prefix =
+      '${now.year}-${now.month.toString().padLeft(2, '0')}';
+  return docs
+      .where((d) => d.type == DocType.invoice && d.issueDate.startsWith(prefix))
+      .length;
+}
+
+/// Whether creating one more invoice stays inside the free tier.
+bool canCreateInvoice(bool isPro, List<InvoiceDocument> docs) {
+  if (!IAPConfig.paymentsEnabled) return true;
+  if (isPro) return true;
+  return invoicesThisMonth(docs) < IAPConfig.freeMonthlyInvoiceLimit;
+}
+
+/// PDF watermark rule: free users get one, Pro doesn't.
+bool pdfHasWatermark(bool isPro) {
+  if (!IAPConfig.paymentsEnabled) return false;
+  return !isPro;
+}

@@ -2,15 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 /// App-wide Material 3 theme. All colors and text styles come from here,
 /// never hardcoded inline (RoidNet standard).
+/// UI locales: en/ar use the Almarai brand font; tr/es/de/fr/pt use Inter,
+/// which covers Latin Extended-A (Turkish s-cedilla, dotless i, g-breve...).
+String brandFontFor(String languageCode) =>
+    (languageCode == 'en' || languageCode == 'ar') ? 'Almarai' : 'Inter';
+
 ThemeData appTheme(Brightness brightness, Color seedColor,
-    {bool arabic = false}) {
+    {bool arabic = false, String fontFamily = 'Almarai'}) {
   final scheme = ColorScheme.fromSeed(
     seedColor: seedColor,
     brightness: brightness,
   );
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
-  // Almarai (OFL) is the brand font in both languages.
-  final textTheme = base.textTheme.apply(fontFamily: 'Almarai');
+  // Bundled OFL brand fonts (Almarai for en/ar, Inter for Latin Extended).
+  final textTheme = base.textTheme.apply(fontFamily: fontFamily);
 
   return base.copyWith(
     textTheme: textTheme,

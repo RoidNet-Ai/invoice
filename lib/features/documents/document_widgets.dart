@@ -46,12 +46,16 @@ String docTypeLabel(BuildContext context, DocType type) => switch (type) {
       DocType.invoice => context.tr('typeInvoice'),
       DocType.estimate => context.tr('typeEstimate'),
       DocType.receipt => context.tr('typeReceipt'),
+      DocType.proforma => context.tr('typeProforma'),
+      DocType.purchaseOrder => context.tr('typePO'),
     };
 
 IconData docTypeIcon(DocType type) => switch (type) {
       DocType.invoice => Icons.receipt_long_rounded,
       DocType.estimate => Icons.request_quote_rounded,
       DocType.receipt => Icons.payments_rounded,
+      DocType.proforma => Icons.article_outlined,
+      DocType.purchaseOrder => Icons.shopping_cart_outlined,
     };
 
 class DocumentTile extends StatelessWidget {

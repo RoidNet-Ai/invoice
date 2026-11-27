@@ -1,0 +1,32 @@
+Fatura Kesme & Makbuz - saniyeler içinde profesyonel fatura, teklif ve makbuz.
+
+Tablolarla uğraşmadan telefonundan müşteriye satış yapmak isteyen serbest çalışanlar ve küçük işletmeler için tasarlandı. Kalemleri yazın, müşteriyi seçin, toplantıdan çıkmadan şık bir PDF paylaşın.
+
+FATURALAMAK İÇİN HER ŞEY
+
+- Otomatik numaralandırma ile fatura, teklif ve makbuz
+- Teklifi tek dokunuşla faturaya dönüştürün
+- Kalem bazında KDV, indirim ve birim fiyat, siz yazarken hesaplanır
+- Doğru simgelerle 154 para birimi
+- Her PDF'de logonuz, firma bilgileriniz ve marka renginiz
+
+ÖDEMENİZİ ZAMANINDA ALIN
+
+- Fatura bazında vade, bakiye ve kısmi ödeme takibi
+- Vadesi gelen ve geçen faturalar için yerel hatırlatmalar
+- Takviminize göre otomatik yinelenen faturalar
+- Gelir, alacak ve gecikme raporları, CSV dışa aktarma
+
+VERİLERİNİZ SİZDE KALIR
+
+- Tamamen çevrimdışı çalışır, hesap ve kayıt gerekmez
+- Müşteriler ve kalemler tek dokunuşla tekrar kullanım için saklanır
+- Tüm verilerinizi dosya olarak yedekleyin ve geri yükleyin
+- Türkçe dahil 7 dilli arayüz
+
+Hız için tasarlandı: çoğu fatura bir dakikanın altında hazır. Müşteriniz temiz bir PDF alır, siz kimin ödediğini net görürsünüz.
+
+İndirin ve ilk faturanızı bugün gönderin.
+
+Destek: info@roidnet.com
+Kullanım Koşulları: https://roidnet.com/links/app-terms.html

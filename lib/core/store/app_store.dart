@@ -222,11 +222,15 @@ class AppController extends Notifier<AppState> {
       DocType.invoice => (b.invoicePrefix, b.nextInvoiceNumber),
       DocType.estimate => (b.estimatePrefix, b.nextEstimateNumber),
       DocType.receipt => (b.receiptPrefix, b.nextReceiptNumber),
+      DocType.proforma => (b.proformaPrefix, b.nextProformaNumber),
+      DocType.purchaseOrder => (b.poPrefix, b.nextPoNumber),
     };
     final next = switch (type) {
       DocType.invoice => b.copyWith(nextInvoiceNumber: n + 1),
       DocType.estimate => b.copyWith(nextEstimateNumber: n + 1),
       DocType.receipt => b.copyWith(nextReceiptNumber: n + 1),
+      DocType.proforma => b.copyWith(nextProformaNumber: n + 1),
+      DocType.purchaseOrder => b.copyWith(nextPoNumber: n + 1),
     };
     _set(state.copyWith(business: next));
     return '$prefix${n.toString().padLeft(4, '0')}';
@@ -364,8 +368,9 @@ class AppController extends Notifier<AppState> {
   /// Converts an estimate to a new invoice, copying all content.
   InvoiceDocument convertEstimateToInvoice(String estimateId) {
     final est = state.documents.where((d) => d.id == estimateId).firstOrNull;
-    if (est == null || est.type != DocType.estimate) {
-      throw StateError('Not an estimate');
+    if (est == null ||
+        (est.type != DocType.estimate && est.type != DocType.proforma)) {
+      throw StateError('Not an estimate or proforma');
     }
     final number = allocateNumber(DocType.invoice);
     final invoice = InvoiceDocument(

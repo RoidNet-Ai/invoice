@@ -1,0 +1,40 @@
+Easy Invoice Maker & Receipts - professional invoices, estimates and receipts in seconds.
+
+Built for freelancers, contractors and small businesses who want to bill clients from their phone without spreadsheets or subscriptions to get started. Type your items, pick a client, and share a polished PDF before you leave the meeting.
+
+EVERYTHING YOU NEED TO BILL
+
+- Create invoices, estimates and receipts with automatic numbering
+- Convert an estimate into an invoice with one tap
+- Itemized lines with quantity, unit price, discount and tax calculated as you type
+- 154 currencies with correct symbols and formatting
+- Your logo, business details and accent color on every PDF
+
+GET PAID ON TIME
+
+- Due dates, balances and partial payments tracked per invoice
+- Local reminders when invoices become due or overdue
+- Recurring invoices created automatically on your schedule
+- Reports for income, outstanding and overdue amounts, with CSV export
+
+YOUR DATA STAYS YOURS
+
+- Works fully offline - no account, no sign-up
+- Clients and items saved for one-tap reuse
+- Backup and restore everything as a file you keep
+- Full Arabic and English interface, right-to-left included
+
+MORE WAYS TO BILL
+
+- Client signatures captured on screen
+- Photos on line items and per-line tax rates
+- Online payment link shown on every PDF
+- Proforma invoices and purchase orders
+- Import clients from your contacts
+
+Designed for speed: most invoices take under a minute. Your clients get a clean, professional PDF; you get a clear picture of who paid and who did not.
+
+Download and send your first invoice today.
+
+For support: info@roidnet.com
+Terms of Use: https://roidnet.com/links/app-terms.html
