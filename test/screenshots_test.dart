@@ -14,6 +14,7 @@ import 'package:invoice/features/settings/recurring_page.dart';
 import 'package:invoice/features/documents/document_editor_page.dart';
 import 'package:invoice/features/items/items_page.dart';
 import 'package:invoice/features/settings/settings_page.dart';
+import 'package:invoice/features/settings/backup_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'seed.dart';
@@ -72,8 +73,17 @@ void main() {
     Widget page, {
     required bool arabic,
   }) async {
-    tester.view.physicalSize = const Size(1170, 2532);
-    tester.view.devicePixelRatio = 3.0;
+    // Store targets: phone (Play feature frames), apple (App Store iPhone
+    // Dynamic Island medium, 1179x2556), ipad (App Store iPad 13-inch).
+    final sizeNameEnv = Platform.environment['GOLDEN_SIZE'] ?? 'phone';
+    final (physical, ratio) = switch (sizeNameEnv) {
+      'apple' => (const Size(1179, 2556), 3.0),
+      'ipad' => (const Size(2064, 2752), 2.0),
+      _ => (const Size(1170, 2532), 3.0),
+    };
+    final dir = sizeNameEnv == 'phone' ? 'goldens' : 'goldens/$sizeNameEnv';
+    tester.view.physicalSize = physical;
+    tester.view.devicePixelRatio = ratio;
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
@@ -95,7 +105,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('goldens/${name}_${arabic ? 'ar' : 'en'}.png'));
+        matchesGoldenFile('$dir/${name}_${arabic ? 'ar' : 'en'}.png'));
   }
 
   group('screenshots', () {
@@ -121,6 +131,8 @@ void main() {
               arabic: arabic));
       testWidgets('items ${arabic ? "AR" : "EN"}',
           (t) => shot(t, 'items', const ItemsPage(), arabic: arabic));
+      testWidgets('backup ${arabic ? "AR" : "EN"}',
+          (t) => shot(t, 'backup', const BackupPage(), arabic: arabic));
     }
   });
 }
