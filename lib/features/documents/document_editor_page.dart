@@ -322,12 +322,14 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                     label: context.tr('currency'),
                     child: DropdownButtonFormField<String>(
                       initialValue: _currency,
+                      isExpanded: true,
                       decoration: const InputDecoration(),
                       items: kCurrencies
                           .map((c) => DropdownMenuItem(
                                 value: c.code,
                                 child: Text(
                                     '${c.code} · ${c.name(lang)}',
+                                    maxLines: 1,
                                     overflow: TextOverflow.ellipsis),
                               ))
                           .toList(),

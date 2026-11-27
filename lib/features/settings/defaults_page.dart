@@ -96,12 +96,14 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
             section(context.tr('documentDefaults')),
             DropdownButtonFormField<String>(
               initialValue: _currency,
+              isExpanded: true,
               decoration:
                   InputDecoration(labelText: context.tr('defaultCurrency')),
               items: kCurrencies
                   .map((c) => DropdownMenuItem(
                         value: c.code,
                         child: Text('${c.code} · ${c.name(lang)}',
+                            maxLines: 1,
                             overflow: TextOverflow.ellipsis),
                       ))
                   .toList(),

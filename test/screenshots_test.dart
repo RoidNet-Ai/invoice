@@ -11,6 +11,8 @@ import 'package:invoice/features/documents/documents_page.dart';
 import 'package:invoice/features/home/home_page.dart';
 import 'package:invoice/features/reports/reports_page.dart';
 import 'package:invoice/features/settings/recurring_page.dart';
+import 'package:invoice/features/documents/document_editor_page.dart';
+import 'package:invoice/features/items/items_page.dart';
 import 'package:invoice/features/settings/settings_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,6 +30,19 @@ void main() {
   }
 
   setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    // Settings page shows the app version; no plugin in tests.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+      const MethodChannel('dev.fluttercommunity.plus/package_info'),
+      (call) async => {
+        'appName': 'invoice',
+        'packageName': 'com.roidnet.invoice',
+        'version': '1.0.1',
+        'buildNumber': '2',
+        'buildSignature': '',
+      },
+    );
     // Real fonts so goldens show actual typography (incl. Arabic).
     for (final f in [
       'Almarai-Regular.ttf',
@@ -101,6 +116,11 @@ void main() {
           (t) => shot(t, 'reports', const ReportsPage(), arabic: arabic));
       testWidgets('recurring ${arabic ? "AR" : "EN"}',
           (t) => shot(t, 'recurring', const RecurringPage(), arabic: arabic));
+      testWidgets('editor ${arabic ? "AR" : "EN"}',
+          (t) => shot(t, 'editor', const DocumentEditorPage(docId: 'd1'),
+              arabic: arabic));
+      testWidgets('items ${arabic ? "AR" : "EN"}',
+          (t) => shot(t, 'items', const ItemsPage(), arabic: arabic));
     }
   });
 }
