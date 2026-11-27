@@ -55,8 +55,8 @@ void main() {
     Widget page, {
     required bool arabic,
   }) async {
-    tester.view.physicalSize = const Size(1080, 2280);
-    tester.view.devicePixelRatio = 2.0;
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(

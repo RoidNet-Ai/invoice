@@ -95,7 +95,7 @@ class HomePage extends ConsumerWidget {
                     value:
                         formatMoneyCompact(paidThisMonth(app), currency, lang),
                     icon: Icons.payments_outlined,
-                    color: const Color(0xFF2E7D32),
+                    color: paidColor(context),
                   ),
                 ),
                 const SizedBox(width: 12),

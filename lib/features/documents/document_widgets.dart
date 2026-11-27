@@ -19,18 +19,26 @@ String statusLabel(BuildContext context, InvoiceDocument doc) {
   };
 }
 
+/// Paid/success green tuned per brightness so chip text always passes
+/// WCAG AA (4.5:1) against its tinted background.
+Color paidColor(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.light
+        ? const Color(0xFF1B5E20)
+        : const Color(0xFF81C784);
+
 Color statusColor(BuildContext context, InvoiceDocument doc) {
   final scheme = Theme.of(context).colorScheme;
   if (doc.isOverdue) return scheme.error;
   return switch (doc.status) {
-    DocStatus.draft => scheme.outline,
+    // outline (4.06:1) fails AA for text; onSurfaceVariant is 8.4:1.
+    DocStatus.draft => scheme.onSurfaceVariant,
     DocStatus.sent => scheme.primary,
     DocStatus.partiallyPaid => scheme.tertiary,
-    DocStatus.paid => const Color(0xFF2E7D32),
-    DocStatus.accepted => const Color(0xFF2E7D32),
+    DocStatus.paid => paidColor(context),
+    DocStatus.accepted => paidColor(context),
     DocStatus.declined => scheme.error,
-    DocStatus.issued => const Color(0xFF2E7D32),
-    DocStatus.cancelled => scheme.outline,
+    DocStatus.issued => paidColor(context),
+    DocStatus.cancelled => scheme.onSurfaceVariant,
   };
 }
 
@@ -67,7 +75,7 @@ class DocumentTile extends StatelessWidget {
           child: Row(
             children: [
               CircleAvatar(
-                backgroundColor: color.withValues(alpha: 0.12),
+                backgroundColor: color.withValues(alpha: 0.14),
                 child: Icon(docTypeIcon(doc.type), color: color, size: 22),
               ),
               const SizedBox(width: 12),
@@ -111,7 +119,7 @@ class DocumentTile extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
-                      color: color.withValues(alpha: 0.12),
+                      color: color.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(

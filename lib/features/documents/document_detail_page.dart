@@ -139,7 +139,7 @@ class DocumentDetailPage extends ConsumerWidget {
                                 horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
                               color: statusColor(context, doc)
-                                  .withValues(alpha: 0.12),
+                                  .withValues(alpha: 0.14),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
