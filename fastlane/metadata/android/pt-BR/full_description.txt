@@ -11,7 +11,7 @@ O Recibo Online & Orçamento foi feito para autônomos, MEI e pequenos negócios
 
 📄 Documentos Profissionais
 
-Tudo o que um emissor precisa: imposto por linha com alíquotas diferentes, descontos, pagamentos parciais e numeração automática. 154 moedas com símbolos corretos (R$ incluído). Adicione fotos aos itens, capture a assinatura do cliente na tela e mostre seu link de pagamento online no PDF. Compartilhe o PDF por WhatsApp, e-mail ou impressão.
+Tudo o que um emissor precisa: imposto por linha com alíquotas diferentes, descontos, pagamentos parciais e numeração automática. 152 moedas com símbolos corretos (R$ incluído). Adicione fotos aos itens, capture a assinatura do cliente na tela e mostre seu link de pagamento online no PDF. Compartilhe o PDF por WhatsApp, e-mail ou impressão.
 
 ✅ Alíquotas diferentes por item
 ✅ Itens com fotos e assinatura do cliente

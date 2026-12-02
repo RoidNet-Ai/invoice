@@ -7,7 +7,7 @@ TODO LO QUE NECESITAS PARA FACTURAR
 - Facturas, presupuestos y recibos con numeración automática
 - Convierte un presupuesto en factura con un toque
 - Líneas con cantidad, precio, descuento e IVA calculados al escribir
-- 154 monedas con símbolos y formato correctos
+- 152 monedas con símbolos y formato correctos
 - Tu logo, datos fiscales y color en cada PDF
 
 COBRA A TIEMPO

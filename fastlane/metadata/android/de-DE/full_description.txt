@@ -11,7 +11,7 @@ Rechnung schreiben leicht gemacht: die App für Freelancer, Handwerker und Klein
 
 📄 Professionelle Rechnungen
 
-Alles, was ein Rechnungsprogramm braucht: Steuersätze pro Position, Rabatte, Teilzahlungen und automatische Nummerierung. 154 Währungen mit korrekten Symbolen (€ inklusive). Füge Artikelfotos hinzu, lass den Kunden direkt auf dem Gerät unterschreiben und zeige deinen Online-Zahlungslink im PDF. Teile das PDF per WhatsApp, E-Mail oder Drucker.
+Alles, was ein Rechnungsprogramm braucht: Steuersätze pro Position, Rabatte, Teilzahlungen und automatische Nummerierung. 152 Währungen mit korrekten Symbolen (€ inklusive). Füge Artikelfotos hinzu, lass den Kunden direkt auf dem Gerät unterschreiben und zeige deinen Online-Zahlungslink im PDF. Teile das PDF per WhatsApp, E-Mail oder Drucker.
 
 ✅ Unterschiedliche Steuersätze pro Position
 ✅ Positionen mit Fotos und Unterschrift

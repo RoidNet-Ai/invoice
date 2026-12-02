@@ -7,7 +7,7 @@ ALLES ZUM ABRECHNEN
 - Rechnungen, Angebote und Quittungen mit automatischer Nummerierung
 - Angebot per Fingertipp in eine Rechnung umwandeln
 - Positionen mit Menge, Preis, Rabatt und Steuer - beim Tippen berechnet
-- 154 Währungen mit korrekten Symbolen und Formaten
+- 152 Währungen mit korrekten Symbolen und Formaten
 - Logo, Firmendaten und Akzentfarbe auf jedem PDF
 
 PÜNKTLICH BEZAHLT WERDEN

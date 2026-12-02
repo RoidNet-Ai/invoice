@@ -11,7 +11,7 @@ Facture & Devis est l'application de facturation pensée pour les auto-entrepren
 
 📄 Des Factures Professionnelles
 
-Tout ce qu'un logiciel de facturation doit offrir : TVA par ligne avec taux différents, remises, acomptes et numérotation automatique. 154 devises avec symboles corrects. Ajoutez des photos à vos lignes, faites signer le client sur l'écran et affichez votre lien de paiement en ligne sur le PDF. Partagez le PDF par WhatsApp, e-mail ou impression.
+Tout ce qu'un logiciel de facturation doit offrir : TVA par ligne avec taux différents, remises, acomptes et numérotation automatique. 152 devises avec symboles corrects. Ajoutez des photos à vos lignes, faites signer le client sur l'écran et affichez votre lien de paiement en ligne sur le PDF. Partagez le PDF par WhatsApp, e-mail ou impression.
 
 ✅ Taux de TVA différents par ligne
 ✅ Lignes avec photos et signature du client

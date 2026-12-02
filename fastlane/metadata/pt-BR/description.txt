@@ -7,7 +7,7 @@ TUDO PARA COBRAR
 - Recibos, orçamentos e faturas com numeração automática
 - Um orçamento vira fatura com um toque
 - Itens com quantidade, preço, desconto e imposto calculados na hora
-- 154 moedas com símbolos e formatos corretos
+- 152 moedas com símbolos e formatos corretos
 - Sua logo, dados e cor em cada PDF
 
 RECEBA NO PRAZO

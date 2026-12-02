@@ -7,7 +7,7 @@ EVERYTHING YOU NEED TO BILL
 - Create invoices, estimates and receipts with automatic numbering
 - Convert an estimate into an invoice with one tap
 - Itemized lines with quantity, unit price, discount and tax calculated as you type
-- 154 currencies with correct symbols and formatting
+- 152 currencies with correct symbols and formatting
 - Your logo, business details and accent color on every PDF
 
 GET PAID ON TIME

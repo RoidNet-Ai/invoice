@@ -7,7 +7,7 @@ TOUT POUR FACTURER
 - Factures, devis et reçus avec numérotation automatique
 - Un devis devient une facture en un geste
 - Lignes avec quantité, prix, remise et TVA calculés en direct
-- 154 devises avec symboles et formats corrects
+- 152 devises avec symboles et formats corrects
 - Logo, coordonnées et couleur sur chaque PDF
 
 SOYEZ PAYÉ À TEMPS

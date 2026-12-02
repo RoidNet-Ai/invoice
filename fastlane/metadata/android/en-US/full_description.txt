@@ -11,7 +11,7 @@ Looking for a free invoice generator that just works? Invoice Generator & Receip
 
 📄 Professional Invoices with this Invoice Generator
 
-This invoice maker gives you everything a modern invoice generator should: 154 currencies (including SAR with the ر.س symbol), tax and quantity formatting, automatic numbering, due dates and partial payments. The invoice generator exports a polished PDF you can share on WhatsApp, email or print. Use the estimate maker to send a quotation, then turn the accepted estimate into an invoice in one tap. Every receipt you issue with the receipt maker links back to its invoice automatically.
+This invoice maker gives you everything a modern invoice generator should: 152 currencies (including SAR with the ر.س symbol), tax and quantity formatting, automatic numbering, due dates and partial payments. The invoice generator exports a polished PDF you can share on WhatsApp, email or print. Use the estimate maker to send a quotation, then turn the accepted estimate into an invoice in one tap. Every receipt you issue with the receipt maker links back to its invoice automatically.
 
 ✅ Invoice generator with 6 PDF templates and 10 accent colors
 ✅ Per-document PDF language: Arabic or English
@@ -30,12 +30,12 @@ More than an invoice generator: a complete billing helper. The estimate maker cr
 
 🌍 Arabic + English Invoice Generator with Logo
 
-This invoice generator speaks your language. Full Arabic RTL and English interface, and each invoice, estimate or receipt PDF can be generated in Arabic or English independently. Add your logo, pick a template and accent color, and this invoice generator with logo branding makes every document yours. Saudi-friendly: ر.س symbol, 154 currencies, clean number formatting.
+This invoice generator speaks your language. Full Arabic RTL and English interface, and each invoice, estimate or receipt PDF can be generated in Arabic or English independently. Add your logo, pick a template and accent color, and this invoice generator with logo branding makes every document yours. Saudi-friendly: ر.س symbol, 152 currencies, clean number formatting.
 
 ✅ Arabic (RTL) and English interface
 ✅ Invoice generator with logo, templates and brand colors
 ✅ Per-document Arabic or English PDF
-✅ 154 currencies including SAR ر.س
+✅ 152 currencies including SAR ر.س
 
 🔒 Private, Offline Invoice Billing Software
 

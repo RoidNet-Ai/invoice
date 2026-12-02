@@ -11,7 +11,7 @@ Factura & Presupuesto es el programa de facturación pensado para autónomos y p
 
 📄 Facturas Profesionales
 
-Todo lo que debe tener un programa de facturación: IVA por línea con tipos distintos, descuentos, pagos parciales y numeración automática. 154 monedas con formato correcto. Añade fotos de productos, recoge la firma del cliente en la pantalla y muestra tu enlace de pago online en el PDF. Comparte el PDF por WhatsApp, correo o imprímelo.
+Todo lo que debe tener un programa de facturación: IVA por línea con tipos distintos, descuentos, pagos parciales y numeración automática. 152 monedas con formato correcto. Añade fotos de productos, recoge la firma del cliente en la pantalla y muestra tu enlace de pago online en el PDF. Comparte el PDF por WhatsApp, correo o imprímelo.
 
 ✅ IVA por línea y descuentos
 ✅ Fotos en las líneas y firma del cliente
