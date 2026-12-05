@@ -1,3 +1,4 @@
+import '../../core/review_prompt.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -349,7 +350,10 @@ class DocumentDetailPage extends ConsumerWidget {
             FilledButton.icon(
               onPressed: () async {
                 await maybeShowPdfPaywall(context, ref);
-                if (context.mounted) context.push('/doc/${doc.id}/preview');
+                if (context.mounted) {
+                  await context.push<void>('/doc/${doc.id}/preview');
+                  await ReviewPrompt.afterSuccess();
+                }
               },
               icon: const Icon(Icons.share_rounded),
               label: Text(context.tr('sharePdf')),
