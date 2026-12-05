@@ -410,7 +410,7 @@ const Map<String, String> frStrings = {
   'restoreNone': 'Aucun achat précédent trouvé.',
   'purchaseFailed': 'L\u2019achat n\u2019a pas pu être finalisé.',
   'proActive': 'Pro actif',
-  'proActiveSub': 'Documents illimités, sans filigrane ni pubs.',
+  'proActiveSub': 'Documents illimités, sans filigrane, toutes les pubs supprimées.',
   'trialReminderTitle': 'Votre essai Pro se termine bientôt',
   'trialReminderBody': 'Votre essai gratuit se termine demain. Gérez-le dans votre compte store.',
 };

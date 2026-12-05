@@ -408,7 +408,7 @@ const Map<String, String> trStrings = {
   'restoreNone': 'Önceki satın alım bulunamadı.',
   'purchaseFailed': 'Satın alım tamamlanamadı.',
   'proActive': 'Pro aktif',
-  'proActiveSub': 'Sınırsız belge, filigransız, reklamsız.',
+  'proActiveSub': 'Sınırsız belge, filigransız, tüm reklamlar kaldırıldı.',
   'trialReminderTitle': 'Pro denemeniz yakında bitiyor',
   'trialReminderBody':
       'Ücretsiz denemeniz yarın bitiyor. Mağaza hesabınızdan yönetebilirsiniz.',

@@ -22,8 +22,8 @@ receipts, in Arabic (RTL) and English, with branded PDF export.
 
 ## Design rules
 
-- Works fully offline; no analytics, no ads, no tracking
-- No payment SDK wired (RevenueCat planned later — see `IAPConfig`)
+- Core features work fully offline; ads can be removed with a paid option
+- In-app purchases via RevenueCat (remove ads, Pro plans — see `IAPConfig`)
 - Fonts: Almarai (OFL 1.1, bundled with license in `assets/fonts/almarai/`)
 - All templates, icons and assets are original or OFL-licensed
 

@@ -408,7 +408,7 @@ const Map<String, String> esStrings = {
   'restoreNone': 'No se encontraron compras anteriores.',
   'purchaseFailed': 'No se pudo completar la compra.',
   'proActive': 'Pro activo',
-  'proActiveSub': 'Documentos ilimitados, sin marca de agua ni anuncios.',
+  'proActiveSub': 'Documentos ilimitados, sin marca de agua, todos los anuncios eliminados.',
   'trialReminderTitle': 'Tu prueba Pro termina pronto',
   'trialReminderBody': 'Tu prueba gratuita termina mañana. Gestiónala en tu cuenta de la tienda.',
 };

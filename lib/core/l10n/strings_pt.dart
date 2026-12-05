@@ -410,7 +410,7 @@ const Map<String, String> ptStrings = {
   'restoreNone': 'Nenhuma compra anterior encontrada.',
   'purchaseFailed': 'Não foi possível concluir a compra.',
   'proActive': 'Pro ativo',
-  'proActiveSub': 'Documentos ilimitados, sem marca d\u2019água nem anúncios.',
+  'proActiveSub': 'Documentos ilimitados, sem marca d\u2019água, todos os anúncios removidos.',
   'trialReminderTitle': 'Seu teste Pro termina em breve',
   'trialReminderBody':
       'Seu teste gratuito termina amanhã. Gerencie na sua conta da loja.',

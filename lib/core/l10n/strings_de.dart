@@ -410,7 +410,7 @@ const Map<String, String> deStrings = {
   'restoreNone': 'Keine früheren Käufe gefunden.',
   'purchaseFailed': 'Der Kauf konnte nicht abgeschlossen werden.',
   'proActive': 'Pro ist aktiv',
-  'proActiveSub': 'Unbegrenzte Belege, kein Wasserzeichen, keine Werbung.',
+  'proActiveSub': 'Unbegrenzte Belege, kein Wasserzeichen, alle Werbung entfernt.',
   'trialReminderTitle': 'Dein Pro-Test endet bald',
   'trialReminderBody':
       'Dein Gratis-Test endet morgen. Verwalte ihn in deinem Store-Konto.',

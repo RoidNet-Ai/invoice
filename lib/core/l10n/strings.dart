@@ -433,7 +433,7 @@ class Strings {
       'restoreNone': 'No previous purchases found.',
       'purchaseFailed': 'The purchase could not be completed.',
       'proActive': 'Pro is active',
-      'proActiveSub': 'Unlimited documents, no watermark, no ads.',
+      'proActiveSub': 'Unlimited documents, no watermark, all ads removed.',
       'trialReminderTitle': 'Your Pro trial ends soon',
       'trialReminderBody':
           'Your free trial ends tomorrow. Manage it in your store account.',
@@ -854,7 +854,7 @@ class Strings {
       'restoreNone': 'لم يتم العثور على مشتريات سابقة.',
       'purchaseFailed': 'تعذر إتمام الشراء.',
       'proActive': 'برو مفعّل',
-      'proActiveSub': 'مستندات بلا حدود، بدون علامة مائية، بدون إعلانات.',
+      'proActiveSub': 'مستندات بلا حدود وبدون علامة مائية، مع إزالة جميع الإعلانات.',
       'trialReminderTitle': 'تجربتك المجانية تنتهي قريباً',
       'trialReminderBody': 'تنتهي تجربتك المجانية غداً. أدرها من حساب متجرك.',
     },
