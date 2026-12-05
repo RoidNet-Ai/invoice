@@ -24,9 +24,9 @@ class IAPConfig {
   static const String _prefix = 'com.roidnet.invoice';
 
   /// Store product ids (catalog).
-  static const String weeklyId = '$_prefix.pro_weekly'; // decoy anchor
-  static const String monthlyId = '$_prefix.pro_monthly';
-  static const String yearlyId = '$_prefix.pro_yearly'; // default, trial
+  static const String weeklyId = '$_prefix.pro_weekly'; // legacy, not shown
+  static const String monthlyId = '$_prefix.premium_monthly';
+  static const String yearlyId = '$_prefix.premium_yearly'; // default, 7-day trial offer
   static const String lifetimeId = '$_prefix.pro_lifetime'; // high anchor
 
   /// One-time welcome offer (first year 50% off), shown when the very first

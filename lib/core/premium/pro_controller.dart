@@ -87,8 +87,22 @@ class ProController extends Notifier<ProState> {
   }
 
   Package? packageFor(String productId) {
-    for (final p in packages ?? const <Package>[]) {
-      if (p.storeProduct.identifier == productId) return p;
+    final list = packages ?? const <Package>[];
+    for (final p in list) {
+      final id = p.storeProduct.identifier;
+      // Play subscriptions come back as "<product>:<basePlan>".
+      if (id == productId || id.startsWith('$productId:')) return p;
+    }
+    // Fall back to the standard RevenueCat package slots.
+    final type = productId == IAPConfig.yearlyId
+        ? PackageType.annual
+        : productId == IAPConfig.monthlyId
+            ? PackageType.monthly
+            : null;
+    if (type != null) {
+      for (final p in list) {
+        if (p.packageType == type) return p;
+      }
     }
     return null;
   }
