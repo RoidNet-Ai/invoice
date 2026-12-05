@@ -11,7 +11,7 @@ import 'package:flutter/foundation.dart';
 /// Formats covered match the app's planned placements: banner, interstitial,
 /// rewarded and app open. Native advanced is not used by the app.
 class AdConfig {
-  static const bool adsEnabled = false;
+  static const bool adsEnabled = true;
 
   // -- App IDs (also declared in AndroidManifest.xml / Info.plist) ----------
   static const String admobAppIdAndroid = kReleaseMode

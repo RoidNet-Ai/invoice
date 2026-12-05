@@ -55,5 +55,5 @@ class IAPConfig {
   static const int yearlyTrialDays = 7;
 
   /// Until the owner flips this on, every feature is free.
-  static const bool paymentsEnabled = false;
+  static const bool paymentsEnabled = true;
 }

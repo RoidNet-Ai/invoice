@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
@@ -11,9 +12,9 @@ enum PaywallTrigger { onboarding, pdfExport, freeLimit, settings }
 
 /// Full-screen Pro paywall (plan v2).
 ///
-/// Yearly is the default and carries the trial; weekly is the decoy, lifetime
-/// the high one-time anchor. No fake countdowns, no dark patterns: the close
-/// button is always visible, restore is always available.
+/// Monthly and yearly only, prices straight from the store. The trial line
+/// shows only when the store product has a free intro offer. No countdowns,
+/// no dark patterns: close is always visible, restore is always available.
 class PaywallPage extends ConsumerStatefulWidget {
   const PaywallPage({super.key, this.trigger = PaywallTrigger.settings});
 
@@ -25,35 +26,40 @@ class PaywallPage extends ConsumerStatefulWidget {
 
 class _PaywallPageState extends ConsumerState<PaywallPage> {
   String _selected = IAPConfig.yearlyId;
-  bool _showAllPlans = false;
   bool _busy = false;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    // Demo prices when the store isn't connected yet (paymentsEnabled=false
-    // renders the paywall only for design review).
-    String priceOf(String id, String fallback) {
-      final p = ref.read(proProvider.notifier).packageFor(id);
-      return p?.storeProduct.priceString ?? fallback;
+    // Prices always come from the store (RevenueCat); nothing is invented.
+    final ctrl = ref.read(proProvider.notifier);
+    final yearlyPkg = ctrl.packageFor(IAPConfig.yearlyId);
+    final monthlyPkg = ctrl.packageFor(IAPConfig.monthlyId);
+    String priceOf(Package? p) => p?.storeProduct.priceString ?? '...';
+
+    final yearly = priceOf(yearlyPkg);
+    final monthly = priceOf(monthlyPkg);
+
+    // Free-trial days only when the store product really carries a free intro.
+    int? trialDays;
+    final intro = yearlyPkg?.storeProduct.introductoryPrice;
+    if (intro != null && intro.price == 0) {
+      final n = intro.periodNumberOfUnits;
+      trialDays = switch (intro.periodUnit) {
+        PeriodUnit.day => n,
+        PeriodUnit.week => n * 7,
+        PeriodUnit.month => n * 30,
+        PeriodUnit.year => n * 365,
+        _ => null,
+      };
     }
 
-    final yearly = priceOf(IAPConfig.yearlyId, '\$39.99');
-    final weekly = priceOf(IAPConfig.weeklyId, '\$4.99');
-    final monthly = priceOf(IAPConfig.monthlyId, '\$9.99');
-    final lifetime = priceOf(IAPConfig.lifetimeId, '\$89.99');
-
-    String perWeek(String yearlyPriceString) {
-      final p = ref.read(proProvider.notifier).packageFor(IAPConfig.yearlyId);
-      final price = p?.storeProduct.price ?? 39.99;
-      // Without store data, reuse the currency symbol from the fallback
-      // price string so the equivalent reads "\$0.77 per week".
-      final symbol = p?.storeProduct.currencyCode ??
-          yearlyPriceString.replaceAll(RegExp(r'[0-9.,]'), '');
-      final weeklyEq = (price / 52).toStringAsFixed(2);
-      return context
-          .tr('perWeekEquiv', {'price': '$symbol$weeklyEq'.trim()});
+    String perMonth() {
+      final p = yearlyPkg?.storeProduct;
+      if (p == null) return '';
+      final eq = (p.price / 12).toStringAsFixed(2);
+      return context.tr('perMonthEquiv', {'price': '${p.currencyCode} $eq'});
     }
 
     Widget planCard({
@@ -137,7 +143,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     final features = [
       (Icons.all_inclusive_rounded, context.tr('featureUnlimited')),
       (Icons.branding_watermark_outlined, context.tr('featureWatermark')),
-      (Icons.block_rounded, context.tr('featureAds')),
       (Icons.palette_outlined, context.tr('featureDesign')),
     ];
 
@@ -204,16 +209,18 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       )),
                   const SizedBox(height: 20),
 
-                  // Yearly: default, highlighted, trial.
                   planCard(
                     id: IAPConfig.yearlyId,
                     title: context.tr('planYearly'),
                     price: yearly,
-                    note:
-                        '${perWeek(yearly)} · ${context.tr('trialLine', {
-                          'days': '${IAPConfig.yearlyTrialDays}',
+                    note: [
+                      if (perMonth().isNotEmpty) perMonth(),
+                      if (trialDays != null)
+                        context.tr('trialLine', {
+                          'days': '$trialDays',
                           'price': yearly,
-                        })}',
+                        }),
+                    ].join(' · '),
                     badge: context.tr('mostPopular'),
                   ),
                   planCard(
@@ -221,28 +228,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                     title: context.tr('planMonthly'),
                     price: monthly,
                   ),
-                  if (!_showAllPlans)
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: TextButton(
-                        onPressed: () =>
-                            setState(() => _showAllPlans = true),
-                        child: Text(context.tr('morePlans')),
-                      ),
-                    ),
-                  if (_showAllPlans) ...[
-                    planCard(
-                      id: IAPConfig.weeklyId,
-                      title: context.tr('planWeekly'),
-                      price: weekly,
-                    ),
-                    planCard(
-                      id: IAPConfig.lifetimeId,
-                      title: context.tr('planLifetime'),
-                      price: lifetime,
-                      note: context.tr('oneTimePayment'),
-                    ),
-                  ],
                 ],
               ),
             ),
@@ -256,7 +241,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14)),
                     ),
-                    onPressed: _busy ? null : _buy,
+                    onPressed: _busy || ctrl.packageFor(_selected) == null ? null : _buy,
                     child: _busy
                         ? const SizedBox(
                             width: 22,
@@ -318,86 +303,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   }
 
   Future<void> _close(BuildContext context) async {
-    // One-time welcome offer the first time the paywall is dismissed.
-    final navigator = Navigator.of(context);
-    final prefs = await SharedPreferences.getInstance();
-    final seen = prefs.getBool('welcome_offer_seen') ?? false;
-    if (!context.mounted) return;
-    if (!seen) {
-      await prefs.setBool('welcome_offer_seen', true);
-      if (!context.mounted) return;
-      final shown = await showModalBottomSheet<bool>(
-        context: context,
-        showDragHandle: true,
-        builder: (_) => const _WelcomeOfferSheet(),
-      );
-      if (shown == true) {
-        navigator.pop(true);
-        return;
-      }
-    }
-    navigator.pop(false);
-  }
-}
-
-/// One-time welcome offer (~45% off yearly), shown once when the first
-/// paywall is closed. No countdown, no pressure: a plain better price.
-class _WelcomeOfferSheet extends ConsumerWidget {
-  const _WelcomeOfferSheet();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final pkg = ref.read(proProvider.notifier).welcomePackage;
-    final price = pkg?.storeProduct.priceString ?? '\$21.99';
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.local_offer_rounded,
-                size: 44, color: theme.colorScheme.primary),
-            const SizedBox(height: 12),
-            Text(context.tr('welcomeTitle'),
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w800)),
-            const SizedBox(height: 8),
-            Text(
-              context.tr('welcomeBody', {'price': price}),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 20),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48)),
-              onPressed: pkg == null
-                  ? () => Navigator.pop(context, false)
-                  : () async {
-                      try {
-                        final ok =
-                            await ref.read(proProvider.notifier).purchase(pkg);
-                        if (context.mounted) Navigator.pop(context, ok);
-                      } catch (_) {
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                              content:
-                                  Text(context.tr('purchaseFailed'))));
-                          Navigator.pop(context, false);
-                        }
-                      }
-                    },
-              child: Text(context.tr('welcomeCta')),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(context.tr('welcomeDecline')),
-            ),
-          ],
-        ),
-      ),
-    );
+    Navigator.of(context).pop(false);
   }
 }

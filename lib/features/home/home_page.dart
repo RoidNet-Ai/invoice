@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/money.dart';
 import '../../core/store/app_store.dart';
+import '../../core/ads/banner_ad_bar.dart';
 import '../documents/document_widgets.dart';
 
 class HomePage extends ConsumerWidget {
@@ -24,6 +25,7 @@ class HomePage extends ConsumerWidget {
         : context.tr(hour < 18 ? 'goodAfternoon' : 'goodEvening');
 
     return Scaffold(
+      bottomNavigationBar: const BannerAdBar(),
       appBar: AppBar(
         title: Text(context.tr('dashboardTitle')),
         actions: [

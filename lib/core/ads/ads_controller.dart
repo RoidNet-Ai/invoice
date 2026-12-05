@@ -11,6 +11,9 @@ class AdsController {
   AdsController._();
   static final AdsController instance = AdsController._();
 
+  /// True once consent allowed ads and the SDK is initialised.
+  final ValueNotifier<bool> ready = ValueNotifier<bool>(false);
+
   bool _initialized = false;
   bool _consentReady = false;
 
@@ -26,6 +29,7 @@ class AdsController {
       if (!_consentReady) return;
       await MobileAds.instance.initialize();
       _initialized = true;
+      ready.value = true;
     } catch (e) {
       debugPrint('Ads init failed: $e');
     }
