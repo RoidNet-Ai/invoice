@@ -44,6 +44,7 @@ receipts, in Arabic (RTL) and English, with branded PDF export.
 - **Screenshots** (`screenshots.yml`): generates EN/AR in-app screenshots
   (goldens) and uploads them as an artifact
 - **Firebase** (`firebase_setup.yml`): optional, for later Crashlytics
+- Post-launch (QA1 F3, decided 2026-12-06): add `AppUpdateService` + Firestore `config/app_control` once Firebase is in scope; deferred until after first publish so data-safety and privacy forms are settled first (reference: citizenshiptest).
   integration (requires `FIREBASE_SA_JSON`)
 
 ## Screenshots
