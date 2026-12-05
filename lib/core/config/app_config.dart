@@ -16,8 +16,8 @@ class AppConfig {
   static const String roidnetUrl = 'https://roidnet.com/';
   static const String supportEmail = 'info@roidnet.com';
   static const String developerName = 'RoidNet';
-  static const String whatsappNumber = '+905510185488';
-  static const String contactPhone = '+90 551 018 54 88';
+  static const String whatsappNumber = '+963988178308';
+  static const String contactPhone = '+963 988 178 308';
 
   static String get privacyPolicyUrl =>
       'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
