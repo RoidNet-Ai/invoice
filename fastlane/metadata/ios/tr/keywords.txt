@@ -1,0 +1,1 @@
+fatura,teklif,makbuz,pdf,oluştur

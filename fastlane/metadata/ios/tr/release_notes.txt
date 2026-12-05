@@ -1,0 +1,11 @@
+🎉 İlk Sürümümüz
+
+✅ Sınırsız fatura, teklif ve makbuz
+⚡ 6 PDF şablonu, logo ve marka renkleri
+✨ Tekliften faturaya tek dokunuşla dönüşüm
+🧾 Ödemeye bağlı anında makbuz
+🔁 Yinelenen faturalar ve vade hatırlatmaları
+📊 CSV dışa aktarma ile raporlar
+🌍 7 dilli arayüz, belge bazında PDF dili
+🛠️ Tamamen çevrimdışı, yedekleme ve geri yükleme
+⭐ Beğendiyseniz puanınız bize güç verir!

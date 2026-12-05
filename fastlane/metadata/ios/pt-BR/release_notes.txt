@@ -1,0 +1,11 @@
+🎉 Nossa Primeira Versão
+
+✅ Recibos, orçamentos e faturas ilimitados
+⚡ 6 modelos de PDF, logo e cores da marca
+✨ Orçamentos aprovados viram fatura com um toque
+🧾 Recibos instantâneos ligados aos pagamentos
+🔁 Faturas recorrentes e lembretes de vencimento
+📊 Relatórios com exportação CSV
+🌍 Interface em 7 idiomas, idioma do PDF por documento
+🛠️ Funciona offline, com backup e restauração
+⭐ Gostou? Sua avaliação nos ajuda a crescer!

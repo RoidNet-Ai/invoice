@@ -1,0 +1,11 @@
+🎉 Nuestra Primera Versión
+
+✅ Facturas, presupuestos y recibos ilimitados
+⚡ 6 plantillas de PDF, logo y colores de marca
+✨ Convierte presupuestos aceptados en factura con un toque
+🧾 Recibos instantáneos vinculados a los pagos
+🔁 Facturas recurrentes y avisos de vencimiento
+📊 Informes con exportación CSV
+🌍 Interfaz en 7 idiomas, idioma del PDF por documento
+🛠️ Funciona sin conexión, con copia de seguridad
+⭐ Si te gusta, tu valoración nos ayuda a crecer!

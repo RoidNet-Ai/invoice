@@ -1,0 +1,38 @@
+🧾 Invoice Generator & Receipt: create invoices, estimates and receipts as PDF
+
+Invoice Generator & Receipt is built for freelancers, contractors and small businesses. Create a professional invoice, estimate or receipt in seconds and share it as a PDF on WhatsApp, by email or print it. No account and no internet needed. Your data stays on your device.
+
+✅ Invoices, estimates and receipts in one app
+✅ Turn an accepted estimate into an invoice in one tap
+✅ Issue a receipt the moment you get paid, linked to its invoice
+✅ Your logo, 6 PDF templates and 10 accent colors
+✅ Works offline, no sign-up
+
+📄 Invoices that look professional
+
+152 currencies (including SAR with the ر.س symbol), tax and quantity formatting, automatic numbering, due dates, discounts and partial payments. Export a polished PDF in Arabic or English, chosen per document.
+
+💼 Clients, recurring invoices and reports
+
+A client list keeps every invoice, estimate and receipt organized with full history and totals. Recurring invoices repeat on your schedule, reminders warn you when payments are due, and reports show income, outstanding and overdue amounts with CSV export.
+
+✅ Per-client history and totals
+✅ Recurring invoices and due-date reminders
+✅ Reports with CSV export
+✅ Import clients from your contacts (only if you allow it)
+
+🌍 Arabic and English
+
+Full Arabic (RTL) and English interface. Each PDF can be Arabic or English independently of the app language.
+
+🔒 Private by design
+
+Your billing data stays on your device. Export and restore a full JSON backup at any time.
+
+⚡ Extras
+
+Capture a client signature on screen, attach photos to line items, set a tax rate per line, add a clickable payment link to the PDF, and create proforma invoices and purchase orders.
+
+Note: this app creates billing documents only. It does not give tax, legal or accounting advice. Check the rules that apply to your business and country.
+
+For support and inquiries: info@roidnet.com

@@ -1,0 +1,11 @@
+🎉 Our First Release
+
+✅ Free invoice generator: unlimited invoices, estimates & receipts
+⚡ Invoice maker with 6 PDF templates, logo and brand colors
+✨ Estimate maker: convert accepted estimates to invoices in one tap
+🧾 Receipt maker: instant receipts linked to payments
+🔁 Recurring invoices & due-date reminders
+📊 Reports with CSV export
+🌍 Arabic + English UI, per-document PDF language
+🛠️ Works fully offline with backup and restore
+⭐ Enjoying the app? Your rating helps us grow!

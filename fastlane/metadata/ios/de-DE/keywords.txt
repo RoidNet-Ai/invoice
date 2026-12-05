@@ -1,0 +1,1 @@
+rechnung,angebot,quittung,pdf,rechnungen,erstellen
