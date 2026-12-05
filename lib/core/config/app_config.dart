@@ -35,10 +35,11 @@ class AppConfig {
     final message = isArabic
         ? 'السلام عليكم، أنا قادم من تطبيق ($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
         : 'Hello, I am coming from ($appName) app and I want to inquire about custom app development services.';
-    return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
+    return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}&utm_source=$packageSuffix';
   }
 
-  static String get appStoreUrl => 'https://apps.apple.com/app/id$appStoreId';
+  static String get appStoreUrl =>
+      'https://apps.apple.com/app/id$appStoreId?utm_source=$packageSuffix';
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
 }
