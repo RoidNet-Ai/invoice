@@ -21,8 +21,7 @@ class PdfBuilder {
   static Future<pw.Font> _loadFont(String file) async {
     final dir = file.startsWith('Inter') ? 'inter' : 'almarai';
     try {
-      return pw.Font.ttf(
-          await rootBundle.load('assets/fonts/$dir/$file'));
+      return pw.Font.ttf(await rootBundle.load('assets/fonts/$dir/$file'));
     } catch (_) {
       final bytes = await File('assets/fonts/$dir/$file').readAsBytes();
       return pw.Font.ttf(bytes.buffer.asByteData());
@@ -39,8 +38,17 @@ class PdfBuilder {
   }) async {
     if (!_dateDataReady) {
       try {
-        await Future.wait(['en', 'ar', 'tr', 'es', 'de', 'fr', 'pt']
-            .map(initializeDateFormatting));
+        await Future.wait(
+          [
+            'en',
+            'ar',
+            'tr',
+            'es',
+            'de',
+            'fr',
+            'pt',
+          ].map(initializeDateFormatting),
+        );
       } catch (_) {}
       _dateDataReady = true;
     }
@@ -56,38 +64,58 @@ class PdfBuilder {
     final template = pdfTemplateById(business.templateId);
     // Latin Extended-A (Turkish etc.) needs Inter; Almarai covers en/ar.
     final latinExt = {'tr', 'es', 'de', 'fr', 'pt'}.contains(pdfLang);
-    final regular =
-        await _loadFont(latinExt ? 'Inter-Regular.ttf' : 'Almarai-Regular.ttf');
-    final bold =
-        await _loadFont(latinExt ? 'Inter-Bold.ttf' : 'Almarai-Bold.ttf');
-    final extraBold = await _loadFont(
-        latinExt ? 'Inter-ExtraBold.ttf' : 'Almarai-ExtraBold.ttf');
+    // Load both families so any glyph the primary font lacks (Turkish
+    // dotted I in an English PDF, Arabic client names in a Latin PDF) is
+    // taken from the other one instead of rendering as a missing-glyph box.
+    final interR = await _loadFont('Inter-Regular.ttf');
+    final interB = await _loadFont('Inter-Bold.ttf');
+    final interX = await _loadFont('Inter-ExtraBold.ttf');
+    final almR = await _loadFont('Almarai-Regular.ttf');
+    final almB = await _loadFont('Almarai-Bold.ttf');
+    final almX = await _loadFont('Almarai-ExtraBold.ttf');
+    final regular = latinExt ? interR : almR;
+    final bold = latinExt ? interB : almB;
+    final extraBold = latinExt ? interX : almX;
+    List<pw.Font> fb(pw.Font f) {
+      if (identical(f, interR) || identical(f, almR)) {
+        return latinExt ? [almR] : [interR];
+      }
+      if (identical(f, interB) || identical(f, almB)) {
+        return latinExt ? [almB] : [interB];
+      }
+      return latinExt ? [almX] : [interX];
+    }
 
     String money(double amount) => formatMoney(amount, doc.currency, pdfLang);
     String date(String key) => formatDate(key, pdfLang);
     String qty(double q) =>
         q == q.roundToDouble() ? q.toInt().toString() : q.toString();
 
-    final accent = PdfColor.fromInt(template.style == PdfTemplateStyle.minimal
-        ? 0xFF212121
-        : business.accentColor);
+    final accent = PdfColor.fromInt(
+      template.style == PdfTemplateStyle.minimal
+          ? 0xFF212121
+          : business.accentColor,
+    );
     const ink = PdfColor.fromInt(0xFF1A1A1A);
     const grey = PdfColor.fromInt(0xFF6B7280);
     const linkBlue = PdfColor.fromInt(0xFF1D4ED8);
     final a = business.accentColor;
     int ch(int shift) => (a >> shift) & 0xFF;
     int tintCh(int c) => c + ((255 - c) * 0.88).round();
-    final accentTint = PdfColor.fromInt((0xFF << 24) |
-        (tintCh(ch(16)) << 16) |
-        (tintCh(ch(8)) << 8) |
-        tintCh(ch(0)));
+    final accentTint = PdfColor.fromInt(
+      (0xFF << 24) |
+          (tintCh(ch(16)) << 16) |
+          (tintCh(ch(8)) << 8) |
+          tintCh(ch(0)),
+    );
 
-    pw.TextStyle st({
-      double size = 10,
-      PdfColor color = ink,
-      pw.Font? font,
-    }) =>
-        pw.TextStyle(font: font ?? regular, fontSize: size, color: color);
+    pw.TextStyle st({double size = 10, PdfColor color = ink, pw.Font? font}) =>
+        pw.TextStyle(
+          font: font ?? regular,
+          fontFallback: fb(font ?? regular),
+          fontSize: size,
+          color: color,
+        );
 
     final dir = arabic ? pw.TextDirection.rtl : pw.TextDirection.ltr;
     final align = arabic ? pw.Alignment.centerRight : pw.Alignment.centerLeft;
@@ -98,14 +126,12 @@ class PdfBuilder {
       PdfColor color = ink,
       pw.Font? font,
       pw.TextAlign? textAlign,
-    }) =>
-        pw.Text(
-          text,
-          textDirection: dir,
-          textAlign:
-              textAlign ?? (arabic ? pw.TextAlign.right : pw.TextAlign.left),
-          style: st(size: size, color: color, font: font),
-        );
+    }) => pw.Text(
+      text,
+      textDirection: dir,
+      textAlign: textAlign ?? (arabic ? pw.TextAlign.right : pw.TextAlign.left),
+      style: st(size: size, color: color, font: font),
+    );
 
     final docTypeLabel = switch (doc.type) {
       DocType.invoice => s('pdfInvoice'),
@@ -130,6 +156,7 @@ class PdfBuilder {
         textAlign: arabic ? pw.TextAlign.right : pw.TextAlign.left,
         style: pw.TextStyle(
           font: isBold || isModern ? extraBold : bold,
+          fontFallback: fb(isBold || isModern ? extraBold : bold),
           fontSize: (isBold ? 30 : 24) * fontScale,
           color: isBold ? PdfColors.white : (isMinimal ? ink : accent),
         ),
@@ -139,16 +166,24 @@ class PdfBuilder {
       final meta = pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.end,
         children: [
-          t(doc.number,
-              size: 12 * fontScale,
-              font: bold,
-              color: isBold ? PdfColors.white : ink),
+          t(
+            doc.number,
+            size: 12 * fontScale,
+            font: bold,
+            color: isBold ? PdfColors.white : ink,
+          ),
           pw.SizedBox(height: 2),
-          t('${s('pdfIssueDate')}: ${date(doc.issueDate)}',
-              size: 9 * fontScale, color: metaColor),
+          t(
+            '${s('pdfIssueDate')}: ${date(doc.issueDate)}',
+            size: 9 * fontScale,
+            color: metaColor,
+          ),
           if (doc.dueDate.isNotEmpty)
-            t('${s('pdfDueDate')}: ${date(doc.dueDate)}',
-                size: 9 * fontScale, color: metaColor),
+            t(
+              '${s('pdfDueDate')}: ${date(doc.dueDate)}',
+              size: 9 * fontScale,
+              color: metaColor,
+            ),
         ],
       );
 
@@ -157,8 +192,7 @@ class PdfBuilder {
       if (logoPath != null && logoPath.isNotEmpty) {
         try {
           final bytes = File(logoPath).readAsBytesSync();
-          logo = pw.Image(pw.MemoryImage(bytes),
-              height: isCompact ? 34 : 48);
+          logo = pw.Image(pw.MemoryImage(bytes), height: isCompact ? 34 : 48);
         } catch (_) {
           logo = null;
         }
@@ -168,7 +202,9 @@ class PdfBuilder {
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           if (logo != null && !arabic) ...[logo, pw.SizedBox(width: 16)],
-          pw.Expanded(child: pw.Align(alignment: align, child: title)),
+          pw.Expanded(
+            child: pw.Align(alignment: align, child: title),
+          ),
           if (logo != null && arabic) ...[logo, pw.SizedBox(width: 16)],
           meta,
         ],
@@ -189,22 +225,24 @@ class PdfBuilder {
         );
       }
       if (isElegant) {
-        return pw.Column(children: [
-          pw.Container(
+        return pw.Column(
+          children: [
+            pw.Container(
               padding: const pw.EdgeInsets.symmetric(vertical: 12),
-              child: inner),
-          pw.Container(height: 1.5, color: accent),
-          pw.SizedBox(height: 1.5),
-          pw.Container(height: 0.5, color: accent),
-        ]);
+              child: inner,
+            ),
+            pw.Container(height: 1.5, color: accent),
+            pw.SizedBox(height: 1.5),
+            pw.Container(height: 0.5, color: accent),
+          ],
+        );
       }
       return pw.Container(
         padding: pw.EdgeInsets.only(bottom: isMinimal ? 8 : 12),
         decoration: pw.BoxDecoration(
           border: isMinimal
               ? null
-              : pw.Border(
-                  bottom: pw.BorderSide(color: accent, width: 2)),
+              : pw.Border(bottom: pw.BorderSide(color: accent, width: 2)),
         ),
         child: inner,
       );
@@ -217,14 +255,19 @@ class PdfBuilder {
         child: pw.Column(
           crossAxisAlignment: pw.CrossAxisAlignment.start,
           children: [
-            t(title,
-                size: 8 * fontScale,
-                color: isMinimal ? ink : accent,
-                font: bold),
+            t(
+              title,
+              size: 8 * fontScale,
+              color: isMinimal ? ink : accent,
+              font: bold,
+            ),
             pw.SizedBox(height: 4),
-            ...visible.map((line) => pw.Padding(
+            ...visible.map(
+              (line) => pw.Padding(
                 padding: const pw.EdgeInsets.only(bottom: 1.5),
-                child: t(line, size: 9.5 * fontScale))),
+                child: t(line, size: 9.5 * fontScale),
+              ),
+            ),
           ],
         ),
       );
@@ -286,12 +329,15 @@ class PdfBuilder {
       };
 
       List<pw.Widget> headerCells() => headers
-          .map((h) => pw.Padding(
-                padding: pw.EdgeInsets.symmetric(
-                    vertical: 6 * fontScale, horizontal: 6),
-                child:
-                    t(h, size: 9 * fontScale, color: headerColor, font: bold),
-              ))
+          .map(
+            (h) => pw.Padding(
+              padding: pw.EdgeInsets.symmetric(
+                vertical: 6 * fontScale,
+                horizontal: 6,
+              ),
+              child: t(h, size: 9 * fontScale, color: headerColor, font: bold),
+            ),
+          )
           .toList();
 
       final rows = <pw.TableRow>[
@@ -299,8 +345,7 @@ class PdfBuilder {
           decoration: pw.BoxDecoration(
             color: headerBg,
             border: (isMinimal || isElegant)
-                ? pw.Border(
-                    bottom: pw.BorderSide(color: accent, width: 1.2))
+                ? pw.Border(bottom: pw.BorderSide(color: accent, width: 1.2))
                 : null,
           ),
           children: arabic ? headerCells().reversed.toList() : headerCells(),
@@ -335,8 +380,7 @@ class PdfBuilder {
             pw.SizedBox(width: 6),
             pw.Expanded(child: t(item.description, size: 9.5 * fontScale)),
           ];
-          return pw.Row(
-              children: arabic ? parts.reversed.toList() : parts);
+          return pw.Row(children: arabic ? parts.reversed.toList() : parts);
         }
 
         final cells = <pw.Widget>[
@@ -347,21 +391,29 @@ class PdfBuilder {
             t(rateStr(doc.taxRateFor(item)), size: 9.5 * fontScale),
           t(money(item.total), size: 9.5 * fontScale),
         ];
-        rows.add(pw.TableRow(
-          decoration: const pw.BoxDecoration(
-            border: pw.Border(
+        rows.add(
+          pw.TableRow(
+            decoration: const pw.BoxDecoration(
+              border: pw.Border(
                 bottom: pw.BorderSide(
-                    color: PdfColor.fromInt(0xFFE5E7EB), width: 0.5)),
-          ),
-          children: (arabic ? cells.reversed.toList() : cells)
-              .map((w) => pw.Padding(
+                  color: PdfColor.fromInt(0xFFE5E7EB),
+                  width: 0.5,
+                ),
+              ),
+            ),
+            children: (arabic ? cells.reversed.toList() : cells)
+                .map(
+                  (w) => pw.Padding(
                     padding: pw.EdgeInsets.symmetric(
-                        vertical: (isCompact ? 4 : 7) * fontScale,
-                        horizontal: 6),
+                      vertical: (isCompact ? 4 : 7) * fontScale,
+                      horizontal: 6,
+                    ),
                     child: w,
-                  ))
-              .toList(),
-        ));
+                  ),
+                )
+                .toList(),
+          ),
+        );
       }
 
       return pw.Table(
@@ -384,22 +436,32 @@ class PdfBuilder {
     }
 
     pw.Widget totalsBlock() {
-      pw.Widget row(String label, String value,
-          {bool strong = false, bool colored = false}) {
+      pw.Widget row(
+        String label,
+        String value, {
+        bool strong = false,
+        bool colored = false,
+      }) {
         return pw.Padding(
           padding: pw.EdgeInsets.symmetric(
-              vertical: (isCompact ? 2 : 4) * fontScale, horizontal: 6),
+            vertical: (isCompact ? 2 : 4) * fontScale,
+            horizontal: 6,
+          ),
           child: pw.Row(
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
-              t(label,
-                  size: (strong ? 12 : 10) * fontScale,
-                  font: strong ? extraBold : (colored ? bold : regular),
-                  color: colored ? PdfColors.white : ink),
-              t(value,
-                  size: (strong ? 12 : 10) * fontScale,
-                  font: strong ? extraBold : (colored ? bold : regular),
-                  color: colored ? PdfColors.white : ink),
+              t(
+                label,
+                size: (strong ? 12 : 10) * fontScale,
+                font: strong ? extraBold : (colored ? bold : regular),
+                color: colored ? PdfColors.white : ink,
+              ),
+              t(
+                value,
+                size: (strong ? 12 : 10) * fontScale,
+                font: strong ? extraBold : (colored ? bold : regular),
+                color: colored ? PdfColors.white : ink,
+              ),
             ],
           ),
         );
@@ -411,51 +473,66 @@ class PdfBuilder {
           row(s('pdfDiscount'), '- ${money(doc.discountAmount)}'),
         if (doc.taxAmount > 0)
           row(
-              doc.hasPerLineTax
-                  ? s('tax')
-                  : strings.t('pdfTax', {
-                      'rate': doc.taxRate.toStringAsFixed(
-                          doc.taxRate == doc.taxRate.roundToDouble() ? 0 : 2)
-                    }),
-              money(doc.taxAmount)),
+            doc.hasPerLineTax
+                ? s('tax')
+                : strings.t('pdfTax', {
+                    'rate': doc.taxRate.toStringAsFixed(
+                      doc.taxRate == doc.taxRate.roundToDouble() ? 0 : 2,
+                    ),
+                  }),
+            money(doc.taxAmount),
+          ),
         if (doc.shipping > 0) row(s('pdfShipping'), money(doc.shipping)),
       ];
 
       if (isBold || isModern) {
-        children.add(pw.Container(
-          color: accent,
-          margin: const pw.EdgeInsets.only(top: 4),
-          child: row(s('pdfTotal'), money(doc.total),
-              strong: true, colored: true),
-        ));
-      } else {
-        children.add(pw.Container(
-          decoration: pw.BoxDecoration(
-            border: pw.Border(
-                top: pw.BorderSide(color: accent, width: 1.2),
-                bottom: pw.BorderSide(color: accent, width: 1.2)),
+        children.add(
+          pw.Container(
+            color: accent,
+            margin: const pw.EdgeInsets.only(top: 4),
+            child: row(
+              s('pdfTotal'),
+              money(doc.total),
+              strong: true,
+              colored: true,
+            ),
           ),
-          margin: const pw.EdgeInsets.only(top: 4),
-          child: row(s('pdfTotal'), money(doc.total), strong: true),
-        ));
+        );
+      } else {
+        children.add(
+          pw.Container(
+            decoration: pw.BoxDecoration(
+              border: pw.Border(
+                top: pw.BorderSide(color: accent, width: 1.2),
+                bottom: pw.BorderSide(color: accent, width: 1.2),
+              ),
+            ),
+            margin: const pw.EdgeInsets.only(top: 4),
+            child: row(s('pdfTotal'), money(doc.total), strong: true),
+          ),
+        );
       }
 
       if (doc.type == DocType.invoice && doc.amountPaid > 0) {
         children.add(pw.SizedBox(height: 2));
         children.add(row(s('pdfAmountPaid'), money(doc.amountPaid)));
         if (doc.balanceDue > 0.0001) {
-          children.add(pw.Container(
-            color: isBold ? null : accentTint,
-            margin: const pw.EdgeInsets.only(top: 2),
-            child: row(s('pdfBalanceDue'), money(doc.balanceDue),
-                strong: true),
-          ));
+          children.add(
+            pw.Container(
+              color: isBold ? null : accentTint,
+              margin: const pw.EdgeInsets.only(top: 2),
+              child: row(
+                s('pdfBalanceDue'),
+                money(doc.balanceDue),
+                strong: true,
+              ),
+            ),
+          );
         }
       }
 
       return pw.Align(
-        alignment:
-            arabic ? pw.Alignment.centerLeft : pw.Alignment.centerRight,
+        alignment: arabic ? pw.Alignment.centerLeft : pw.Alignment.centerRight,
         child: pw.Container(
           width: 240,
           margin: pw.EdgeInsets.only(top: 10 * fontScale),
@@ -473,7 +550,9 @@ class PdfBuilder {
           children: [
             pw.Container(
               padding: const pw.EdgeInsets.symmetric(
-                  horizontal: 18, vertical: 8),
+                horizontal: 18,
+                vertical: 8,
+              ),
               decoration: pw.BoxDecoration(
                 border: pw.Border.all(color: accent, width: 2),
                 borderRadius: pw.BorderRadius.circular(8),
@@ -482,9 +561,11 @@ class PdfBuilder {
                 s('paidStamp'),
                 textDirection: dir,
                 style: pw.TextStyle(
-                    font: extraBold,
-                    fontSize: 16 * fontScale,
-                    color: accent),
+                  font: extraBold,
+                  fontFallback: fb(extraBold),
+                  fontSize: 16 * fontScale,
+                  color: accent,
+                ),
               ),
             ),
             pw.SizedBox(height: 6),
@@ -498,41 +579,52 @@ class PdfBuilder {
       final widgets = <pw.Widget>[];
       void section(String title, String body) {
         if (body.trim().isEmpty) return;
-        widgets.add(pw.Padding(
-          padding: pw.EdgeInsets.only(top: 14 * fontScale),
-          child: pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            children: [
-              t(title,
+        widgets.add(
+          pw.Padding(
+            padding: pw.EdgeInsets.only(top: 14 * fontScale),
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                t(
+                  title,
                   size: 9 * fontScale,
                   color: isMinimal ? ink : accent,
-                  font: bold),
-              pw.SizedBox(height: 3),
-              t(body, size: 9 * fontScale, color: grey),
-            ],
+                  font: bold,
+                ),
+                pw.SizedBox(height: 3),
+                t(body, size: 9 * fontScale, color: grey),
+              ],
+            ),
           ),
-        ));
+        );
       }
 
       if (doc.paymentLink.trim().isNotEmpty) {
-        widgets.add(pw.Padding(
-          padding: pw.EdgeInsets.only(top: 14 * fontScale),
-          child: pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            children: [
-              t(s('pdfPayOnline'),
+        widgets.add(
+          pw.Padding(
+            padding: pw.EdgeInsets.only(top: 14 * fontScale),
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                t(
+                  s('pdfPayOnline'),
                   size: 9 * fontScale,
                   color: isMinimal ? ink : accent,
-                  font: bold),
-              pw.SizedBox(height: 3),
-              pw.UrlLink(
-                destination: doc.paymentLink.trim(),
-                child: t(doc.paymentLink.trim(),
-                    size: 9 * fontScale, color: linkBlue),
-              ),
-            ],
+                  font: bold,
+                ),
+                pw.SizedBox(height: 3),
+                pw.UrlLink(
+                  destination: doc.paymentLink.trim(),
+                  child: t(
+                    doc.paymentLink.trim(),
+                    size: 9 * fontScale,
+                    color: linkBlue,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ));
+        );
       }
       section(s('pdfNotes'), doc.notes);
       section(s('pdfTerms'), doc.terms);
@@ -581,28 +673,28 @@ class PdfBuilder {
           buildBackground: !watermark
               ? null
               : (context) => pw.FullPage(
-                    ignoreMargins: true,
-                    child: pw.Center(
-                      child: pw.Transform.rotate(
-                        angle: -0.5,
-                        child: pw.Opacity(
-                          opacity: 0.08,
-                          child: pw.Text(
-                            'Invoice Generator - FREE',
-                            style: pw.TextStyle(
-                                font: extraBold, fontSize: 52),
-                          ),
+                  ignoreMargins: true,
+                  child: pw.Center(
+                    child: pw.Transform.rotate(
+                      angle: -0.5,
+                      child: pw.Opacity(
+                        opacity: 0.08,
+                        child: pw.Text(
+                          'Invoice Generator - FREE',
+                          style: pw.TextStyle(font: extraBold, fontSize: 52),
                         ),
                       ),
                     ),
                   ),
+                ),
         ),
         header: (context) => context.pageNumber == 1
             ? ((isBold || isModern)
-                ? pw.Padding(
-                    padding: const pw.EdgeInsets.fromLTRB(40, 40, 40, 0),
-                    child: headerBlock())
-                : headerBlock())
+                  ? pw.Padding(
+                      padding: const pw.EdgeInsets.fromLTRB(40, 40, 40, 0),
+                      child: headerBlock(),
+                    )
+                  : headerBlock())
             : pw.Padding(
                 padding: (isBold || isModern)
                     ? const pw.EdgeInsets.fromLTRB(40, 28, 40, 0)
@@ -610,8 +702,11 @@ class PdfBuilder {
                 child: pw.Row(
                   mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                   children: [
-                    t('$docTypeLabel ${doc.number}',
-                        size: 9 * fontScale, color: grey),
+                    t(
+                      '$docTypeLabel ${doc.number}',
+                      size: 9 * fontScale,
+                      color: grey,
+                    ),
                     t(business.name, size: 9 * fontScale, color: grey),
                   ],
                 ),
@@ -624,8 +719,11 @@ class PdfBuilder {
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
               t(s('pdfThankYou'), size: 8.5 * fontScale, color: grey),
-              t('${context.pageNumber} / ${context.pagesCount}',
-                  size: 8.5 * fontScale, color: grey),
+              t(
+                '${context.pageNumber} / ${context.pagesCount}',
+                size: 8.5 * fontScale,
+                color: grey,
+              ),
             ],
           ),
         ),
@@ -639,10 +737,11 @@ class PdfBuilder {
                 itemsTable(),
                 totalsBlock(),
                 pw.Align(
-                    alignment: arabic
-                        ? pw.Alignment.centerLeft
-                        : pw.Alignment.centerRight,
-                    child: paidBlock()),
+                  alignment: arabic
+                      ? pw.Alignment.centerLeft
+                      : pw.Alignment.centerRight,
+                  child: paidBlock(),
+                ),
                 signatureBlock(),
                 notesBlock(),
               ],
