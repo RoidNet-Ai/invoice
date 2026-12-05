@@ -1,59 +1,38 @@
-🧾 Invoice Generator & Receipt - Free Invoice Maker, Estimate Maker & Receipt Maker
+🧾 Invoice Generator & Receipt: create invoices, estimates and receipts as PDF
 
-Looking for a free invoice generator that just works? Invoice Generator & Receipt is the invoice generator built for freelancers, contractors and small businesses. Create a professional invoice, estimate or receipt in seconds with this free invoice generator and invoice maker. No account, no internet, no lock-in: this invoice generator works fully offline and keeps your data on your device.
+Invoice Generator & Receipt is built for freelancers, contractors and small businesses. Create a professional invoice, estimate or receipt in seconds and share it as a PDF on WhatsApp, by email or print it. No account and no internet needed. Your data stays on your device.
 
-✅ Free invoice generator: unlimited invoices, no sign-up
-✅ Invoice maker with estimates: send an estimate, convert it to an invoice in one tap
-✅ Receipt maker: issue a receipt the moment you get paid
-✅ Invoice generator with logo, your colors and 6 PDF templates
-✅ Estimate maker & receipt maker with payment tracking
-✅ Works offline: your invoice generator anywhere, anytime
+✅ Invoices, estimates and receipts in one app
+✅ Turn an accepted estimate into an invoice in one tap
+✅ Issue a receipt the moment you get paid, linked to its invoice
+✅ Your logo, 6 PDF templates and 10 accent colors
+✅ Works offline, no sign-up
 
-📄 Professional Invoices with this Invoice Generator
+📄 Invoices that look professional
 
-This invoice maker gives you everything a modern invoice generator should: 152 currencies (including SAR with the ر.س symbol), tax and quantity formatting, automatic numbering, due dates and partial payments. The invoice generator exports a polished PDF you can share on WhatsApp, email or print. Use the estimate maker to send a quotation, then turn the accepted estimate into an invoice in one tap. Every receipt you issue with the receipt maker links back to its invoice automatically.
+152 currencies (including SAR with the ر.س symbol), tax and quantity formatting, automatic numbering, due dates, discounts and partial payments. Export a polished PDF in Arabic or English, chosen per document.
 
-✅ Invoice generator with 6 PDF templates and 10 accent colors
-✅ Per-document PDF language: Arabic or English
-✅ Invoice maker with tax, discounts and partial payments
-✅ Receipt maker with automatic receipt numbering
+💼 Clients, recurring invoices and reports
 
-💼 Estimate Maker, Receipt Maker & Client Manager
+A client list keeps every invoice, estimate and receipt organized with full history and totals. Recurring invoices repeat on your schedule, reminders warn you when payments are due, and reports show income, outstanding and overdue amounts with CSV export.
 
-More than an invoice generator: a complete billing helper. The estimate maker creates clean quotations your clients can accept. The receipt maker issues receipts instantly on payment. The built-in client manager keeps every invoice, estimate and receipt organized per client with full history and totals. Recurring invoices repeat on your schedule, reminders nudge you when invoices come due, and reports show income, outstanding and overdue with CSV export.
+✅ Per-client history and totals
+✅ Recurring invoices and due-date reminders
+✅ Reports with CSV export
+✅ Import clients from your contacts (only if you allow it)
 
-✅ Estimate maker: send, accept, convert to invoice
-✅ Receipt maker: receipts linked to paid invoices
-✅ Client list with per-client invoice history
-✅ Recurring invoices, due-date reminders, reports with CSV
-✅ Track paid, overdue and outstanding amounts
+🌍 Arabic and English
 
-🌍 Arabic + English Invoice Generator with Logo
+Full Arabic (RTL) and English interface. Each PDF can be Arabic or English independently of the app language.
 
-This invoice generator speaks your language. Full Arabic RTL and English interface, and each invoice, estimate or receipt PDF can be generated in Arabic or English independently. Add your logo, pick a template and accent color, and this invoice generator with logo branding makes every document yours. Saudi-friendly: ر.س symbol, 152 currencies, clean number formatting.
+🔒 Private by design
 
-✅ Arabic (RTL) and English interface
-✅ Invoice generator with logo, templates and brand colors
-✅ Per-document Arabic or English PDF
-✅ 152 currencies including SAR ر.س
+Your billing data stays on your device. Export and restore a full JSON backup at any time.
 
-🔒 Private, Offline Invoice Billing Software
+⚡ Extras
 
-Your billing data stays on your device. This invoice generator needs no account and no cloud. Export and restore full JSON backups anytime - free invoice generator freedom with zero lock-in. Invoice billing software should serve you, not trap you.
+Capture a client signature on screen, attach photos to line items, set a tax rate per line, add a clickable payment link to the PDF, and create proforma invoices and purchase orders.
 
-✅ Works 100% offline
-✅ One-tap JSON backup and restore
-✅ No account, no lock-in
-
-⚡ More Than an Invoice Generator
-
-Capture client signatures on screen, attach photos to line items, set a tax rate per line and add a clickable online payment link to the PDF. Proforma invoices, purchase orders and client import from contacts included.
-
-✅ Signature capture, item photos, per-line tax rates
-✅ Payment links, proforma invoices, purchase orders
-
-🚀 Download the Free Invoice Generator Now
-
-Create your first invoice in under a minute with this free invoice generator, estimate maker and receipt maker in one app. Download now: your next invoice, estimate or receipt is seconds away.
+Note: this app creates billing documents only. It does not give tax, legal or accounting advice. Check the rules that apply to your business and country.
 
 For support and inquiries: info@roidnet.com
