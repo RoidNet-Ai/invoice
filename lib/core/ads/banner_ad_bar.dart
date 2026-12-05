@@ -44,7 +44,7 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
   void _maybeLoad() {
     if (!mounted || _requested || kIsWeb) return;
     if (!AdConfig.adsEnabled || !AdsController.instance.ready.value) return;
-    if (ref.read(proProvider).isPro) return;
+    if (adsSuppressedFor(ref.read(proProvider))) return;
     _requested = true;
     final id = defaultTargetPlatform == TargetPlatform.iOS
         ? AdConfig.bannerIos
@@ -83,7 +83,7 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
 
   @override
   Widget build(BuildContext context) {
-    final pro = ref.watch(proProvider).isPro;
+    final pro = adsSuppressedFor(ref.watch(proProvider));
     final ad = _ad;
     if (pro || !_loaded || ad == null) return const SizedBox.shrink();
     return SafeArea(

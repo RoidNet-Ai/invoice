@@ -8,11 +8,18 @@ import 'core/config/iap_config.dart';
 import 'core/notifications/reminder_service.dart';
 import 'core/premium/pro_controller.dart';
 import 'core/store/app_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final initial = await loadInitialState();
+  try {
+    final p = await SharedPreferences.getInstance();
+    proCachedAtLaunch = p.getBool('pro_cached_ads') ?? false;
+  } catch (e) {
+    debugPrint('Pro cache read failed: $e');
+  }
   try {
     await Future.wait(
       ['en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'].map(initializeDateFormatting),
@@ -33,7 +40,12 @@ Future<void> main() async {
     // Warm the Pro controller, then start ads only for non-Pro users.
     container.read(proProvider);
     container.listen(proProvider, (_, pro) {
-      AdsController.instance.ensureStarted(isPro: pro.isPro);
+      if (pro.ready) {
+        SharedPreferences.getInstance()
+            .then((p) => p.setBool('pro_cached_ads', pro.isPro))
+            .catchError((_) => false);
+      }
+      AdsController.instance.ensureStarted(isPro: adsSuppressedFor(pro));
     }, fireImmediately: true);
   }
   runApp(

@@ -193,3 +193,12 @@ bool pdfHasWatermark(bool isPro) {
   if (rewardedWatermarkFree) return false;
   return !isPro;
 }
+
+/// Last known Pro state from the previous run, loaded before the app starts.
+/// Used only to keep ads off for paying users while the store is loading.
+bool proCachedAtLaunch = false;
+
+/// True when no ad of any kind may load or show: the user is Pro, or the
+/// store has not answered yet and the last known state was Pro.
+bool adsSuppressedFor(ProState s) =>
+    s.isPro || (!s.ready && proCachedAtLaunch);
