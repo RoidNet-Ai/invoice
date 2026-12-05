@@ -196,7 +196,7 @@ const Map<String, String> ptStrings = {
   'themeLight': 'Claro',
   'themeDark': 'Escuro',
   'premium': 'Premium',
-  'premiumSub': 'Apoie o desenvolvimento, desbloqueie extras',
+  'premiumSub': 'Documentos ilimitados, PDF sem marca de água, todos os anúncios removidos',
   'sectionSupport': 'Suporte e interação',
   'rateApp': 'Avaliar o app',
   'shareApp': 'Compartilhar com amigos',

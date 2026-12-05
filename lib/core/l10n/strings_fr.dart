@@ -197,7 +197,7 @@ const Map<String, String> frStrings = {
   'themeLight': 'Clair',
   'themeDark': 'Sombre',
   'premium': 'Premium',
-  'premiumSub': 'Soutenez le développement, débloquez des extras',
+  'premiumSub': 'Documents illimités, PDF sans filigrane, toutes les pubs supprimées',
   'sectionSupport': 'Assistance et interaction',
   'rateApp': 'Noter l\u2019app',
   'shareApp': 'Partager avec des amis',

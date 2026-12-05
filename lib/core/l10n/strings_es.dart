@@ -196,7 +196,7 @@ const Map<String, String> esStrings = {
   'themeLight': 'Claro',
   'themeDark': 'Oscuro',
   'premium': 'Premium',
-  'premiumSub': 'Apoya el desarrollo y desbloquea extras',
+  'premiumSub': 'Documentos ilimitados, PDF sin marca de agua, todos los anuncios eliminados',
   'sectionSupport': 'Soporte e interacción',
   'rateApp': 'Valorar la app',
   'shareApp': 'Compartir con amigos',

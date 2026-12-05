@@ -197,7 +197,7 @@ const Map<String, String> deStrings = {
   'themeLight': 'Hell',
   'themeDark': 'Dunkel',
   'premium': 'Premium',
-  'premiumSub': 'Entwicklung unterstützen, Extras freischalten',
+  'premiumSub': 'Unbegrenzte Dokumente, PDFs ohne Wasserzeichen, alle Werbung entfernt',
   'sectionSupport': 'Support & Interaktion',
   'rateApp': 'App bewerten',
   'shareApp': 'Mit Freunden teilen',

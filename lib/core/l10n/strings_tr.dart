@@ -194,7 +194,7 @@ const Map<String, String> trStrings = {
   'themeLight': 'Açık',
   'themeDark': 'Koyu',
   'premium': 'Premium',
-  'premiumSub': 'Geliştirmeyi destekleyin, ek özellikler açın',
+  'premiumSub': 'Sınırsız belge, filigransız PDF, tüm reklamlar kaldırıldı',
   'sectionSupport': 'Destek ve etkileşim',
   'rateApp': 'Uygulamayı değerlendirin',
   'shareApp': 'Arkadaşlarla paylaş',
