@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+import '../../core/ads/fullscreen_ads.dart';
 import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/premium/pro_controller.dart';
@@ -291,6 +292,13 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                     onPressed: _busy ? null : _restore,
                     child: Text(context.tr('paywallRestore')),
                   ),
+                  if (widget.trigger == PaywallTrigger.pdfExport &&
+                      FullScreenAds.instance.rewardedReady)
+                    OutlinedButton.icon(
+                      onPressed: _busy ? null : _watchForExport,
+                      icon: const Icon(Icons.play_circle_outline_rounded),
+                      label: Text(context.tr('rewardedWatermark')),
+                    ),
                 ],
               ),
             ),
@@ -298,6 +306,19 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _watchForExport() async {
+    final earned = await FullScreenAds.instance.showRewarded();
+    if (!mounted) return;
+    if (earned) {
+      rewardedWatermarkFree = true;
+      Navigator.of(context).pop(false);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.tr('rewardedUnavailable'))),
+      );
+    }
   }
 
   Future<void> _buy() async {

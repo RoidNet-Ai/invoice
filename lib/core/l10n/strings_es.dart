@@ -401,6 +401,8 @@ const Map<String, String> esStrings = {
   'welcomeBody': 'Empieza Pro anual por {price}: un precio especial de primer día para usuarios nuevos.',
   'welcomeCta': 'Aprovechar oferta',
   'welcomeDecline': 'Ahora no',
+  'rewardedWatermark': 'Mira un anuncio y exporta sin marca de agua',
+  'rewardedUnavailable': 'No hay anuncios disponibles ahora. Inténtalo en un momento.',
   'freeLimitTitle': 'Límite gratuito alcanzado',
   'freeLimitBody': 'El plan gratuito incluye {count} facturas al mes. Mejora para documentos ilimitados.',
   'restoreDone': 'Compras restauradas.',

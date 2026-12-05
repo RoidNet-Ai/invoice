@@ -403,6 +403,8 @@ const Map<String, String> frStrings = {
   'welcomeBody': 'Commencez Pro annuel à {price} - un prix spécial premier jour pour les nouveaux utilisateurs.',
   'welcomeCta': 'Profiter de l\u2019offre',
   'welcomeDecline': 'Pas maintenant',
+  'rewardedWatermark': 'Regarder une pub pour exporter sans filigrane',
+  'rewardedUnavailable': 'Aucune pub disponible pour le moment. Réessayez dans un instant.',
   'freeLimitTitle': 'Limite gratuite atteinte',
   'freeLimitBody': 'La formule gratuite comprend {count} factures par mois. Passez à Pro pour des documents illimités.',
   'restoreDone': 'Achats restaurés.',

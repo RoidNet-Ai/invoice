@@ -403,6 +403,8 @@ const Map<String, String> ptStrings = {
   'welcomeBody': 'Comece o Pro anual por {price} - um preço especial de primeiro dia para novos usuários.',
   'welcomeCta': 'Aproveitar oferta',
   'welcomeDecline': 'Agora não',
+  'rewardedWatermark': 'Assista a um anúncio e exporte sem marca d\u2019água',
+  'rewardedUnavailable': 'Nenhum anúncio disponível agora. Tente de novo em instantes.',
   'freeLimitTitle': 'Limite gratuito atingido',
   'freeLimitBody': 'O plano gratuito inclui {count} faturas por mês. Assine para documentos ilimitados.',
   'restoreDone': 'Compras restauradas.',

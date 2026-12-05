@@ -40,6 +40,9 @@ class AdsController {
         appOpenId: defaultTargetPlatform == TargetPlatform.iOS
             ? AdConfig.appOpenIos
             : AdConfig.appOpenAndroid,
+        rewardedId: defaultTargetPlatform == TargetPlatform.iOS
+            ? AdConfig.rewardedIos
+            : AdConfig.rewardedAndroid,
         isPro: () => _isPro,
       );
     } catch (e) {

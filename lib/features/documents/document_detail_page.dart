@@ -1,4 +1,5 @@
 import '../../core/ads/fullscreen_ads.dart';
+import '../../core/premium/pro_controller.dart';
 import '../../core/review_prompt.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -403,6 +404,7 @@ class DocumentDetailPage extends ConsumerWidget {
                 await maybeShowPdfPaywall(context, ref);
                 if (context.mounted) {
                   await context.push<void>('/doc/${doc.id}/preview');
+                  rewardedWatermarkFree = false;
                   FullScreenAds.instance.maybeShowInterstitial();
                   await ReviewPrompt.afterSuccess();
                 }

@@ -31,9 +31,14 @@ class FullScreenAds with WidgetsBindingObserver {
   final DateTime _launch = DateTime.now();
   String _interstitialId = '';
   String _appOpenId = '';
+  String _rewardedId = '';
   bool Function() _isPro = () => false;
   bool _started = false;
 
+  RewardedAd? _rewarded;
+  bool _loadingRewarded = false;
+  int _rewardedTries = 0;
+  Timer? _rewardedTimer;
   InterstitialAd? _interstitial;
   AppOpenAd? _appOpen;
   DateTime? _appOpenLoadedAt;
@@ -52,16 +57,19 @@ class FullScreenAds with WidgetsBindingObserver {
   void start({
     required String interstitialId,
     required String appOpenId,
+    String rewardedId = '',
     required bool Function() isPro,
   }) {
     if (kIsWeb || _started) return;
     _started = true;
     _interstitialId = interstitialId;
     _appOpenId = appOpenId;
+    _rewardedId = rewardedId;
     _isPro = isPro;
     WidgetsBinding.instance.addObserver(this);
     _loadInterstitial();
     _loadAppOpen();
+    _loadRewarded();
   }
 
   bool get _blocked =>
@@ -73,7 +81,11 @@ class FullScreenAds with WidgetsBindingObserver {
           DateTime.now().difference(_lastAdEnd!) < _afterAnyAd);
 
   void _loadInterstitial() {
-    if (_isPro() || _loadingInterstitial || _interstitial != null) return;
+    if (_interstitialId.isEmpty ||
+        _isPro() ||
+        _loadingInterstitial ||
+        _interstitial != null)
+      return;
     _loadingInterstitial = true;
     InterstitialAd.load(
       adUnitId: _interstitialId,
@@ -100,7 +112,8 @@ class FullScreenAds with WidgetsBindingObserver {
   }
 
   void _loadAppOpen() {
-    if (_isPro() || _loadingAppOpen || _appOpen != null) return;
+    if (_appOpenId.isEmpty || _isPro() || _loadingAppOpen || _appOpen != null)
+      return;
     _loadingAppOpen = true;
     AppOpenAd.load(
       adUnitId: _appOpenId,
@@ -122,6 +135,71 @@ class FullScreenAds with WidgetsBindingObserver {
         },
       ),
     );
+  }
+
+  /// True when a rewarded ad is loaded and can be offered right now.
+  bool get rewardedReady => _rewarded != null && !_isPro() && !_showing;
+
+  void _loadRewarded() {
+    if (_rewardedId.isEmpty ||
+        _isPro() ||
+        _loadingRewarded ||
+        _rewarded != null) {
+      return;
+    }
+    _loadingRewarded = true;
+    RewardedAd.load(
+      adUnitId: _rewardedId,
+      request: const AdRequest(),
+      rewardedAdLoadCallback: RewardedAdLoadCallback(
+        onAdLoaded: (ad) {
+          _loadingRewarded = false;
+          _rewardedTries = 0;
+          _rewarded = ad;
+        },
+        onAdFailedToLoad: (error) {
+          _loadingRewarded = false;
+          debugPrint('Rewarded failed (${error.code}): ${error.message}');
+          if (_rewardedTries < _backoff.length) {
+            _rewardedTimer?.cancel();
+            _rewardedTimer = Timer(_backoff[_rewardedTries++], _loadRewarded);
+          }
+        },
+      ),
+    );
+  }
+
+  /// Show a rewarded ad. Completes true only when the user earned the
+  /// reward. Always ask the user first; never call this unprompted.
+  Future<bool> showRewarded() {
+    final done = Completer<bool>();
+    final ad = _rewarded;
+    if (ad == null || _showing || _isPro()) {
+      _loadRewarded();
+      done.complete(false);
+      return done.future;
+    }
+    _rewarded = null;
+    _showing = true;
+    var earned = false;
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        _showing = false;
+        _lastAdEnd = DateTime.now();
+        _loadRewarded();
+        if (!done.isCompleted) done.complete(earned);
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        debugPrint('Rewarded show failed (${error.code}): ${error.message}');
+        ad.dispose();
+        _showing = false;
+        _loadRewarded();
+        if (!done.isCompleted) done.complete(false);
+      },
+    );
+    ad.show(onUserEarnedReward: (ad, reward) => earned = true);
+    return done.future;
   }
 
   /// Show an interstitial at a natural break (after finishing a task).

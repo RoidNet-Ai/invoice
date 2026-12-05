@@ -184,7 +184,12 @@ bool canCreateInvoice(bool isPro, List<InvoiceDocument> docs) {
 }
 
 /// PDF watermark rule: free users get one, Pro doesn't.
+/// Set when the user watched a rewarded ad for one watermark-free export.
+/// Cleared when they leave the document screen.
+bool rewardedWatermarkFree = false;
+
 bool pdfHasWatermark(bool isPro) {
   if (!IAPConfig.paymentsEnabled) return false;
+  if (rewardedWatermarkFree) return false;
   return !isPro;
 }

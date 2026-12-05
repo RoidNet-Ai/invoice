@@ -403,6 +403,8 @@ const Map<String, String> deStrings = {
   'welcomeBody': 'Starte Pro jährlich für {price} - ein spezieller Preis am ersten Tag für neue Nutzer.',
   'welcomeCta': 'Angebot sichern',
   'welcomeDecline': 'Nicht jetzt',
+  'rewardedWatermark': 'Werbung ansehen und ohne Wasserzeichen exportieren',
+  'rewardedUnavailable': 'Gerade ist keine Werbung verfügbar. Versuche es gleich noch einmal.',
   'freeLimitTitle': 'Gratis-Limit erreicht',
   'freeLimitBody': 'Der Gratis-Tarif umfasst {count} Rechnungen pro Monat. Upgrade für unbegrenzte Belege.',
   'restoreDone': 'Käufe wiederhergestellt.',

@@ -401,6 +401,8 @@ const Map<String, String> trStrings = {
   'welcomeBody': "Yıllık Pro'ya {price} ile başlayın - yeni kullanıcılara özel ilk gün fiyatı.",
   'welcomeCta': 'Teklifi al',
   'welcomeDecline': 'Şimdi değil',
+  'rewardedWatermark': 'Reklam izle, filigransız dışa aktar',
+  'rewardedUnavailable': 'Şu an gösterilecek reklam yok. Biraz sonra tekrar deneyin.',
   'freeLimitTitle': 'Ücretsiz limit doldu',
   'freeLimitBody': 'Ücretsiz plan ayda {count} fatura içerir. Sınırsız belge için yükseltin.',
   'restoreDone': 'Satın alımlar geri yüklendi.',
