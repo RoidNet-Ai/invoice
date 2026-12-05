@@ -54,15 +54,27 @@ class AdsController {
           }
           updated.complete(await info.canRequestAds());
         },
-        (error) {
-          debugPrint('UMP update failed: ${error.message}');
-          updated.complete(false);
+        (error) async {
+          debugPrint(
+            'UMP update failed (${error.errorCode}): ${error.message}',
+          );
+          // A failed consent refresh must not silently kill ads: earlier
+          // consent state may already allow requests.
+          try {
+            updated.complete(await info.canRequestAds());
+          } catch (_) {
+            updated.complete(false);
+          }
         },
       );
       _consentReady = await updated.future;
     } catch (e) {
       debugPrint('UMP consent failed: $e');
-      _consentReady = false;
+      try {
+        _consentReady = await info.canRequestAds();
+      } catch (_) {
+        _consentReady = false;
+      }
     }
   }
 }

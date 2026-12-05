@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -20,6 +22,17 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
   BannerAd? _ad;
   bool _loaded = false;
   bool _requested = false;
+  int _attempts = 0;
+  Timer? _retry;
+
+  // 30 s, 60 s, then every 5 min, five retries at most.
+  static const _backoff = [
+    Duration(seconds: 30),
+    Duration(seconds: 60),
+    Duration(minutes: 5),
+    Duration(minutes: 5),
+    Duration(minutes: 5),
+  ];
 
   @override
   void initState() {
@@ -44,9 +57,17 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
         onAdLoaded: (_) {
           if (mounted) setState(() => _loaded = true);
         },
-        onAdFailedToLoad: (ad, _) {
+        onAdFailedToLoad: (ad, error) {
+          debugPrint('Banner failed (${error.code}): ${error.message}');
           ad.dispose();
           if (mounted) setState(() => _ad = null);
+          if (_attempts < _backoff.length) {
+            _retry?.cancel();
+            _retry = Timer(_backoff[_attempts++], () {
+              _requested = false;
+              _maybeLoad();
+            });
+          }
         },
       ),
     )..load();
@@ -54,6 +75,7 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
 
   @override
   void dispose() {
+    _retry?.cancel();
     AdsController.instance.ready.removeListener(_maybeLoad);
     _ad?.dispose();
     super.dispose();
