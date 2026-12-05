@@ -13,7 +13,8 @@ class AppConfig {
   static const String appStoreId = '';
 
   // Branding & contacts
-  static const String roidnetUrl = 'https://roidnet.com/';
+  static String get roidnetUrl =>
+      'https://roidnet.com/?utm_source=$packageSuffix';
   static const String supportEmail = 'info@roidnet.com';
   static const String developerName = 'RoidNet';
   static const String whatsappNumber = '+963933025098';
@@ -39,5 +40,5 @@ class AppConfig {
 
   static String get appStoreUrl => 'https://apps.apple.com/app/id$appStoreId';
   static String get playStoreUrl =>
-      'https://play.google.com/store/apps/details?id=$packageName';
+      'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
 }
