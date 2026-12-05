@@ -383,7 +383,7 @@ const Map<String, String> deStrings = {
   'paywallSubtitle': 'Alles für unbegrenzte Abrechnung',
   'featureUnlimited': 'Unbegrenzte Rechnungen, Angebote und Quittungen',
   'featureWatermark': 'Kein Wasserzeichen auf PDFs',
-  'featureAds': 'Werbung entfernen',
+  'featureAds': 'Gesamte Werbung entfernen',
   'featureDesign': 'Alle Vorlagen und Akzentfarben',
   'planYearly': 'Jährlich',
   'planMonthly': 'Monatlich',

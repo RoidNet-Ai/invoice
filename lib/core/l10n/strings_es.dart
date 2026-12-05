@@ -381,7 +381,7 @@ const Map<String, String> esStrings = {
   'paywallSubtitle': 'Todo lo que necesitas para facturar sin límites',
   'featureUnlimited': 'Facturas, presupuestos y recibos ilimitados',
   'featureWatermark': 'Sin marca de agua en los PDF',
-  'featureAds': 'Quitar anuncios',
+  'featureAds': 'Quitar todos los anuncios',
   'featureDesign': 'Todas las plantillas y colores',
   'planYearly': 'Anual',
   'planMonthly': 'Mensual',

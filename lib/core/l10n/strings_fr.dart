@@ -383,7 +383,7 @@ const Map<String, String> frStrings = {
   'paywallSubtitle': 'Tout pour facturer sans limites',
   'featureUnlimited': 'Factures, devis et reçus illimités',
   'featureWatermark': 'Aucun filigrane sur les PDF',
-  'featureAds': 'Retirer les pubs',
+  'featureAds': 'Retirer toutes les pubs',
   'featureDesign': 'Tous les modèles et couleurs',
   'planYearly': 'Annuel',
   'planMonthly': 'Mensuel',

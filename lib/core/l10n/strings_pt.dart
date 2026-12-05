@@ -382,7 +382,7 @@ const Map<String, String> ptStrings = {
   'paywallSubtitle': 'Tudo para faturar sem limites',
   'featureUnlimited': 'Faturas, orçamentos e recibos ilimitados',
   'featureWatermark': 'Sem marca d\u2019água nos PDFs',
-  'featureAds': 'Remover anúncios',
+  'featureAds': 'Remover todos os anúncios',
   'featureDesign': 'Todos os modelos e cores',
   'planYearly': 'Anual',
   'planMonthly': 'Mensal',

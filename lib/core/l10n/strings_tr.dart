@@ -380,7 +380,7 @@ const Map<String, String> trStrings = {
   'paywallSubtitle': 'Sınırsız faturalama için ihtiyacınız olan her şey',
   'featureUnlimited': 'Sınırsız fatura, teklif ve makbuz',
   'featureWatermark': "PDF'lerde filigran yok",
-  'featureAds': 'Reklamları kaldır',
+  'featureAds': 'Tüm reklamları kaldır',
   'featureDesign': 'Tüm şablonlar ve vurgu renkleri',
   'planYearly': 'Yıllık',
   'planMonthly': 'Aylık',

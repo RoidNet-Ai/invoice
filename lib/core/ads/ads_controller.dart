@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../config/ad_config.dart';
+import 'fullscreen_ads.dart';
 
 /// AdMob lifecycle: UMP consent first, then ads only while the user is not
 /// Pro. Everything is dormant while [AdConfig.adsEnabled] is false.
@@ -16,11 +17,13 @@ class AdsController {
 
   bool _initialized = false;
   bool _consentReady = false;
+  bool _isPro = false;
 
   /// Call once at startup AND again whenever Pro status flips. Ads only ever
   /// initialize for non-Pro users, and only after the UMP consent flow has
   /// run (EEA users get the consent form, everyone else is marked through).
   Future<void> ensureStarted({required bool isPro}) async {
+    _isPro = isPro;
     if (!AdConfig.adsEnabled) return;
     if (isPro) return;
     if (_initialized) return;
@@ -30,6 +33,15 @@ class AdsController {
       await MobileAds.instance.initialize();
       _initialized = true;
       ready.value = true;
+      FullScreenAds.instance.start(
+        interstitialId: defaultTargetPlatform == TargetPlatform.iOS
+            ? AdConfig.interstitialIos
+            : AdConfig.interstitialAndroid,
+        appOpenId: defaultTargetPlatform == TargetPlatform.iOS
+            ? AdConfig.appOpenIos
+            : AdConfig.appOpenAndroid,
+        isPro: () => _isPro,
+      );
     } catch (e) {
       debugPrint('Ads init failed: $e');
     }
