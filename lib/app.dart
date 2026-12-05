@@ -36,38 +36,47 @@ final _router = GoRouter(
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/home', builder: (_, _) => const HomePage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/documents', builder: (_, _) => const DocumentsPage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/clients', builder: (_, _) => const ClientsPage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/items', builder: (_, _) => const ItemsPage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
-        ]),
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/home', builder: (_, _) => const HomePage())],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/documents',
+              builder: (_, _) => const DocumentsPage(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/clients', builder: (_, _) => const ClientsPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/items', builder: (_, _) => const ItemsPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
+          ],
+        ),
       ],
     ),
     GoRoute(
       path: '/doc/new/:type',
-      builder: (_, state) => NewDocumentGate(
-          docType: docTypeFrom(state.pathParameters['type'])),
+      builder: (_, state) =>
+          NewDocumentGate(docType: docTypeFrom(state.pathParameters['type'])),
     ),
-    GoRoute(
-      path: '/onboarding',
-      builder: (_, _) => const OnboardingPage(),
-    ),
+    GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
     GoRoute(
       path: '/paywall',
       builder: (_, state) => PaywallPage(
-          trigger: state.extra is PaywallTrigger
-              ? state.extra as PaywallTrigger
-              : PaywallTrigger.settings),
+        trigger: state.extra is PaywallTrigger
+            ? state.extra as PaywallTrigger
+            : PaywallTrigger.settings,
+      ),
     ),
     GoRoute(
       path: '/doc/:id',
@@ -81,42 +90,34 @@ final _router = GoRouter(
     ),
     GoRoute(
       path: '/doc/:id/preview',
-      builder: (_, state) =>
-          PdfPreviewPage(docId: state.pathParameters['id']!),
+      builder: (_, state) => PdfPreviewPage(docId: state.pathParameters['id']!),
     ),
-    GoRoute(
-      path: '/client/new',
-      builder: (_, _) => const ClientEditorPage(),
-    ),
+    GoRoute(path: '/client/new', builder: (_, _) => const ClientEditorPage()),
     GoRoute(
       path: '/client/:id',
       builder: (_, state) =>
           ClientEditorPage(clientId: state.pathParameters['id']),
     ),
-    GoRoute(
-      path: '/item/new',
-      builder: (_, _) => const ItemEditorPage(),
-    ),
+    GoRoute(path: '/item/new', builder: (_, _) => const ItemEditorPage()),
     GoRoute(
       path: '/item/:id',
-      builder: (_, state) =>
-          ItemEditorPage(itemId: state.pathParameters['id']),
+      builder: (_, state) => ItemEditorPage(itemId: state.pathParameters['id']),
     ),
     GoRoute(
-        path: '/settings/business',
-        builder: (_, _) => const BusinessProfilePage()),
+      path: '/settings/business',
+      builder: (_, _) => const BusinessProfilePage(),
+    ),
     GoRoute(
-        path: '/settings/defaults',
-        builder: (_, _) => const DefaultsPage()),
+      path: '/settings/defaults',
+      builder: (_, _) => const DefaultsPage(),
+    ),
+    GoRoute(path: '/settings/design', builder: (_, _) => const DesignPage()),
+    GoRoute(path: '/settings/backup', builder: (_, _) => const BackupPage()),
     GoRoute(
-        path: '/settings/design', builder: (_, _) => const DesignPage()),
-    GoRoute(
-        path: '/settings/backup', builder: (_, _) => const BackupPage()),
-    GoRoute(
-        path: '/settings/recurring',
-        builder: (_, _) => const RecurringPage()),
-    GoRoute(
-        path: '/reports', builder: (_, _) => const ReportsPage()),
+      path: '/settings/recurring',
+      builder: (_, _) => const RecurringPage(),
+    ),
+    GoRoute(path: '/reports', builder: (_, _) => const ReportsPage()),
     GoRoute(path: '/premium', builder: (_, _) => const PremiumPage()),
   ],
 );
@@ -162,10 +163,18 @@ class InvoiceApp extends ConsumerWidget {
       },
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       themeMode: mode,
-      theme: appTheme(Brightness.light, accent,
-            arabic: arabic, fontFamily: brandFontFor(effectiveCode)),
-      darkTheme: appTheme(Brightness.dark, accent,
-            arabic: arabic, fontFamily: brandFontFor(effectiveCode)),
+      theme: appTheme(
+        Brightness.light,
+        accent,
+        arabic: arabic,
+        fontFamily: brandFontFor(effectiveCode),
+      ),
+      darkTheme: appTheme(
+        Brightness.dark,
+        accent,
+        arabic: arabic,
+        fontFamily: brandFontFor(effectiveCode),
+      ),
     );
   }
 }
@@ -199,49 +208,56 @@ class _ShellState extends ConsumerState<_Shell> {
           _lastBackPress = now;
           ScaffoldMessenger.of(context)
             ..clearSnackBars()
-            ..showSnackBar(SnackBar(
-              content: Text(context.tr('pressBackAgain')),
-              duration: const Duration(seconds: 2),
-            ));
+            ..showSnackBar(
+              SnackBar(
+                content: Text(context.tr('pressBackAgain')),
+                duration: const Duration(seconds: 2),
+              ),
+            );
         } else {
           SystemNavigator.pop();
         }
       },
       child: Scaffold(
         body: shell,
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) => shell.goBranch(
-            i,
-            initialLocation: i == shell.currentIndex,
+        bottomNavigationBar: MediaQuery(
+          // Keep tab labels on one line even with large system font scale.
+          data: MediaQuery.of(context).copyWith(
+            textScaler: MediaQuery.textScalerOf(context)
+                .clamp(maxScaleFactor: 1.0),
           ),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home_rounded),
-              label: context.tr('tabHome'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.description_outlined),
-              selectedIcon: const Icon(Icons.description_rounded),
-              label: context.tr('tabDocuments'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.people_outline_rounded),
-              selectedIcon: const Icon(Icons.people_rounded),
-              label: context.tr('tabClients'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.inventory_2_outlined),
-              selectedIcon: const Icon(Icons.inventory_2_rounded),
-              label: context.tr('tabItems'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.settings_outlined),
-              selectedIcon: const Icon(Icons.settings_rounded),
-              label: context.tr('tabSettings'),
-            ),
-          ],
+          child: NavigationBar(
+            selectedIndex: shell.currentIndex,
+            onDestinationSelected: (i) =>
+                shell.goBranch(i, initialLocation: i == shell.currentIndex),
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const Icon(Icons.home_rounded),
+                label: context.tr('tabHome'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.description_outlined),
+                selectedIcon: const Icon(Icons.description_rounded),
+                label: context.tr('tabDocuments'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.people_outline_rounded),
+                selectedIcon: const Icon(Icons.people_rounded),
+                label: context.tr('tabClients'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.inventory_2_outlined),
+                selectedIcon: const Icon(Icons.inventory_2_rounded),
+                label: context.tr('tabItems'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.settings_outlined),
+                selectedIcon: const Icon(Icons.settings_rounded),
+                label: context.tr('tabSettings'),
+              ),
+            ],
+          ),
         ),
       ),
     );

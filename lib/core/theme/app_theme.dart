@@ -7,8 +7,12 @@ import 'package:material_ui/material_ui.dart';
 String brandFontFor(String languageCode) =>
     (languageCode == 'en' || languageCode == 'ar') ? 'Almarai' : 'Inter';
 
-ThemeData appTheme(Brightness brightness, Color seedColor,
-    {bool arabic = false, String fontFamily = 'Almarai'}) {
+ThemeData appTheme(
+  Brightness brightness,
+  Color seedColor, {
+  bool arabic = false,
+  String fontFamily = 'Almarai',
+}) {
   final scheme = ColorScheme.fromSeed(
     seedColor: seedColor,
     brightness: brightness,
@@ -53,23 +57,26 @@ ThemeData appTheme(Brightness brightness, Color seedColor,
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: scheme.primary, width: 1.5),
       ),
-      contentPadding:
-          const EdgeInsetsDirectional.fromSTEB(16, 14, 16, 14),
+      contentPadding: const EdgeInsetsDirectional.fromSTEB(16, 14, 16, 14),
       isDense: true,
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(48),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         textStyle: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
       ),
     ),
     snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
     navigationBarTheme: NavigationBarThemeData(
+      // Small, tight labels so every tab stays on one line (5 tabs).
+      labelPadding: EdgeInsets.zero,
       labelTextStyle: WidgetStatePropertyAll(
-        textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+        textTheme.labelMedium?.copyWith(
+          fontWeight: FontWeight.w600,
+          fontSize: 10,
+          letterSpacing: 0,
+        ),
       ),
     ),
   );
