@@ -414,7 +414,6 @@ class Strings {
       'planLifetime': 'Lifetime',
       'perWeekEquiv': '{price} per week',
       'perMonthEquiv': '{price} per month',
-      'trialBadge': '7 days free',
       'trialLine': '{days} days free, then {price}/year. We remind you before the trial ends.',
       'mostPopular': 'Most popular',
       'morePlans': 'More plans',
@@ -835,7 +834,6 @@ class Strings {
       'planLifetime': 'مدى الحياة',
       'perWeekEquiv': '{price} في الأسبوع',
       'perMonthEquiv': '{price} في الشهر',
-      'trialBadge': '7 أيام مجاناً',
       'trialLine':
           '{days} أيام مجاناً ثم {price}/سنة. نذكّرك قبل انتهاء التجربة.',
       'mostPopular': 'الأكثر شيوعاً',

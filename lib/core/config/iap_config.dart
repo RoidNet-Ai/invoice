@@ -52,8 +52,6 @@ class IAPConfig {
   /// Free tier: how many invoices a free user may create per calendar month.
   static const int freeMonthlyInvoiceLimit = 3;
 
-  /// Yearly trial length, days (store product owns the real trial config).
-  static const int yearlyTrialDays = 7;
 
   /// Until the owner flips this on, every feature is free.
   static const bool paymentsEnabled = true;

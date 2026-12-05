@@ -391,7 +391,6 @@ const Map<String, String> frStrings = {
   'planLifetime': 'À vie',
   'perWeekEquiv': '{price} par semaine',
   'perMonthEquiv': '{price} par mois',
-  'trialBadge': '7 jours gratuits',
   'trialLine': '{days} jours gratuits, puis {price}/an. Nous vous rappelons avant la fin de l\u2019essai.',
   'mostPopular': 'Le plus populaire',
   'morePlans': 'Autres formules',

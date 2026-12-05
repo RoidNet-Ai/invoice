@@ -149,14 +149,17 @@ class ProController extends Notifier<ProState> {
     }
   }
 
-  /// Schedules the day-6 trial reminder line promised on the paywall when a
-  /// yearly package carrying a free trial is purchased.
+  /// Schedules the trial reminder promised on the paywall when a yearly
+  /// package carrying a free trial is purchased. Trial length comes from
+  /// the store product's free introductory offer, never a constant.
   Future<void> _markTrialReminderIfNeeded(Package package) async {
     if (package.storeProduct.identifier != IAPConfig.yearlyId) return;
+    final days = _freeIntroDays(package);
+    if (days == null) return; // no free trial on the store product
     try {
       final prefs = await SharedPreferences.getInstance();
       final trialEnd = DateTime.now()
-          .add(const Duration(days: IAPConfig.yearlyTrialDays))
+          .add(Duration(days: days))
           .millisecondsSinceEpoch;
       await prefs.setInt('pro_trial_end', trialEnd);
       // The reminder notification itself is scheduled by ReminderService,
@@ -164,6 +167,21 @@ class ProController extends Notifier<ProState> {
     } catch (e) {
       debugPrint('Trial marker failed: $e');
     }
+  }
+
+  /// Days in the store product's free introductory period, or null when
+  /// the product has no free trial. Mirrors the paywall's trial line.
+  int? _freeIntroDays(Package package) {
+    final intro = package.storeProduct.introductoryPrice;
+    if (intro == null || intro.price > 0) return null;
+    final n = intro.periodNumberOfUnits * intro.cycles;
+    return switch (intro.periodUnit) {
+      PeriodUnit.day => n,
+      PeriodUnit.week => n * 7,
+      PeriodUnit.month => n * 30,
+      PeriodUnit.year => n * 365,
+      PeriodUnit.unknown => null,
+    };
   }
 }
 

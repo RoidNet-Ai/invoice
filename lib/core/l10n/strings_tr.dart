@@ -388,7 +388,6 @@ const Map<String, String> trStrings = {
   'planLifetime': 'Ömür boyu',
   'perWeekEquiv': 'haftada {price}',
   'perMonthEquiv': 'ayda {price}',
-  'trialBadge': '7 gün ücretsiz',
   'trialLine':
       '{days} gün ücretsiz, sonra {price}/yıl. Deneme bitmeden hatırlatırız.',
   'mostPopular': 'En popüler',

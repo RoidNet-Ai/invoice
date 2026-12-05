@@ -389,7 +389,6 @@ const Map<String, String> esStrings = {
   'planLifetime': 'De por vida',
   'perWeekEquiv': '{price} por semana',
   'perMonthEquiv': '{price} por mes',
-  'trialBadge': '7 días gratis',
   'trialLine': '{days} días gratis, luego {price}/año. Te recordamos antes de que termine la prueba.',
   'mostPopular': 'Más popular',
   'morePlans': 'Más planes',

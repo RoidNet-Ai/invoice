@@ -391,7 +391,6 @@ const Map<String, String> deStrings = {
   'planLifetime': 'Lebenslang',
   'perWeekEquiv': '{price} pro Woche',
   'perMonthEquiv': '{price} pro Monat',
-  'trialBadge': '7 Tage gratis',
   'trialLine': '{days} Tage gratis, danach {price}/Jahr. Wir erinnern dich, bevor der Test endet.',
   'mostPopular': 'Am beliebtesten',
   'morePlans': 'Weitere Pläne',

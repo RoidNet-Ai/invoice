@@ -390,7 +390,6 @@ const Map<String, String> ptStrings = {
   'planLifetime': 'Vitalício',
   'perWeekEquiv': '{price} por semana',
   'perMonthEquiv': '{price} por mês',
-  'trialBadge': '7 dias grátis',
   'trialLine':
       '{days} dias grátis, depois {price}/ano. Avisamos antes do fim do teste.',
   'mostPopular': 'Mais popular',
