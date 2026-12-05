@@ -35,8 +35,7 @@ const Map<String, String> ptStrings = {
   'createFirstDocument': 'Crie sua primeira fatura em menos de um minuto.',
   'viewAll': 'Ver tudo',
   'setupBusinessTitle': 'Configure seu negócio',
-  'setupBusinessBody':
-      'Adicione seu nome, logo e dados para que cada fatura tenha visual profissional.',
+  'setupBusinessBody': 'Adicione seu nome, logo e dados para que cada fatura tenha visual profissional.',
   'setupBusinessAction': 'Configurar agora',
 
   // Documents
@@ -251,6 +250,10 @@ const Map<String, String> ptStrings = {
   'accentColor': 'Cor de destaque',
   'pdfLanguage': 'Idioma do PDF',
   'pdfLangAuto': 'Igual ao app',
+  'pageSize': 'Tamanho da página',
+  'pageSizeAuto': 'Automático conforme o país',
+  'pageSizeA4': 'A4',
+  'pageSizeLetter': 'US Letter',
   'templateClassic': 'Clássico',
   'templateModern': 'Moderno',
   'templateMinimal': 'Minimalista',
@@ -272,14 +275,12 @@ const Map<String, String> ptStrings = {
   'importConfirmBody':
       'A importação substitui TODOS os documentos, clientes e ajustes atuais.',
   'importAction': 'Substituir e importar',
-  'noLockinNote':
-      'Seus dados são seus. Exporte quando quiser, sem conta, tudo funciona offline.',
+  'noLockinNote': 'Seus dados são seus. Exporte quando quiser, sem conta, tudo funciona offline.',
 
   // Premium
   'premiumTitle': 'Premium',
   'premiumComingSoon': 'Assinaturas em breve',
-  'premiumBody':
-      'No momento, todos os recursos são gratuitos e funcionam offline. O Premium apoiará o desenvolvimento e adicionará extras como sincronização na nuvem.',
+  'premiumBody': 'No momento, todos os recursos são gratuitos e funcionam offline. O Premium apoiará o desenvolvimento e adicionará extras como sincronização na nuvem.',
   'premiumFreeNote': 'Tudo o que você vê hoje continuará gratuito.',
 
   // PDF
@@ -350,24 +351,21 @@ const Map<String, String> ptStrings = {
   'repeatYearly': 'Todo ano',
   'recurringTitle': 'Faturas recorrentes',
   'recurringSettingsSub': 'Criar faturas repetidas automaticamente',
-  'recurringEmpty':
-      'Nenhuma fatura recorrente ainda. Abra uma fatura e escolha "Repetir…" para cobrar um cliente regularmente.',
+  'recurringEmpty': 'Nenhuma fatura recorrente ainda. Abra uma fatura e escolha "Repetir…" para cobrar um cliente regularmente.',
   'recurringSub': '{freq} · próxima {date} · {total}',
   'recurringCreated': 'Fatura recorrente agendada',
 
   // Reminders
   'remindersTitle': 'Lembretes de vencimento',
   'remindersSub': 'Avise-me quando faturas vencerem ou estiverem vencidas',
-  'remindersDenied':
-      'As notificações estão desativadas para este app. Ative-as nos ajustes do sistema para usar lembretes.',
+  'remindersDenied': 'As notificações estão desativadas para este app. Ative-as nos ajustes do sistema para usar lembretes.',
   'notifDueTitle': 'Fatura vence hoje',
   'notifDueBody': 'A fatura {number} de {client} vence hoje.',
   'notifOverdueTitle': 'Fatura vencida',
   'notifOverdueBody': 'A fatura {number} de {client} ainda não foi paga.',
   // Onboarding & paywall
   'onboardingWelcomeTitle': 'Receba mais rápido, com visual profissional',
-  'onboardingWelcomeBody':
-      'Faturas, orçamentos e recibos em PDF impecáveis em menos de um minuto - offline, sem conta.',
+  'onboardingWelcomeBody': 'Faturas, orçamentos e recibos em PDF impecáveis em menos de um minuto - offline, sem conta.',
   'onboardingBusinessTitle': 'O que descreve seu trabalho?',
   'bizFreelancer': 'Autônomo / freelancer',
   'bizAgency': 'Agência ou estúdio',
@@ -400,16 +398,13 @@ const Map<String, String> ptStrings = {
   'oneTimePayment': 'Pagamento único, seu para sempre',
   'paywallCta': 'Continuar',
   'paywallRestore': 'Restaurar compras',
-  'paywallLegal':
-      'O pagamento é cobrado na sua conta da loja. As assinaturas renovam automaticamente até você cancelar nos ajustes da loja.',
+  'paywallLegal': 'O pagamento é cobrado na sua conta da loja. As assinaturas renovam automaticamente até você cancelar nos ajustes da loja.',
   'welcomeTitle': 'Oferta de boas-vindas',
-  'welcomeBody':
-      'Comece o Pro anual por {price} - um preço especial de primeiro dia para novos usuários.',
+  'welcomeBody': 'Comece o Pro anual por {price} - um preço especial de primeiro dia para novos usuários.',
   'welcomeCta': 'Aproveitar oferta',
   'welcomeDecline': 'Agora não',
   'freeLimitTitle': 'Limite gratuito atingido',
-  'freeLimitBody':
-      'O plano gratuito inclui {count} faturas por mês. Assine para documentos ilimitados.',
+  'freeLimitBody': 'O plano gratuito inclui {count} faturas por mês. Assine para documentos ilimitados.',
   'restoreDone': 'Compras restauradas.',
   'restoreNone': 'Nenhuma compra anterior encontrada.',
   'purchaseFailed': 'Não foi possível concluir a compra.',

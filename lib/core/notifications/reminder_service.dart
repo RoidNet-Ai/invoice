@@ -35,13 +35,16 @@ class ReminderService {
     await _plugin.initialize(settings);
     await _plugin
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
-        ?.createNotificationChannel(const AndroidNotificationChannel(
-          _channelId,
-          'Due-date reminders',
-          description: 'Reminders when invoices are due or overdue',
-          importance: Importance.high,
-        ));
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(
+          const AndroidNotificationChannel(
+            _channelId,
+            'Due-date reminders',
+            description: 'Reminders when invoices are due or overdue',
+            importance: Importance.high,
+          ),
+        );
     _ready = true;
   }
 
@@ -49,8 +52,10 @@ class ReminderService {
   /// are allowed.
   Future<bool> requestPermission() async {
     await init();
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     final granted = await android?.requestNotificationsPermission();
     return granted ?? true;
   }
@@ -82,8 +87,10 @@ class ReminderService {
         continue;
       }
       final title = s.t('notifDueTitle');
-      final body = s.t('notifDueBody',
-          {'number': d.number, 'client': d.clientName});
+      final body = s.t('notifDueBody', {
+        'number': d.number,
+        'client': d.clientName,
+      });
       final dueAt = _at(d.dueDate, 9);
       if (dueAt.isAfter(now)) {
         await _schedule(_dueId(d.id), title, body, dueAt);
@@ -91,11 +98,11 @@ class ReminderService {
       final lateAt = _at(d.dueDate, 9).add(const Duration(days: 3));
       if (lateAt.isAfter(now)) {
         await _schedule(
-            _overdueId(d.id),
-            s.t('notifOverdueTitle'),
-            s.t('notifOverdueBody',
-                {'number': d.number, 'client': d.clientName}),
-            lateAt);
+          _overdueId(d.id),
+          s.t('notifOverdueTitle'),
+          s.t('notifOverdueBody', {'number': d.number, 'client': d.clientName}),
+          lateAt,
+        );
       }
     }
   }

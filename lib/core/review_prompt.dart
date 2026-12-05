@@ -46,7 +46,9 @@ class _ReviewPromptTriggerState extends State<ReviewPromptTrigger> {
     super.initState();
     if (widget.eligible) {
       Future<void>.delayed(
-          const Duration(seconds: 2), ReviewPrompt.afterSuccess);
+        const Duration(seconds: 2),
+        ReviewPrompt.afterSuccess,
+      );
     }
   }
 

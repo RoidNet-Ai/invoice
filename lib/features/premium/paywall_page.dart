@@ -98,23 +98,31 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       Row(
                         children: [
                           Flexible(
-                            child: Text(title,
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w700)),
+                            child: Text(
+                              title,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                           ),
                           if (badge != null) ...[
                             const SizedBox(width: 8),
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 2),
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
                                 color: theme.colorScheme.primary,
                                 borderRadius: BorderRadius.circular(999),
                               ),
-                              child: Text(badge,
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                      color: theme.colorScheme.onPrimary,
-                                      fontWeight: FontWeight.w700)),
+                              child: Text(
+                                badge,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: theme.colorScheme.onPrimary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                             ),
                           ],
                         ],
@@ -122,17 +130,22 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       if (note != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 2),
-                          child: Text(note,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                  color:
-                                      theme.colorScheme.onSurfaceVariant)),
+                          child: Text(
+                            note,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
                         ),
                     ],
                   ),
                 ),
-                Text(price,
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w800)),
+                Text(
+                  price,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ],
             ),
           ),
@@ -170,43 +183,56 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       color: theme.colorScheme.primaryContainer,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.workspace_premium_rounded,
-                        size: 38, color: theme.colorScheme.primary),
+                    child: Icon(
+                      Icons.workspace_premium_rounded,
+                      size: 38,
+                      color: theme.colorScheme.primary,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   Text(
                     widget.trigger == PaywallTrigger.freeLimit
                         ? context.tr('freeLimitTitle')
                         : context.tr('paywallTitle'),
-                    style: theme.textTheme.headlineSmall
-                        ?.copyWith(fontWeight: FontWeight.w800),
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 8),
                   Text(
                     widget.trigger == PaywallTrigger.freeLimit
                         ? context.tr('freeLimitBody', {
-                            'count': '${IAPConfig.freeMonthlyInvoiceLimit}'
+                            'count': '${IAPConfig.freeMonthlyInvoiceLimit}',
                           })
                         : context.tr('paywallSubtitle'),
                     style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant),
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 16),
-                  ...features.map((f) => Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 5),
-                        child: Row(
-                          children: [
-                            Icon(f.$1,
-                                size: 22, color: theme.colorScheme.primary),
-                            const SizedBox(width: 12),
-                            Expanded(
-                                child: Text(f.$2,
-                                    style: theme.textTheme.bodyMedium)),
-                          ],
-                        ),
-                      )),
+                  ...features.map(
+                    (f) => Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Row(
+                        children: [
+                          Icon(
+                            f.$1,
+                            size: 22,
+                            color: theme.colorScheme.primary,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              f.$2,
+                              style: theme.textTheme.bodyMedium,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: 20),
 
                   planCard(
@@ -239,21 +265,26 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                     style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(52),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14)),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                     ),
-                    onPressed: _busy || ctrl.packageFor(_selected) == null ? null : _buy,
+                    onPressed: _busy || ctrl.packageFor(_selected) == null
+                        ? null
+                        : _buy,
                     child: _busy
                         ? const SizedBox(
                             width: 22,
                             height: 22,
-                            child: CircularProgressIndicator(strokeWidth: 2))
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
                         : Text(context.tr('paywallCta')),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     context.tr('paywallLegal'),
                     style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant),
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   TextButton(
@@ -283,8 +314,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       if (ok && mounted) Navigator.of(context).pop(true);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(context.tr('purchaseFailed'))));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.tr('purchaseFailed'))));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -296,9 +328,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     final ok = await ref.read(proProvider.notifier).restore();
     if (!mounted) return;
     setState(() => _busy = false);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(
-            context.tr(ok ? 'restoreDone' : 'restoreNone'))));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.tr(ok ? 'restoreDone' : 'restoreNone'))),
+    );
     if (ok) Navigator.of(context).pop(true);
   }
 

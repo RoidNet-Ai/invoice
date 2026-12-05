@@ -35,8 +35,7 @@ const Map<String, String> trStrings = {
   'createFirstDocument': 'İlk faturanızı bir dakikadan kısa sürede oluşturun.',
   'viewAll': 'Tümünü gör',
   'setupBusinessTitle': 'İşletmenizi kurun',
-  'setupBusinessBody':
-      'Adınızı, logonuzu ve bilgilerinizi ekleyin, her fatura profesyonel görünsün.',
+  'setupBusinessBody': 'Adınızı, logonuzu ve bilgilerinizi ekleyin, her fatura profesyonel görünsün.',
   'setupBusinessAction': 'Şimdi kur',
 
   // Documents
@@ -165,8 +164,7 @@ const Map<String, String> trStrings = {
   'editCatalogItem': 'Kalemi düzenle',
   'itemName': 'Kalem adı',
   'noItemsYet': 'Henüz kayıtlı kalem yok',
-  'noItemsBody':
-      'Ürün veya hizmetlerinizi bir kez kaydedin, her faturada yeniden kullanın.',
+  'noItemsBody': 'Ürün veya hizmetlerinizi bir kez kaydedin, her faturada yeniden kullanın.',
   'itemRequired': 'Kalem adı gerekli.',
   'deleteItemTitle': 'Kalem silinsin mi?',
 
@@ -201,8 +199,7 @@ const Map<String, String> trStrings = {
   'rateApp': 'Uygulamayı değerlendirin',
   'shareApp': 'Arkadaşlarla paylaş',
   'shareSubject': '{name} uygulamasına göz at',
-  'shareText':
-      '{name} ile profesyonel faturalar, teklifler ve makbuzlar oluşturun:\n{url}',
+  'shareText': '{name} ile profesyonel faturalar, teklifler ve makbuzlar oluşturun:\n{url}',
   'feedback': 'Geri bildirim gönder',
   'feedbackHint': 'Önerinizi veya sorununuzu buraya yazın…',
   'send': 'Gönder',
@@ -250,6 +247,10 @@ const Map<String, String> trStrings = {
   'accentColor': 'Vurgu rengi',
   'pdfLanguage': 'PDF dili',
   'pdfLangAuto': 'Uygulamayla aynı',
+  'pageSize': 'Sayfa boyutu',
+  'pageSizeAuto': 'Ülkeye göre otomatik',
+  'pageSizeA4': 'A4',
+  'pageSizeLetter': 'US Letter',
   'templateClassic': 'Klasik',
   'templateModern': 'Modern',
   'templateMinimal': 'Minimal',
@@ -261,7 +262,8 @@ const Map<String, String> trStrings = {
 
   // Backup
   'exportData': 'Verileri dışa aktar',
-  'exportDataSub': 'Tüm verileri saklayabileceğiniz bir JSON dosyası olarak kaydedin',
+  'exportDataSub':
+      'Tüm verileri saklayabileceğiniz bir JSON dosyası olarak kaydedin',
   'importData': 'Verileri içe aktar',
   'importDataSub': 'Daha önce dışa aktarılan dosyadan geri yükleyin',
   'exportDone': 'Yedek paylaşıma hazır',
@@ -271,14 +273,12 @@ const Map<String, String> trStrings = {
   'importConfirmBody':
       'İçe aktarma, mevcut TÜM belgeleri, müşterileri ve ayarları değiştirir.',
   'importAction': 'Değiştir ve içe aktar',
-  'noLockinNote':
-      'Verileriniz sizindir. İstediğiniz zaman dışa aktarın, hesap gerekmez, her şey çevrimdışı çalışır.',
+  'noLockinNote': 'Verileriniz sizindir. İstediğiniz zaman dışa aktarın, hesap gerekmez, her şey çevrimdışı çalışır.',
 
   // Premium
   'premiumTitle': 'Premium',
   'premiumComingSoon': 'Abonelikler yakında geliyor',
-  'premiumBody':
-      'Şu anda tüm özellikler ücretsiz ve tamamen çevrimdışı çalışıyor. Premium, geliştirmeyi destekleyecek ve bulut senkronizasyonu gibi ek özellikler getirecek.',
+  'premiumBody': 'Şu anda tüm özellikler ücretsiz ve tamamen çevrimdışı çalışıyor. Premium, geliştirmeyi destekleyecek ve bulut senkronizasyonu gibi ek özellikler getirecek.',
   'premiumFreeNote': 'Bugün gördüğünüz her şey ücretsiz kalacak.',
 
   // PDF
@@ -349,24 +349,21 @@ const Map<String, String> trStrings = {
   'repeatYearly': 'Her yıl',
   'recurringTitle': 'Yinelenen faturalar',
   'recurringSettingsSub': 'Tekrarlanan faturaları otomatik oluştur',
-  'recurringEmpty':
-      'Henüz yinelenen fatura yok. Bir fatura açın ve düzenli faturalama için "Tekrarla…" seçeneğini kullanın.',
+  'recurringEmpty': 'Henüz yinelenen fatura yok. Bir fatura açın ve düzenli faturalama için "Tekrarla…" seçeneğini kullanın.',
   'recurringSub': '{freq} · sonraki {date} · {total}',
   'recurringCreated': 'Yinelenen fatura planlandı',
 
   // Reminders
   'remindersTitle': 'Vade hatırlatıcıları',
   'remindersSub': 'Faturaların vadesi geldiğinde veya geçtiğinde bildir',
-  'remindersDenied':
-      'Bu uygulama için bildirimler kapalı. Hatırlatıcıları kullanmak için sistem ayarlarından açın.',
+  'remindersDenied': 'Bu uygulama için bildirimler kapalı. Hatırlatıcıları kullanmak için sistem ayarlarından açın.',
   'notifDueTitle': 'Faturanın vadesi bugün',
   'notifDueBody': '{client} için {number} numaralı faturanın vadesi bugün.',
   'notifOverdueTitle': 'Faturanın vadesi geçti',
   'notifOverdueBody': '{client} için {number} numaralı fatura hâlâ ödenmedi.',
   // Onboarding & paywall
   'onboardingWelcomeTitle': 'Profesyonel görünün, hızlı tahsil edin',
-  'onboardingWelcomeBody':
-      'Bir dakikadan kısa sürede şık PDF faturalar, teklifler ve makbuzlar - çevrimdışı, hesapsız.',
+  'onboardingWelcomeBody': 'Bir dakikadan kısa sürede şık PDF faturalar, teklifler ve makbuzlar - çevrimdışı, hesapsız.',
   'onboardingBusinessTitle': 'İşinizi nasıl tanımlarsınız?',
   'bizFreelancer': 'Serbest çalışan',
   'bizAgency': 'Ajans / stüdyo',
@@ -399,16 +396,13 @@ const Map<String, String> trStrings = {
   'oneTimePayment': 'Tek ödeme, sonsuza dek sizin',
   'paywallCta': 'Devam',
   'paywallRestore': 'Satın Alımları Geri Yükle',
-  'paywallLegal':
-      'Ödeme mağaza hesabınızdan alınır. Abonelikler mağaza ayarlarından iptal edilene kadar otomatik yenilenir.',
+  'paywallLegal': 'Ödeme mağaza hesabınızdan alınır. Abonelikler mağaza ayarlarından iptal edilene kadar otomatik yenilenir.',
   'welcomeTitle': 'Hoş geldin teklifi',
-  'welcomeBody':
-      "Yıllık Pro'ya {price} ile başlayın - yeni kullanıcılara özel ilk gün fiyatı.",
+  'welcomeBody': "Yıllık Pro'ya {price} ile başlayın - yeni kullanıcılara özel ilk gün fiyatı.",
   'welcomeCta': 'Teklifi al',
   'welcomeDecline': 'Şimdi değil',
   'freeLimitTitle': 'Ücretsiz limit doldu',
-  'freeLimitBody':
-      'Ücretsiz plan ayda {count} fatura içerir. Sınırsız belge için yükseltin.',
+  'freeLimitBody': 'Ücretsiz plan ayda {count} fatura içerir. Sınırsız belge için yükseltin.',
   'restoreDone': 'Satın alımlar geri yüklendi.',
   'restoreNone': 'Önceki satın alım bulunamadı.',
   'purchaseFailed': 'Satın alım tamamlanamadı.',

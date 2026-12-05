@@ -35,9 +35,21 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
   @override
   void dispose() {
     for (final c in [
-      _taxRate, _dueDays, _notes, _paymentLink, _terms,
-      _invPrefix, _estPrefix, _rctPrefix,
-      _invNext, _estNext, _rctNext, _proPrefix, _poPrefix, _proNext, _poNext,
+      _taxRate,
+      _dueDays,
+      _notes,
+      _paymentLink,
+      _terms,
+      _invPrefix,
+      _estPrefix,
+      _rctPrefix,
+      _invNext,
+      _estNext,
+      _rctNext,
+      _proPrefix,
+      _poPrefix,
+      _proNext,
+      _poNext,
     ]) {
       c.dispose();
     }
@@ -46,26 +58,30 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
 
   void _save() {
     final b = ref.read(appProvider).business;
-    ref.read(appProvider.notifier).saveBusiness(b.copyWith(
-          defaultCurrency: _currency,
-          defaultTaxRate: double.tryParse(_taxRate.text) ?? 0,
-          defaultDueDays: int.tryParse(_dueDays.text) ?? 14,
-          defaultNotes: _notes.text.trim(),
-          defaultPaymentLink: _paymentLink.text.trim(),
-          defaultTerms: _terms.text.trim(),
-          invoicePrefix: _invPrefix.text.trim(),
-          estimatePrefix: _estPrefix.text.trim(),
-          receiptPrefix: _rctPrefix.text.trim(),
-          nextInvoiceNumber: int.tryParse(_invNext.text) ?? 1,
-          nextEstimateNumber: int.tryParse(_estNext.text) ?? 1,
-          nextReceiptNumber: int.tryParse(_rctNext.text) ?? 1,
-          proformaPrefix: _proPrefix.text.trim(),
-          poPrefix: _poPrefix.text.trim(),
-          nextProformaNumber: int.tryParse(_proNext.text) ?? 1,
-          nextPoNumber: int.tryParse(_poNext.text) ?? 1,
-        ));
-    ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.tr('defaultsSaved'))));
+    ref
+        .read(appProvider.notifier)
+        .saveBusiness(
+          b.copyWith(
+            defaultCurrency: _currency,
+            defaultTaxRate: double.tryParse(_taxRate.text) ?? 0,
+            defaultDueDays: int.tryParse(_dueDays.text) ?? 14,
+            defaultNotes: _notes.text.trim(),
+            defaultPaymentLink: _paymentLink.text.trim(),
+            defaultTerms: _terms.text.trim(),
+            invoicePrefix: _invPrefix.text.trim(),
+            estimatePrefix: _estPrefix.text.trim(),
+            receiptPrefix: _rctPrefix.text.trim(),
+            nextInvoiceNumber: int.tryParse(_invNext.text) ?? 1,
+            nextEstimateNumber: int.tryParse(_estNext.text) ?? 1,
+            nextReceiptNumber: int.tryParse(_rctNext.text) ?? 1,
+            proformaPrefix: _proPrefix.text.trim(),
+            poPrefix: _poPrefix.text.trim(),
+            nextProformaNumber: int.tryParse(_proNext.text) ?? 1,
+            nextPoNumber: int.tryParse(_poNext.text) ?? 1,
+          ),
+        );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(context.tr('defaultsSaved'))));
     context.pop();
   }
 
@@ -96,11 +112,14 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
     }
 
     Widget section(String t) => Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 4),
-          child: Text(t,
-              style: theme.textTheme.titleSmall
-                  ?.copyWith(color: theme.colorScheme.primary)),
-        );
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 4),
+      child: Text(
+        t,
+        style: theme.textTheme.titleSmall?.copyWith(
+          color: theme.colorScheme.primary,
+        ),
+      ),
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('documentDefaults'))),
@@ -112,15 +131,20 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
             DropdownButtonFormField<String>(
               initialValue: _currency,
               isExpanded: true,
-              decoration:
-                  InputDecoration(labelText: context.tr('defaultCurrency')),
+              decoration: InputDecoration(
+                labelText: context.tr('defaultCurrency'),
+              ),
               items: kCurrencies
-                  .map((c) => DropdownMenuItem(
-                        value: c.code,
-                        child: Text('${c.code} · ${c.name(lang)}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis),
-                      ))
+                  .map(
+                    (c) => DropdownMenuItem(
+                      value: c.code,
+                      child: Text(
+                        '${c.code} · ${c.name(lang)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  )
                   .toList(),
               onChanged: (v) => setState(() => _currency = v ?? _currency),
             ),
@@ -130,10 +154,12 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                 Expanded(
                   child: TextField(
                     controller: _taxRate,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: InputDecoration(
-                        labelText: context.tr('defaultTaxRate')),
+                      labelText: context.tr('defaultTaxRate'),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -142,7 +168,8 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                     controller: _dueDays,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                        labelText: context.tr('defaultDueDays')),
+                      labelText: context.tr('defaultDueDays'),
+                    ),
                   ),
                 ),
               ],
@@ -151,22 +178,26 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
             TextField(
               controller: _paymentLink,
               keyboardType: TextInputType.url,
-              decoration:
-                  InputDecoration(labelText: context.tr('paymentLink'), hintText: context.tr('paymentLinkHint')),
+              decoration: InputDecoration(
+                labelText: context.tr('paymentLink'),
+                hintText: context.tr('paymentLinkHint'),
+              ),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: _notes,
               maxLines: 2,
-              decoration:
-                  InputDecoration(labelText: context.tr('defaultNotes')),
+              decoration: InputDecoration(
+                labelText: context.tr('defaultNotes'),
+              ),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: _terms,
               maxLines: 2,
-              decoration:
-                  InputDecoration(labelText: context.tr('defaultTerms')),
+              decoration: InputDecoration(
+                labelText: context.tr('defaultTerms'),
+              ),
             ),
             section(context.tr('numbering')),
             Row(
@@ -175,7 +206,8 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                   child: TextField(
                     controller: _invPrefix,
                     decoration: InputDecoration(
-                        labelText: context.tr('invoicePrefix')),
+                      labelText: context.tr('invoicePrefix'),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -185,7 +217,8 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                     controller: _invNext,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                        labelText: context.tr('nextNumber')),
+                      labelText: context.tr('nextNumber'),
+                    ),
                   ),
                 ),
               ],
@@ -197,7 +230,8 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                   child: TextField(
                     controller: _estPrefix,
                     decoration: InputDecoration(
-                        labelText: context.tr('estimatePrefix')),
+                      labelText: context.tr('estimatePrefix'),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -207,7 +241,8 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                     controller: _estNext,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                        labelText: context.tr('nextNumber')),
+                      labelText: context.tr('nextNumber'),
+                    ),
                   ),
                 ),
               ],
@@ -219,7 +254,8 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                   child: TextField(
                     controller: _rctPrefix,
                     decoration: InputDecoration(
-                        labelText: context.tr('receiptPrefix')),
+                      labelText: context.tr('receiptPrefix'),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -229,7 +265,8 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                     controller: _rctNext,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                        labelText: context.tr('nextNumber')),
+                      labelText: context.tr('nextNumber'),
+                    ),
                   ),
                 ),
               ],
@@ -241,7 +278,8 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                   child: TextField(
                     controller: _proPrefix,
                     decoration: InputDecoration(
-                        labelText: context.tr('proformaPrefix')),
+                      labelText: context.tr('proformaPrefix'),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -251,7 +289,8 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                     controller: _proNext,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                        labelText: context.tr('nextNumber')),
+                      labelText: context.tr('nextNumber'),
+                    ),
                   ),
                 ),
               ],
@@ -263,7 +302,8 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                   child: TextField(
                     controller: _poPrefix,
                     decoration: InputDecoration(
-                        labelText: context.tr('poPrefix')),
+                      labelText: context.tr('poPrefix'),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -273,7 +313,8 @@ class _DefaultsPageState extends ConsumerState<DefaultsPage> {
                     controller: _poNext,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                        labelText: context.tr('nextNumber')),
+                      labelText: context.tr('nextNumber'),
+                    ),
                   ),
                 ),
               ],

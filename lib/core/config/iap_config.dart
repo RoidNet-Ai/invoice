@@ -13,10 +13,10 @@ class IAPConfig {
   IAPConfig._();
 
   /// RevenueCat public SDK keys, from dart-define / CI secrets.
-  static const String revenueCatAndroidKey =
-      String.fromEnvironment('RC_ANDROID_KEY');
-  static const String revenueCatIosKey =
-      String.fromEnvironment('RC_IOS_KEY');
+  static const String revenueCatAndroidKey = String.fromEnvironment(
+    'RC_ANDROID_KEY',
+  );
+  static const String revenueCatIosKey = String.fromEnvironment('RC_IOS_KEY');
 
   /// The single entitlement every Pro product grants.
   static const String entitlement = 'pro';
@@ -26,7 +26,8 @@ class IAPConfig {
   /// Store product ids (catalog).
   static const String weeklyId = '$_prefix.pro_weekly'; // legacy, not shown
   static const String monthlyId = '$_prefix.premium_monthly';
-  static const String yearlyId = '$_prefix.premium_yearly'; // default, 7-day trial offer
+  static const String yearlyId =
+      '$_prefix.premium_yearly'; // default, 7-day trial offer
   static const String lifetimeId = '$_prefix.pro_lifetime'; // high anchor
 
   /// One-time welcome offer (first year 50% off), shown when the very first

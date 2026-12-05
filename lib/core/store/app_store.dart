@@ -44,57 +44,56 @@ class AppState {
     String? themeCode,
     bool? onboardingDone,
     bool? remindersEnabled,
-  }) =>
-      AppState(
-        business: business ?? this.business,
-        clients: clients ?? this.clients,
-        catalog: catalog ?? this.catalog,
-        documents: documents ?? this.documents,
-        recurringRules: recurringRules ?? this.recurringRules,
-        localeCode: localeCode ?? this.localeCode,
-        themeCode: themeCode ?? this.themeCode,
-        onboardingDone: onboardingDone ?? this.onboardingDone,
-        remindersEnabled: remindersEnabled ?? this.remindersEnabled,
-      );
+  }) => AppState(
+    business: business ?? this.business,
+    clients: clients ?? this.clients,
+    catalog: catalog ?? this.catalog,
+    documents: documents ?? this.documents,
+    recurringRules: recurringRules ?? this.recurringRules,
+    localeCode: localeCode ?? this.localeCode,
+    themeCode: themeCode ?? this.themeCode,
+    onboardingDone: onboardingDone ?? this.onboardingDone,
+    remindersEnabled: remindersEnabled ?? this.remindersEnabled,
+  );
 
   Map<String, dynamic> toJson() => {
-        'schema': 1,
-        'business': business.toJson(),
-        'clients': clients.map((c) => c.toJson()).toList(),
-        'catalog': catalog.map((i) => i.toJson()).toList(),
-        'documents': documents.map((d) => d.toJson()).toList(),
-        'recurringRules': recurringRules.map((r) => r.toJson()).toList(),
-        'locale': localeCode,
-        'theme': themeCode,
-        'onboardingDone': onboardingDone,
-        'remindersEnabled': remindersEnabled,
-      };
+    'schema': 1,
+    'business': business.toJson(),
+    'clients': clients.map((c) => c.toJson()).toList(),
+    'catalog': catalog.map((i) => i.toJson()).toList(),
+    'documents': documents.map((d) => d.toJson()).toList(),
+    'recurringRules': recurringRules.map((r) => r.toJson()).toList(),
+    'locale': localeCode,
+    'theme': themeCode,
+    'onboardingDone': onboardingDone,
+    'remindersEnabled': remindersEnabled,
+  };
 
   factory AppState.fromJson(Map<String, dynamic> j) => AppState(
-        business: j['business'] is Map
-            ? BusinessProfile.fromJson(
-                Map<String, dynamic>.from(j['business'] as Map))
-            : const BusinessProfile(),
-        clients: ((j['clients'] as List?) ?? const [])
-            .map((e) => Client.fromJson(Map<String, dynamic>.from(e as Map)))
-            .toList(),
-        catalog: ((j['catalog'] as List?) ?? const [])
-            .map(
-                (e) => CatalogItem.fromJson(Map<String, dynamic>.from(e as Map)))
-            .toList(),
-        documents: ((j['documents'] as List?) ?? const [])
-            .map((e) =>
-                InvoiceDocument.fromJson(Map<String, dynamic>.from(e as Map)))
-            .toList(),
-        recurringRules: ((j['recurringRules'] as List?) ?? const [])
-            .map((e) =>
-                RecurringRule.fromJson(Map<String, dynamic>.from(e as Map)))
-            .toList(),
-        localeCode: (j['locale'] as String?) ?? 'system',
-        themeCode: (j['theme'] as String?) ?? 'system',
-        onboardingDone: (j['onboardingDone'] as bool?) ?? false,
-        remindersEnabled: (j['remindersEnabled'] as bool?) ?? false,
-      );
+    business: j['business'] is Map
+        ? BusinessProfile.fromJson(
+            Map<String, dynamic>.from(j['business'] as Map),
+          )
+        : const BusinessProfile(),
+    clients: ((j['clients'] as List?) ?? const [])
+        .map((e) => Client.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList(),
+    catalog: ((j['catalog'] as List?) ?? const [])
+        .map((e) => CatalogItem.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList(),
+    documents: ((j['documents'] as List?) ?? const [])
+        .map(
+          (e) => InvoiceDocument.fromJson(Map<String, dynamic>.from(e as Map)),
+        )
+        .toList(),
+    recurringRules: ((j['recurringRules'] as List?) ?? const [])
+        .map((e) => RecurringRule.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList(),
+    localeCode: (j['locale'] as String?) ?? 'system',
+    themeCode: (j['theme'] as String?) ?? 'system',
+    onboardingDone: (j['onboardingDone'] as bool?) ?? false,
+    remindersEnabled: (j['remindersEnabled'] as bool?) ?? false,
+  );
 }
 
 /// Loads the persisted state from disk before runApp.
@@ -148,7 +147,8 @@ class AppController extends Notifier<AppState> {
   void setRemindersEnabled(bool enabled) =>
       _set(state.copyWith(remindersEnabled: enabled));
 
-  String _newId() => DateTime.now().microsecondsSinceEpoch.toRadixString(36) +
+  String _newId() =>
+      DateTime.now().microsecondsSinceEpoch.toRadixString(36) +
       (state.documents.length + state.clients.length).toRadixString(36);
 
   // ── Preferences ──
@@ -185,8 +185,9 @@ class AppController extends Notifier<AppState> {
     return withId;
   }
 
-  void deleteClient(String id) => _set(state.copyWith(
-      clients: state.clients.where((c) => c.id != id).toList()));
+  void deleteClient(String id) => _set(
+    state.copyWith(clients: state.clients.where((c) => c.id != id).toList()),
+  );
 
   // ── Catalog ──
   CatalogItem saveCatalogItem(CatalogItem item) {
@@ -210,8 +211,9 @@ class AppController extends Notifier<AppState> {
     return withId;
   }
 
-  void deleteCatalogItem(String id) => _set(state.copyWith(
-      catalog: state.catalog.where((i) => i.id != id).toList()));
+  void deleteCatalogItem(String id) => _set(
+    state.copyWith(catalog: state.catalog.where((i) => i.id != id).toList()),
+  );
 
   // ── Documents ──
 
@@ -276,8 +278,11 @@ class AppController extends Notifier<AppState> {
     return withId;
   }
 
-  void deleteDocument(String id) => _set(state.copyWith(
-      documents: state.documents.where((d) => d.id != id).toList()));
+  void deleteDocument(String id) => _set(
+    state.copyWith(
+      documents: state.documents.where((d) => d.id != id).toList(),
+    ),
+  );
 
   // ── Recurring invoices ──
 
@@ -288,7 +293,8 @@ class AppController extends Notifier<AppState> {
             template: rule.template,
             frequency: rule.frequency,
             nextRun: rule.nextRun,
-            active: rule.active)
+            active: rule.active,
+          )
         : rule;
     final list = [...state.recurringRules];
     final idx = list.indexWhere((r) => r.id == withId.id);
@@ -301,9 +307,11 @@ class AppController extends Notifier<AppState> {
     return withId;
   }
 
-  void deleteRecurringRule(String id) => _set(state.copyWith(
-      recurringRules:
-          state.recurringRules.where((r) => r.id != id).toList()));
+  void deleteRecurringRule(String id) => _set(
+    state.copyWith(
+      recurringRules: state.recurringRules.where((r) => r.id != id).toList(),
+    ),
+  );
 
   /// Creates draft invoices for every active rule whose nextRun is due
   /// (today or in the past), then advances the rule. Called on app start
@@ -314,34 +322,41 @@ class AppController extends Notifier<AppState> {
     final rules = [...state.recurringRules];
     for (var i = 0; i < rules.length; i++) {
       var rule = rules[i];
-      while (rule.active && rule.nextRun.isNotEmpty && rule.nextRun.compareTo(today) <= 0) {
+      while (rule.active &&
+          rule.nextRun.isNotEmpty &&
+          rule.nextRun.compareTo(today) <= 0) {
         final t = rule.template;
         final issue = rule.nextRun;
-        final due = dateKey(parseDateKey(issue)
-            .add(Duration(days: state.business.defaultDueDays)));
-        saveDocument(InvoiceDocument(
-          id: '',
-          type: DocType.invoice,
-          number: allocateNumber(DocType.invoice),
-          clientId: t.clientId,
-          clientName: t.clientName,
-          clientCompany: t.clientCompany,
-          clientEmail: t.clientEmail,
-          clientPhone: t.clientPhone,
-          clientAddress: t.clientAddress,
-          issueDate: issue,
-          dueDate: due,
-          currency: t.currency,
-          items: t.items,
-          discountType: t.discountType,
-          discountValue: t.discountValue,
-          taxRate: t.taxRate,
-          shipping: t.shipping,
-          notes: t.notes,
-          terms: t.terms,
-        ));
+        final due = dateKey(
+          parseDateKey(issue)
+              .add(Duration(days: state.business.defaultDueDays)),
+        );
+        saveDocument(
+          InvoiceDocument(
+            id: '',
+            type: DocType.invoice,
+            number: allocateNumber(DocType.invoice),
+            clientId: t.clientId,
+            clientName: t.clientName,
+            clientCompany: t.clientCompany,
+            clientEmail: t.clientEmail,
+            clientPhone: t.clientPhone,
+            clientAddress: t.clientAddress,
+            issueDate: issue,
+            dueDate: due,
+            currency: t.currency,
+            items: t.items,
+            discountType: t.discountType,
+            discountValue: t.discountValue,
+            taxRate: t.taxRate,
+            shipping: t.shipping,
+            notes: t.notes,
+            terms: t.terms,
+          ),
+        );
         rule = rule.copyWith(
-            nextRun: RecurringRule.step(rule.nextRun, rule.frequency));
+          nextRun: RecurringRule.step(rule.nextRun, rule.frequency),
+        );
         changed = true;
       }
       rules[i] = rule;
@@ -384,8 +399,9 @@ class AppController extends Notifier<AppState> {
       clientPhone: est.clientPhone,
       clientAddress: est.clientAddress,
       issueDate: dateKey(DateTime.now()),
-      dueDate: dateKey(DateTime.now()
-          .add(Duration(days: state.business.defaultDueDays))),
+      dueDate: dateKey(
+        DateTime.now().add(Duration(days: state.business.defaultDueDays)),
+      ),
       currency: est.currency,
       items: est.items,
       discountType: est.discountType,
@@ -398,8 +414,9 @@ class AppController extends Notifier<AppState> {
       linkedDocId: est.id,
     );
     final saved = saveDocument(invoice);
-    saveDocument(est.copyWith(
-        status: DocStatus.accepted, linkedDocId: () => saved.id));
+    saveDocument(
+      est.copyWith(status: DocStatus.accepted, linkedDocId: () => saved.id),
+    );
     return saved;
   }
 
@@ -441,7 +458,9 @@ class AppController extends Notifier<AppState> {
 
   Future<bool> importJson(String raw) async {
     try {
-      final decoded = AppState.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      final decoded = AppState.fromJson(
+        jsonDecode(raw) as Map<String, dynamic>,
+      );
       _set(decoded);
       return true;
     } catch (e) {
@@ -451,7 +470,9 @@ class AppController extends Notifier<AppState> {
   }
 }
 
-final appProvider = NotifierProvider<AppController, AppState>(AppController.new);
+final appProvider = NotifierProvider<AppController, AppState>(
+  AppController.new,
+);
 
 extension _FirstOrNull<T> on Iterable<T> {
   T? get firstOrNull => isEmpty ? null : first;
@@ -461,25 +482,30 @@ extension _FirstOrNull<T> on Iterable<T> {
 
 /// Outstanding balance across unpaid invoices.
 double outstandingTotal(AppState s) => s.documents
-    .where((d) =>
-        d.type == DocType.invoice &&
-        d.status != DocStatus.paid &&
-        d.status != DocStatus.cancelled &&
-        d.status != DocStatus.draft)
+    .where(
+      (d) =>
+          d.type == DocType.invoice &&
+          d.status != DocStatus.paid &&
+          d.status != DocStatus.cancelled &&
+          d.status != DocStatus.draft,
+    )
     .fold(0.0, (sum, d) => sum + d.balanceDue);
 
-double overdueTotal(AppState s) =>
-    s.documents.where((d) => d.isOverdue).fold(0.0, (sum, d) => sum + d.balanceDue);
+double overdueTotal(AppState s) => s.documents
+    .where((d) => d.isOverdue)
+    .fold(0.0, (sum, d) => sum + d.balanceDue);
 
 double paidThisMonth(AppState s) {
   final now = DateTime.now();
   final prefix =
       '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}';
   return s.documents
-      .where((d) =>
-          d.type == DocType.invoice &&
-          d.amountPaid > 0 &&
-          d.updatedAt.startsWith(prefix))
+      .where(
+        (d) =>
+            d.type == DocType.invoice &&
+            d.amountPaid > 0 &&
+            d.updatedAt.startsWith(prefix),
+      )
       .fold(0.0, (sum, d) => sum + d.amountPaid);
 }
 

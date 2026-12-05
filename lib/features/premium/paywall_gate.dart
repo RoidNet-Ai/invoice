@@ -19,7 +19,9 @@ class NewDocumentGate extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (docType == DocType.invoice &&
         !canCreateInvoice(
-            ref.read(proProvider).isPro, ref.read(appProvider).documents)) {
+          ref.read(proProvider).isPro,
+          ref.read(appProvider).documents,
+        )) {
       return const PaywallPage(trigger: PaywallTrigger.freeLimit);
     }
     return DocumentEditorPage(docType: docType);
@@ -31,8 +33,7 @@ class NewDocumentGate extends ConsumerWidget {
 /// the sheet is closed); Pro users and pre-monetization builds skip it.
 bool _pdfPaywallShownThisSession = false;
 
-Future<void> maybeShowPdfPaywall(
-    BuildContext context, WidgetRef ref) async {
+Future<void> maybeShowPdfPaywall(BuildContext context, WidgetRef ref) async {
   if (!IAPConfig.paymentsEnabled) return;
   if (ref.read(proProvider).isPro) return;
   if (_pdfPaywallShownThisSession) return;

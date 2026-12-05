@@ -32,11 +32,11 @@ const Map<String, String> frStrings = {
   'newClient': 'Nouveau client',
   'recentDocuments': 'Documents récents',
   'noDocumentsYet': 'Aucun document pour le moment',
-  'createFirstDocument': 'Créez votre première facture en moins d\u2019une minute.',
+  'createFirstDocument':
+      'Créez votre première facture en moins d\u2019une minute.',
   'viewAll': 'Tout voir',
   'setupBusinessTitle': 'Configurez votre entreprise',
-  'setupBusinessBody':
-      'Ajoutez votre nom, logo et coordonnées pour des factures professionnelles.',
+  'setupBusinessBody': 'Ajoutez votre nom, logo et coordonnées pour des factures professionnelles.',
   'setupBusinessAction': 'Configurer',
 
   // Documents
@@ -167,8 +167,7 @@ const Map<String, String> frStrings = {
   'editCatalogItem': 'Modifier l\u2019article',
   'itemName': 'Nom de l\u2019article',
   'noItemsYet': 'Aucun article enregistré',
-  'noItemsBody':
-      'Enregistrez vos produits ou services une fois et réutilisez-les sur chaque facture.',
+  'noItemsBody': 'Enregistrez vos produits ou services une fois et réutilisez-les sur chaque facture.',
   'itemRequired': 'Le nom de l\u2019article est requis.',
   'deleteItemTitle': 'Supprimer l\u2019article ?',
 
@@ -252,6 +251,10 @@ const Map<String, String> frStrings = {
   'accentColor': 'Couleur d\u2019accent',
   'pdfLanguage': 'Langue du PDF',
   'pdfLangAuto': 'Identique à l\u2019app',
+  'pageSize': 'Taille de page',
+  'pageSizeAuto': 'Automatique selon le pays',
+  'pageSizeA4': 'A4',
+  'pageSizeLetter': 'US Letter',
   'templateClassic': 'Classique',
   'templateModern': 'Moderne',
   'templateMinimal': 'Minimaliste',
@@ -270,17 +273,14 @@ const Map<String, String> frStrings = {
   'importDone': 'Données restaurées avec succès',
   'importFailed': 'Impossible de lire ce fichier de sauvegarde',
   'importConfirmTitle': 'Remplacer les données actuelles ?',
-  'importConfirmBody':
-      'L\u2019importation remplace TOUS les documents, clients et réglages actuels.',
+  'importConfirmBody': 'L\u2019importation remplace TOUS les documents, clients et réglages actuels.',
   'importAction': 'Remplacer et importer',
-  'noLockinNote':
-      'Vos données vous appartiennent. Exportez-les à tout moment, sans compte, tout fonctionne hors ligne.',
+  'noLockinNote': 'Vos données vous appartiennent. Exportez-les à tout moment, sans compte, tout fonctionne hors ligne.',
 
   // Premium
   'premiumTitle': 'Premium',
   'premiumComingSoon': 'Les abonnements arrivent bientôt',
-  'premiumBody':
-      'Actuellement, toutes les fonctionnalités sont gratuites et fonctionnent hors ligne. Premium soutiendra le développement et ajoutera des extras comme la synchronisation cloud.',
+  'premiumBody': 'Actuellement, toutes les fonctionnalités sont gratuites et fonctionnent hors ligne. Premium soutiendra le développement et ajoutera des extras comme la synchronisation cloud.',
   'premiumFreeNote': 'Tout ce que vous voyez aujourd\u2019hui restera gratuit.',
 
   // PDF
@@ -351,8 +351,7 @@ const Map<String, String> frStrings = {
   'repeatYearly': 'Chaque année',
   'recurringTitle': 'Factures récurrentes',
   'recurringSettingsSub': 'Créer automatiquement des factures répétées',
-  'recurringEmpty':
-      'Aucune facture récurrente pour le moment. Ouvrez une facture et choisissez « Répéter… » pour facturer un client régulièrement.',
+  'recurringEmpty': 'Aucune facture récurrente pour le moment. Ouvrez une facture et choisissez « Répéter… » pour facturer un client régulièrement.',
   'recurringSub': '{freq} · prochaine {date} · {total}',
   'recurringCreated': 'Facture récurrente programmée',
 
@@ -360,16 +359,14 @@ const Map<String, String> frStrings = {
   'remindersTitle': 'Rappels d\u2019échéance',
   'remindersSub':
       'Me notifier quand des factures arrivent à échéance ou sont en retard',
-  'remindersDenied':
-      'Les notifications sont désactivées pour cette app. Activez-les dans les réglages système pour utiliser les rappels.',
+  'remindersDenied': 'Les notifications sont désactivées pour cette app. Activez-les dans les réglages système pour utiliser les rappels.',
   'notifDueTitle': 'Facture due aujourd\u2019hui',
   'notifDueBody': 'La facture {number} pour {client} est due aujourd\u2019hui.',
   'notifOverdueTitle': 'Facture en retard',
   'notifOverdueBody': 'La facture {number} pour {client} reste impayée.',
   // Onboarding & paywall
   'onboardingWelcomeTitle': 'Soyez payé plus vite, en toute élégance',
-  'onboardingWelcomeBody':
-      'Factures, devis et reçus en PDF impeccables en moins d\u2019une minute - hors ligne, sans compte.',
+  'onboardingWelcomeBody': 'Factures, devis et reçus en PDF impeccables en moins d\u2019une minute - hors ligne, sans compte.',
   'onboardingBusinessTitle': 'Qu\u2019est-ce qui décrit votre activité ?',
   'bizFreelancer': 'Indépendant / solo',
   'bizAgency': 'Agence ou studio',
@@ -395,29 +392,24 @@ const Map<String, String> frStrings = {
   'perWeekEquiv': '{price} par semaine',
   'perMonthEquiv': '{price} par mois',
   'trialBadge': '7 jours gratuits',
-  'trialLine':
-      '{days} jours gratuits, puis {price}/an. Nous vous rappelons avant la fin de l\u2019essai.',
+  'trialLine': '{days} jours gratuits, puis {price}/an. Nous vous rappelons avant la fin de l\u2019essai.',
   'mostPopular': 'Le plus populaire',
   'morePlans': 'Autres formules',
   'oneTimePayment': 'Paiement unique, à vous pour toujours',
   'paywallCta': 'Continuer',
   'paywallRestore': 'Restaurer les achats',
-  'paywallLegal':
-      'Le paiement est débité de votre compte store. Les abonnements se renouvellent automatiquement jusqu\u2019à résiliation dans les réglages du store.',
+  'paywallLegal': 'Le paiement est débité de votre compte store. Les abonnements se renouvellent automatiquement jusqu\u2019à résiliation dans les réglages du store.',
   'welcomeTitle': 'Offre de bienvenue',
-  'welcomeBody':
-      'Commencez Pro annuel à {price} - un prix spécial premier jour pour les nouveaux utilisateurs.',
+  'welcomeBody': 'Commencez Pro annuel à {price} - un prix spécial premier jour pour les nouveaux utilisateurs.',
   'welcomeCta': 'Profiter de l\u2019offre',
   'welcomeDecline': 'Pas maintenant',
   'freeLimitTitle': 'Limite gratuite atteinte',
-  'freeLimitBody':
-      'La formule gratuite comprend {count} factures par mois. Passez à Pro pour des documents illimités.',
+  'freeLimitBody': 'La formule gratuite comprend {count} factures par mois. Passez à Pro pour des documents illimités.',
   'restoreDone': 'Achats restaurés.',
   'restoreNone': 'Aucun achat précédent trouvé.',
   'purchaseFailed': 'L\u2019achat n\u2019a pas pu être finalisé.',
   'proActive': 'Pro actif',
   'proActiveSub': 'Documents illimités, sans filigrane ni pubs.',
   'trialReminderTitle': 'Votre essai Pro se termine bientôt',
-  'trialReminderBody':
-      'Votre essai gratuit se termine demain. Gérez-le dans votre compte store.',
+  'trialReminderBody': 'Votre essai gratuit se termine demain. Gérez-le dans votre compte store.',
 };

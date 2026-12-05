@@ -26,13 +26,12 @@ class _DocumentsPageState extends ConsumerState<DocumentsPage> {
       if (_filter != null && d.type != _filter) return false;
       if (_query.isNotEmpty) {
         final q = _query.toLowerCase();
-        final hay =
-            '${d.number} ${d.clientName} ${d.clientCompany}'.toLowerCase();
+        final hay = '${d.number} ${d.clientName} ${d.clientCompany}'
+            .toLowerCase();
         if (!hay.contains(q)) return false;
       }
       return true;
-    }).toList()
-      ..sort((a, b) => b.issueDate.compareTo(a.issueDate));
+    }).toList()..sort((a, b) => b.issueDate.compareTo(a.issueDate));
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('documentsTitle'))),
@@ -73,16 +72,23 @@ class _DocumentsPageState extends ConsumerState<DocumentsPage> {
               child: docs.isEmpty
                   ? Center(
                       child: Text(
-                        context.tr(app.documents.isEmpty
-                            ? 'noDocumentsYet'
-                            : 'noResults'),
+                        context.tr(
+                          app.documents.isEmpty
+                              ? 'noDocumentsYet'
+                              : 'noResults',
+                        ),
                         style: theme.textTheme.bodyLarge?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant),
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     )
                   : ListView.separated(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 16),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        16,
+                        0,
+                        16,
+                        16,
+                      ),
                       itemCount: docs.length,
                       separatorBuilder: (_, _) => const SizedBox(height: 8),
                       itemBuilder: (_, i) => DocumentTile(doc: docs[i]),

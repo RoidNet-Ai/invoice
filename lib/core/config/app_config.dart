@@ -37,8 +37,7 @@ class AppConfig {
     return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
   }
 
-  static String get appStoreUrl =>
-      'https://apps.apple.com/app/id$appStoreId';
+  static String get appStoreUrl => 'https://apps.apple.com/app/id$appStoreId';
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName';
 }

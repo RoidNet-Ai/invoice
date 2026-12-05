@@ -7,26 +7,34 @@ enum ReportPeriod { thisMonth, lastMonth, thisYear, allTime }
 (String, String) periodRange(ReportPeriod p, DateTime now) {
   String k(DateTime d) => dateKey(d);
   return switch (p) {
-    ReportPeriod.thisMonth =>
-      (k(DateTime(now.year, now.month)), k(DateTime(now.year, now.month + 1, 0))),
+    ReportPeriod.thisMonth => (
+      k(DateTime(now.year, now.month)),
+      k(DateTime(now.year, now.month + 1, 0)),
+    ),
     ReportPeriod.lastMonth => (
-        k(DateTime(now.year, now.month - 1)),
-        k(DateTime(now.year, now.month, 0))
-      ),
-    ReportPeriod.thisYear => (k(DateTime(now.year)), k(DateTime(now.year, 12, 31))),
+      k(DateTime(now.year, now.month - 1)),
+      k(DateTime(now.year, now.month, 0)),
+    ),
+    ReportPeriod.thisYear => (
+      k(DateTime(now.year)),
+      k(DateTime(now.year, 12, 31)),
+    ),
     ReportPeriod.allTime => ('0000-01-01', '9999-12-31'),
   };
 }
 
 /// Documents issued inside [range] (inclusive string compare on date keys).
 List<InvoiceDocument> docsInRange(
-        List<InvoiceDocument> docs, (String, String) range) =>
-    docs
-        .where((d) =>
-            d.issueDate.isNotEmpty &&
-            d.issueDate.compareTo(range.$1) >= 0 &&
-            d.issueDate.compareTo(range.$2) <= 0)
-        .toList();
+  List<InvoiceDocument> docs,
+  (String, String) range,
+) => docs
+    .where(
+      (d) =>
+          d.issueDate.isNotEmpty &&
+          d.issueDate.compareTo(range.$1) >= 0 &&
+          d.issueDate.compareTo(range.$2) <= 0,
+    )
+    .toList();
 
 /// Money totals for one currency bucket.
 class CurrencyTotals {
@@ -71,7 +79,8 @@ class ClientTotals {
 List<ClientTotals> perClient(List<InvoiceDocument> docs, String currency) {
   final map = <String, ClientTotals>{};
   for (final d in docs.where(
-      (d) => d.type == DocType.invoice && d.currency == currency)) {
+    (d) => d.type == DocType.invoice && d.currency == currency,
+  )) {
     final name = d.clientName.isNotEmpty
         ? d.clientName
         : (d.clientCompany.isNotEmpty ? d.clientCompany : '-');
@@ -85,34 +94,36 @@ List<ClientTotals> perClient(List<InvoiceDocument> docs, String currency) {
   return list;
 }
 
-String _csvCell(String v) =>
-    '"${v.replaceAll('"', '""')}"';
+String _csvCell(String v) => '"${v.replaceAll('"', '""')}"';
 
 /// One CSV row per document (all types) in the range, plus a header.
 /// Values are raw numbers (dot decimal) so spreadsheets parse them.
 String buildCsv(List<InvoiceDocument> docs) {
   final b = StringBuffer()
     ..writeln(
-        'number,type,status,client,company,issue_date,due_date,currency,subtotal,discount,tax,shipping,total,paid,balance');
+      'number,type,status,client,company,issue_date,due_date,currency,subtotal,discount,tax,shipping,total,paid,balance',
+    );
   for (final d in docs) {
     final client = d.clientName;
-    b.writeln([
-      _csvCell(d.number),
-      d.type.name,
-      d.status.name,
-      _csvCell(client),
-      _csvCell(d.clientCompany),
-      d.issueDate,
-      d.dueDate,
-      d.currency,
-      d.subtotal.toStringAsFixed(2),
-      d.discountAmount.toStringAsFixed(2),
-      d.taxAmount.toStringAsFixed(2),
-      d.shipping.toStringAsFixed(2),
-      d.total.toStringAsFixed(2),
-      d.amountPaid.toStringAsFixed(2),
-      d.balanceDue.toStringAsFixed(2),
-    ].join(','));
+    b.writeln(
+      [
+        _csvCell(d.number),
+        d.type.name,
+        d.status.name,
+        _csvCell(client),
+        _csvCell(d.clientCompany),
+        d.issueDate,
+        d.dueDate,
+        d.currency,
+        d.subtotal.toStringAsFixed(2),
+        d.discountAmount.toStringAsFixed(2),
+        d.taxAmount.toStringAsFixed(2),
+        d.shipping.toStringAsFixed(2),
+        d.total.toStringAsFixed(2),
+        d.amountPaid.toStringAsFixed(2),
+        d.balanceDue.toStringAsFixed(2),
+      ].join(','),
+    );
   }
   return b.toString();
 }

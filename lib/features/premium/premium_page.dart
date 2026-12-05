@@ -27,21 +27,26 @@ class PremiumPage extends StatelessWidget {
                     color: theme.colorScheme.primaryContainer,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(Icons.workspace_premium_rounded,
-                      size: 44, color: theme.colorScheme.primary),
+                  child: Icon(
+                    Icons.workspace_premium_rounded,
+                    size: 44,
+                    color: theme.colorScheme.primary,
+                  ),
                 ),
                 const SizedBox(height: 20),
                 Text(
                   context.tr('premiumComingSoon'),
-                  style: theme.textTheme.titleLarge
-                      ?.copyWith(fontWeight: FontWeight.w800),
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 12),
                 Text(
                   context.tr('premiumBody'),
                   style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant),
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
@@ -50,14 +55,17 @@ class PremiumPage extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: Row(
                       children: [
-                        Icon(Icons.check_circle_rounded,
-                            color: theme.colorScheme.primary),
+                        Icon(
+                          Icons.check_circle_rounded,
+                          color: theme.colorScheme.primary,
+                        ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
                             context.tr('premiumFreeNote'),
-                            style: theme.textTheme.bodyMedium
-                                ?.copyWith(fontWeight: FontWeight.w600),
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],

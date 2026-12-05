@@ -15,8 +15,7 @@ class PdfPreviewPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(appProvider);
-    final docs =
-        state.documents.where((d) => d.id == docId).toList();
+    final docs = state.documents.where((d) => d.id == docId).toList();
     if (docs.isEmpty) {
       return Scaffold(
         appBar: AppBar(),

@@ -15,7 +15,8 @@ Future<void> main() async {
   final initial = await loadInitialState();
   try {
     await Future.wait(
-        ['en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'].map(initializeDateFormatting));
+      ['en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'].map(initializeDateFormatting),
+    );
   } catch (e) {
     debugPrint('Date locale init failed: $e');
   }
@@ -35,8 +36,7 @@ Future<void> main() async {
       AdsController.instance.ensureStarted(isPro: pro.isPro);
     }, fireImmediately: true);
   }
-  runApp(UncontrolledProviderScope(
-    container: container,
-    child: const InvoiceApp(),
-  ));
+  runApp(
+    UncontrolledProviderScope(container: container, child: const InvoiceApp()),
+  );
 }

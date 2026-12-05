@@ -14,7 +14,9 @@ class SignaturePadPage extends StatefulWidget {
   static Future<String?> show(BuildContext context) =>
       Navigator.of(context, rootNavigator: true).push<String>(
         MaterialPageRoute(
-            fullscreenDialog: true, builder: (_) => const SignaturePadPage()),
+          fullscreenDialog: true,
+          builder: (_) => const SignaturePadPage(),
+        ),
       );
 
   @override
@@ -37,12 +39,15 @@ class _SignaturePadPageState extends State<SignaturePadPage> {
       _SignaturePainter.paintStrokes(canvas, size, _strokes);
       final picture = recorder.endRecording();
       final image = await picture.toImage(
-          (size.width * scale).round(), (size.height * scale).round());
+        (size.width * scale).round(),
+        (size.height * scale).round(),
+      );
       final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
       if (bytes == null) throw StateError('PNG encode failed');
       final dir = await getApplicationDocumentsDirectory();
       final file = File(
-          '${dir.path}/signature_${DateTime.now().millisecondsSinceEpoch}.png');
+        '${dir.path}/signature_${DateTime.now().millisecondsSinceEpoch}.png',
+      );
       await file.writeAsBytes(bytes.buffer.asUint8List());
       if (mounted) Navigator.pop(context, file.path);
     } catch (e) {
@@ -80,24 +85,24 @@ class _SignaturePadPageState extends State<SignaturePadPage> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    border:
-                        Border.all(color: theme.colorScheme.outlineVariant),
+                    border: Border.all(color: theme.colorScheme.outlineVariant),
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(16),
                     child: GestureDetector(
-                      onPanStart: (d) => setState(
-                          () => _strokes.add([d.localPosition])),
-                      onPanUpdate: (d) => setState(
-                          () => _strokes.last.add(d.localPosition)),
+                      onPanStart: (d) =>
+                          setState(() => _strokes.add([d.localPosition])),
+                      onPanUpdate: (d) =>
+                          setState(() => _strokes.last.add(d.localPosition)),
                       child: CustomPaint(
                         painter: _SignaturePainter(_strokes),
                         child: Center(
                           child: _strokes.isEmpty
                               ? Text(
                                   context.tr('signHereHint'),
-                                  style: theme.textTheme.titleMedium
-                                      ?.copyWith(color: Colors.black38),
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    color: Colors.black38,
+                                  ),
                                 )
                               : null,
                         ),
@@ -111,9 +116,9 @@ class _SignaturePadPageState extends State<SignaturePadPage> {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               child: FilledButton.icon(
                 style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(52)),
-                onPressed:
-                    _strokes.isEmpty || _saving ? null : _save,
+                  minimumSize: const Size.fromHeight(52),
+                ),
+                onPressed: _strokes.isEmpty || _saving ? null : _save,
                 icon: const Icon(Icons.check_rounded),
                 label: Text(context.tr('save')),
               ),
@@ -131,7 +136,10 @@ class _SignaturePainter extends CustomPainter {
   final List<List<Offset>> strokes;
 
   static void paintStrokes(
-      Canvas canvas, Size size, List<List<Offset>> strokes) {
+    Canvas canvas,
+    Size size,
+    List<List<Offset>> strokes,
+  ) {
     final paint = Paint()
       ..color = const Color(0xFF111827)
       ..strokeWidth = 3.2
@@ -148,7 +156,11 @@ class _SignaturePainter extends CustomPainter {
         final prev = stroke[i - 1];
         final cur = stroke[i];
         path.quadraticBezierTo(
-            prev.dx, prev.dy, (prev.dx + cur.dx) / 2, (prev.dy + cur.dy) / 2);
+          prev.dx,
+          prev.dy,
+          (prev.dx + cur.dx) / 2,
+          (prev.dy + cur.dy) / 2,
+        );
       }
       canvas.drawPath(path, paint);
     }

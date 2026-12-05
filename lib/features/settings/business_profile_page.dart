@@ -31,7 +31,13 @@ class _BusinessProfilePageState extends ConsumerState<BusinessProfilePage> {
   @override
   void dispose() {
     for (final c in [
-      _name, _owner, _email, _phone, _address, _taxId, _website,
+      _name,
+      _owner,
+      _email,
+      _phone,
+      _address,
+      _taxId,
+      _website,
     ]) {
       c.dispose();
     }
@@ -39,30 +45,36 @@ class _BusinessProfilePageState extends ConsumerState<BusinessProfilePage> {
   }
 
   Future<void> _pickLogo() async {
-    final picked = await ImagePicker()
-        .pickImage(source: ImageSource.gallery, maxWidth: 1024);
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1024,
+    );
     if (picked == null) return;
     final dir = await getApplicationDocumentsDirectory();
     final ext = picked.path.split('.').last;
-    final saved =
-        await File(picked.path).copy('${dir.path}/business_logo.$ext');
+    final saved = await File(picked.path)
+        .copy('${dir.path}/business_logo.$ext');
     setState(() => _logoPath = saved.path);
   }
 
   void _save() {
     final current = ref.read(appProvider).business;
-    ref.read(appProvider.notifier).saveBusiness(current.copyWith(
-          name: _name.text.trim(),
-          owner: _owner.text.trim(),
-          email: _email.text.trim(),
-          phone: _phone.text.trim(),
-          address: _address.text.trim(),
-          taxId: _taxId.text.trim(),
-          website: _website.text.trim(),
-          logoPath: () => _logoPath,
-        ));
-    ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.tr('businessSaved'))));
+    ref
+        .read(appProvider.notifier)
+        .saveBusiness(
+          current.copyWith(
+            name: _name.text.trim(),
+            owner: _owner.text.trim(),
+            email: _email.text.trim(),
+            phone: _phone.text.trim(),
+            address: _address.text.trim(),
+            taxId: _taxId.text.trim(),
+            website: _website.text.trim(),
+            logoPath: () => _logoPath,
+          ),
+        );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(context.tr('businessSaved'))));
     context.pop();
   }
 
@@ -98,14 +110,16 @@ class _BusinessProfilePageState extends ConsumerState<BusinessProfilePage> {
                     child: CircleAvatar(
                       radius: 44,
                       backgroundColor: theme.colorScheme.primaryContainer,
-                      backgroundImage: _logoPath != null &&
-                              File(_logoPath!).existsSync()
+                      backgroundImage:
+                          _logoPath != null && File(_logoPath!).existsSync()
                           ? FileImage(File(_logoPath!))
                           : null,
                       child: _logoPath == null
-                          ? Icon(Icons.add_photo_alternate_outlined,
+                          ? Icon(
+                              Icons.add_photo_alternate_outlined,
                               size: 36,
-                              color: theme.colorScheme.onPrimaryContainer)
+                              color: theme.colorScheme.onPrimaryContainer,
+                            )
                           : null,
                     ),
                   ),
@@ -114,8 +128,9 @@ class _BusinessProfilePageState extends ConsumerState<BusinessProfilePage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       TextButton(
-                          onPressed: _pickLogo,
-                          child: Text(context.tr('pickLogo'))),
+                        onPressed: _pickLogo,
+                        child: Text(context.tr('pickLogo')),
+                      ),
                       if (_logoPath != null)
                         TextButton(
                           onPressed: () => setState(() => _logoPath = null),
@@ -129,14 +144,14 @@ class _BusinessProfilePageState extends ConsumerState<BusinessProfilePage> {
             const SizedBox(height: 8),
             TextField(
               controller: _name,
-              decoration:
-                  InputDecoration(labelText: context.tr('businessName')),
+              decoration: InputDecoration(
+                labelText: context.tr('businessName'),
+              ),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: _owner,
-              decoration:
-                  InputDecoration(labelText: context.tr('yourName')),
+              decoration: InputDecoration(labelText: context.tr('yourName')),
             ),
             const SizedBox(height: 10),
             TextField(
@@ -154,8 +169,7 @@ class _BusinessProfilePageState extends ConsumerState<BusinessProfilePage> {
             TextField(
               controller: _address,
               maxLines: 2,
-              decoration:
-                  InputDecoration(labelText: context.tr('address')),
+              decoration: InputDecoration(labelText: context.tr('address')),
             ),
             const SizedBox(height: 10),
             TextField(
@@ -166,8 +180,7 @@ class _BusinessProfilePageState extends ConsumerState<BusinessProfilePage> {
             TextField(
               controller: _website,
               keyboardType: TextInputType.url,
-              decoration:
-                  InputDecoration(labelText: context.tr('website')),
+              decoration: InputDecoration(labelText: context.tr('website')),
             ),
             const SizedBox(height: 20),
             FilledButton.icon(

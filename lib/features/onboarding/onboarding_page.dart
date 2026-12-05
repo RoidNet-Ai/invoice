@@ -50,13 +50,22 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
   // Currencies shown first: the markets this app localizes for.
   static const _topCurrencies = [
-    'USD', 'EUR', 'TRY', 'SAR', 'GBP', 'BRL', 'AED', 'EGP'
+    'USD',
+    'EUR',
+    'TRY',
+    'SAR',
+    'GBP',
+    'BRL',
+    'AED',
+    'EGP',
   ];
 
   void _next() {
     if (_step < 2) {
       _pager.nextPage(
-          duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
       setState(() => _step++);
     } else {
       _finish();
@@ -107,8 +116,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   _welcome(theme),
-                  _choices(theme, context.tr('onboardingBusinessTitle'),
-                      _bizTypes, _businessType, (v) => _businessType = v),
+                  _choices(
+                    theme,
+                    context.tr('onboardingBusinessTitle'),
+                    _bizTypes,
+                    _businessType,
+                    (v) => _businessType = v,
+                  ),
                   _currencyAndGoal(theme),
                 ],
               ),
@@ -119,7 +133,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(52),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14)),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
                 onPressed: _canContinue ? _next : null,
                 child: Text(context.tr('onboardingContinue')),
@@ -132,10 +147,10 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 
   bool get _canContinue => switch (_step) {
-        0 => true,
-        1 => _businessType != null,
-        _ => _goal != null,
-      };
+    0 => true,
+    1 => _businessType != null,
+    _ => _goal != null,
+  };
 
   Widget _welcome(ThemeData theme) {
     return Padding(
@@ -143,20 +158,25 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.receipt_long_rounded,
-              size: 88, color: theme.colorScheme.primary),
+          Icon(
+            Icons.receipt_long_rounded,
+            size: 88,
+            color: theme.colorScheme.primary,
+          ),
           const SizedBox(height: 24),
           Text(
             context.tr('onboardingWelcomeTitle'),
-            style: theme.textTheme.headlineSmall
-                ?.copyWith(fontWeight: FontWeight.w800),
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12),
           Text(
             context.tr('onboardingWelcomeBody'),
-            style: theme.textTheme.bodyLarge
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
             textAlign: TextAlign.center,
           ),
         ],
@@ -164,47 +184,61 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     );
   }
 
-  Widget _choices(ThemeData theme, String title,
-      List<(String, IconData)> options, String? value,
-      void Function(String) onPick) {
+  Widget _choices(
+    ThemeData theme,
+    String title,
+    List<(String, IconData)> options,
+    String? value,
+    void Function(String) onPick,
+  ) {
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
-        Text(title,
-            style: theme.textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.w800)),
+        Text(
+          title,
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         const SizedBox(height: 16),
-        ...options.map((o) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => setState(() => onPick(o.$1)),
-                child: Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      width: value == o.$1 ? 2 : 1,
-                      color: value == o.$1
-                          ? theme.colorScheme.primary
-                          : theme.colorScheme.outlineVariant,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(o.$2, color: theme.colorScheme.primary),
-                      const SizedBox(width: 12),
-                      Expanded(
-                          child: Text(context.tr(o.$1),
-                              style: theme.textTheme.bodyLarge)),
-                      if (value == o.$1)
-                        Icon(Icons.check_circle_rounded,
-                            color: theme.colorScheme.primary),
-                    ],
+        ...options.map(
+          (o) => Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: () => setState(() => onPick(o.$1)),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    width: value == o.$1 ? 2 : 1,
+                    color: value == o.$1
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.outlineVariant,
                   ),
                 ),
+                child: Row(
+                  children: [
+                    Icon(o.$2, color: theme.colorScheme.primary),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        context.tr(o.$1),
+                        style: theme.textTheme.bodyLarge,
+                      ),
+                    ),
+                    if (value == o.$1)
+                      Icon(
+                        Icons.check_circle_rounded,
+                        color: theme.colorScheme.primary,
+                      ),
+                  ],
+                ),
               ),
-            )),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -213,9 +247,12 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
-        Text(context.tr('onboardingCurrencyTitle'),
-            style: theme.textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.w800)),
+        Text(
+          context.tr('onboardingCurrencyTitle'),
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         const SizedBox(height: 12),
         Wrap(
           spacing: 8,
@@ -230,41 +267,51 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           ],
         ),
         const SizedBox(height: 24),
-        Text(context.tr('onboardingGoalTitle'),
-            style: theme.textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.w800)),
+        Text(
+          context.tr('onboardingGoalTitle'),
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         const SizedBox(height: 12),
-        ..._goals.map((g) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => setState(() => _goal = g.$1),
-                child: Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      width: _goal == g.$1 ? 2 : 1,
-                      color: _goal == g.$1
-                          ? theme.colorScheme.primary
-                          : theme.colorScheme.outlineVariant,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(g.$2, color: theme.colorScheme.primary),
-                      const SizedBox(width: 12),
-                      Expanded(
-                          child: Text(context.tr(g.$1),
-                              style: theme.textTheme.bodyLarge)),
-                      if (_goal == g.$1)
-                        Icon(Icons.check_circle_rounded,
-                            color: theme.colorScheme.primary),
-                    ],
+        ..._goals.map(
+          (g) => Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: () => setState(() => _goal = g.$1),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    width: _goal == g.$1 ? 2 : 1,
+                    color: _goal == g.$1
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.outlineVariant,
                   ),
                 ),
+                child: Row(
+                  children: [
+                    Icon(g.$2, color: theme.colorScheme.primary),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        context.tr(g.$1),
+                        style: theme.textTheme.bodyLarge,
+                      ),
+                    ),
+                    if (_goal == g.$1)
+                      Icon(
+                        Icons.check_circle_rounded,
+                        color: theme.colorScheme.primary,
+                      ),
+                  ],
+                ),
               ),
-            )),
+            ),
+          ),
+        ),
       ],
     );
   }

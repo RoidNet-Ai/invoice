@@ -22,13 +22,19 @@ class DesignPage extends ConsumerWidget {
           children: [
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 4),
-              child: Text(context.tr('pdfTemplate'),
-                  style: theme.textTheme.titleSmall
-                      ?.copyWith(color: theme.colorScheme.primary)),
+              child: Text(
+                context.tr('pdfTemplate'),
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
             ),
-            Text(context.tr('tapTemplateToPreview'),
-                style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant)),
+            Text(
+              context.tr('tapTemplateToPreview'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
             const SizedBox(height: 8),
             GridView.count(
               crossAxisCount: 3,
@@ -41,8 +47,7 @@ class DesignPage extends ConsumerWidget {
                 final selected = app.business.templateId == t.id;
                 return GestureDetector(
                   onTap: () {
-                    ctrl.saveBusiness(
-                        app.business.copyWith(templateId: t.id));
+                    ctrl.saveBusiness(app.business.copyWith(templateId: t.id));
                   },
                   child: Card(
                     shape: RoundedRectangleBorder(
@@ -82,9 +87,12 @@ class DesignPage extends ConsumerWidget {
             ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
-              child: Text(context.tr('accentColor'),
-                  style: theme.textTheme.titleSmall
-                      ?.copyWith(color: theme.colorScheme.primary)),
+              child: Text(
+                context.tr('accentColor'),
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
             ),
             Wrap(
               spacing: 12,
@@ -93,7 +101,8 @@ class DesignPage extends ConsumerWidget {
                 final selected = app.business.accentColor == color.toARGB32();
                 return GestureDetector(
                   onTap: () => ctrl.saveBusiness(
-                      app.business.copyWith(accentColor: color.toARGB32())),
+                    app.business.copyWith(accentColor: color.toARGB32()),
+                  ),
                   child: Container(
                     width: 44,
                     height: 44,
@@ -108,8 +117,11 @@ class DesignPage extends ConsumerWidget {
                       ),
                     ),
                     child: selected
-                        ? const Icon(Icons.check_rounded,
-                            color: Colors.white, size: 22)
+                        ? const Icon(
+                            Icons.check_rounded,
+                            color: Colors.white,
+                            size: 22,
+                          )
                         : null,
                   ),
                 );
@@ -117,23 +129,63 @@ class DesignPage extends ConsumerWidget {
             ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 4),
-              child: Text(context.tr('pdfLanguage'),
-                  style: theme.textTheme.titleSmall
-                      ?.copyWith(color: theme.colorScheme.primary)),
+              child: Text(
+                context.tr('pdfLanguage'),
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
             ),
             RadioGroup<String>(
               groupValue: app.business.pdfLanguage,
               onChanged: (v) => ctrl.saveBusiness(
-                  app.business.copyWith(pdfLanguage: v ?? 'auto')),
+                app.business.copyWith(pdfLanguage: v ?? 'auto'),
+              ),
               child: Column(
                 children: [
                   RadioListTile<String>(
-                      value: 'auto',
-                      title: Text(context.tr('pdfLangAuto'))),
+                    value: 'auto',
+                    title: Text(context.tr('pdfLangAuto')),
+                  ),
                   RadioListTile<String>(
-                      value: 'en', title: Text(context.tr('langEn'))),
+                    value: 'en',
+                    title: Text(context.tr('langEn')),
+                  ),
                   RadioListTile<String>(
-                      value: 'ar', title: Text(context.tr('langAr'))),
+                    value: 'ar',
+                    title: Text(context.tr('langAr')),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 4),
+              child: Text(
+                context.tr('pageSize'),
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            ),
+            RadioGroup<String>(
+              groupValue: app.business.pageSize,
+              onChanged: (v) => ctrl.saveBusiness(
+                app.business.copyWith(pageSize: v ?? 'auto'),
+              ),
+              child: Column(
+                children: [
+                  RadioListTile<String>(
+                    value: 'auto',
+                    title: Text(context.tr('pageSizeAuto')),
+                  ),
+                  RadioListTile<String>(
+                    value: 'a4',
+                    title: Text(context.tr('pageSizeA4')),
+                  ),
+                  RadioListTile<String>(
+                    value: 'letter',
+                    title: Text(context.tr('pageSizeLetter')),
+                  ),
                 ],
               ),
             ),

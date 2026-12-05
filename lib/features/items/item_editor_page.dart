@@ -33,17 +33,21 @@ class _ItemEditorPageState extends ConsumerState<ItemEditorPage> {
 
   void _save() {
     if (_name.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.tr('itemRequired'))));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.tr('itemRequired'))));
       return;
     }
-    ref.read(appProvider.notifier).saveCatalogItem(CatalogItem(
-          id: widget.itemId ?? '',
-          name: _name.text.trim(),
-          description: _description.text.trim(),
-          unitPrice: double.tryParse(_price.text) ?? 0,
-          unit: _unit.text.trim(),
-        ));
+    ref
+        .read(appProvider.notifier)
+        .saveCatalogItem(
+          CatalogItem(
+            id: widget.itemId ?? '',
+            name: _name.text.trim(),
+            description: _description.text.trim(),
+            unitPrice: double.tryParse(_price.text) ?? 0,
+            unit: _unit.text.trim(),
+          ),
+        );
     context.pop();
   }
 
@@ -66,13 +70,16 @@ class _ItemEditorPageState extends ConsumerState<ItemEditorPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-            context.tr(existing == null ? 'addCatalogItem' : 'editCatalogItem')),
+          context.tr(existing == null ? 'addCatalogItem' : 'editCatalogItem'),
+        ),
         actions: [
           if (existing != null)
             IconButton(
               tooltip: context.tr('delete'),
-              icon: Icon(Icons.delete_outline_rounded,
-                  color: theme.colorScheme.error),
+              icon: Icon(
+                Icons.delete_outline_rounded,
+                color: theme.colorScheme.error,
+              ),
               onPressed: () async {
                 final confirm = await showDialog<bool>(
                   context: context,
@@ -92,9 +99,7 @@ class _ItemEditorPageState extends ConsumerState<ItemEditorPage> {
                   ),
                 );
                 if (confirm == true && context.mounted) {
-                  ref
-                      .read(appProvider.notifier)
-                      .deleteCatalogItem(existing.id);
+                  ref.read(appProvider.notifier).deleteCatalogItem(existing.id);
                   context.pop();
                 }
               },
@@ -107,9 +112,7 @@ class _ItemEditorPageState extends ConsumerState<ItemEditorPage> {
           children: [
             TextField(
               controller: _name,
-              decoration: InputDecoration(
-                labelText: context.tr('itemName'),
-              ),
+              decoration: InputDecoration(labelText: context.tr('itemName')),
             ),
             const SizedBox(height: 10),
             TextField(
@@ -125,8 +128,9 @@ class _ItemEditorPageState extends ConsumerState<ItemEditorPage> {
                   flex: 2,
                   child: TextField(
                     controller: _price,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: InputDecoration(
                       labelText: context.tr('unitPrice'),
                       suffixText: app.business.defaultCurrency,

@@ -30,17 +30,22 @@ class ItemsPage extends ConsumerWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.inventory_2_outlined,
-                          size: 56,
-                          color: theme.colorScheme.onSurfaceVariant),
+                      Icon(
+                        Icons.inventory_2_outlined,
+                        size: 56,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                       const SizedBox(height: 12),
-                      Text(context.tr('noItemsYet'),
-                          style: theme.textTheme.titleMedium),
+                      Text(
+                        context.tr('noItemsYet'),
+                        style: theme.textTheme.titleMedium,
+                      ),
                       const SizedBox(height: 4),
                       Text(
                         context.tr('noItemsBody'),
                         style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant),
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -55,16 +60,22 @@ class ItemsPage extends ConsumerWidget {
                   final item = app.catalog[i];
                   return Card(
                     child: ListTile(
-                      title: Text(item.name,
-                          style: const TextStyle(fontWeight: FontWeight.w700)),
+                      title: Text(
+                        item.name,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
                       subtitle: item.description.isNotEmpty
                           ? Text(item.description)
                           : null,
                       trailing: Text(
-                        formatMoney(item.unitPrice,
-                            app.business.defaultCurrency, lang),
-                        style: theme.textTheme.titleSmall
-                            ?.copyWith(fontWeight: FontWeight.w700),
+                        formatMoney(
+                          item.unitPrice,
+                          app.business.defaultCurrency,
+                          lang,
+                        ),
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                       onTap: () => context.push('/item/${item.id}'),
                     ),

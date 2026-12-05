@@ -35,8 +35,8 @@ class _SplashPageState extends ConsumerState<SplashPage>
       final key = v < 0.4
           ? 'splashPreparing'
           : v < 0.85
-              ? 'splashLoadingData'
-              : 'splashReady';
+          ? 'splashLoadingData'
+          : 'splashReady';
       if (key != _statusKey && mounted) setState(() => _statusKey = key);
     });
 
@@ -84,8 +84,9 @@ class _SplashPageState extends ConsumerState<SplashPage>
               const SizedBox(height: 24),
               Text(
                 context.tr('appName'),
-                style: theme.textTheme.headlineSmall
-                    ?.copyWith(fontWeight: FontWeight.w800),
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 40),
@@ -100,8 +101,9 @@ class _SplashPageState extends ConsumerState<SplashPage>
               const SizedBox(height: 12),
               Text(
                 context.tr(_statusKey),
-                style: theme.textTheme.bodyMedium
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),

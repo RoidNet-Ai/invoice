@@ -11,21 +11,23 @@ import '../../core/store/app_store.dart';
 /// device.
 Future<void> showContactsImport(BuildContext context, WidgetRef ref) async {
   final messenger = ScaffoldMessenger.of(context);
-  final status =
-      await FlutterContacts.permissions.request(PermissionType.read);
+  final status = await FlutterContacts.permissions.request(PermissionType.read);
   if (!context.mounted) return;
   if (status != PermissionStatus.granted &&
       status != PermissionStatus.limited) {
     messenger.showSnackBar(
-        SnackBar(content: Text(context.tr('importContactsDenied'))));
+      SnackBar(content: Text(context.tr('importContactsDenied'))),
+    );
     return;
   }
-  final contacts = await FlutterContacts.getAll(properties: {
-    ContactProperty.name,
-    ContactProperty.phone,
-    ContactProperty.email,
-    ContactProperty.organization,
-  });
+  final contacts = await FlutterContacts.getAll(
+    properties: {
+      ContactProperty.name,
+      ContactProperty.phone,
+      ContactProperty.email,
+      ContactProperty.organization,
+    },
+  );
   if (!context.mounted) return;
 
   final existing = ref.read(appProvider).clients;
@@ -42,22 +44,26 @@ Future<void> showContactsImport(BuildContext context, WidgetRef ref) async {
     final phone = c.phones.isNotEmpty ? c.phones.first.number.trim() : '';
     final email = c.emails.isNotEmpty ? c.emails.first.address.trim() : '';
     if (phone.isEmpty && email.isEmpty) continue;
-    final isDupe = (phone.isNotEmpty && existingPhones.contains(digits(phone))) ||
+    final isDupe =
+        (phone.isNotEmpty && existingPhones.contains(digits(phone))) ||
         (email.isNotEmpty && existingEmails.contains(email.toLowerCase()));
     if (isDupe) continue;
-    candidates.add(_Candidate(
-      name: name,
-      company: c.organizations.isNotEmpty
-          ? (c.organizations.first.name ?? '').trim()
-          : '',
-      phone: phone,
-      email: email,
-    ));
+    candidates.add(
+      _Candidate(
+        name: name,
+        company: c.organizations.isNotEmpty
+            ? (c.organizations.first.name ?? '').trim()
+            : '',
+        phone: phone,
+        email: email,
+      ),
+    );
   }
 
   if (candidates.isEmpty) {
     messenger.showSnackBar(
-        SnackBar(content: Text(context.tr('importContactsNone'))));
+      SnackBar(content: Text(context.tr('importContactsNone'))),
+    );
     return;
   }
 
@@ -109,8 +115,10 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(context.tr('importContactsPick'),
-                        style: Theme.of(context).textTheme.titleMedium),
+                    child: Text(
+                      context.tr('importContactsPick'),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                   ),
                   TextButton(
                     onPressed: () => setState(() {
@@ -119,8 +127,9 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                       } else {
                         _selected
                           ..clear()
-                          ..addAll(List.generate(
-                              widget.candidates.length, (i) => i));
+                          ..addAll(
+                            List.generate(widget.candidates.length, (i) => i),
+                          );
                       }
                     }),
                     child: Text(context.tr('selectAll')),
@@ -142,7 +151,8 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                   return CheckboxListTile(
                     value: _selected.contains(i),
                     onChanged: (v) => setState(
-                        () => v == true ? _selected.add(i) : _selected.remove(i)),
+                      () => v == true ? _selected.add(i) : _selected.remove(i),
+                    ),
                     title: Text(c.name),
                     subtitle: subtitle.isEmpty ? null : Text(subtitle),
                   );
@@ -158,19 +168,27 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                         final ctrl = ref.read(appProvider.notifier);
                         for (final i in _selected) {
                           final c = widget.candidates[i];
-                          ctrl.saveClient(Client(
-                            id: '',
-                            name: c.name,
-                            company: c.company,
-                            phone: c.phone,
-                            email: c.email,
-                          ));
+                          ctrl.saveClient(
+                            Client(
+                              id: '',
+                              name: c.name,
+                              company: c.company,
+                              phone: c.phone,
+                              email: c.email,
+                            ),
+                          );
                         }
                         final count = _selected.length;
                         Navigator.of(context).pop();
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                            content: Text(context.tr('importContactsDone',
-                                {'count': '$count'}))));
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              context.tr('importContactsDone', {
+                                'count': '$count',
+                              }),
+                            ),
+                          ),
+                        );
                       },
                 icon: const Icon(Icons.download_rounded),
                 label: Text(context.tr('importContacts')),

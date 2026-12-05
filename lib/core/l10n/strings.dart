@@ -58,8 +58,7 @@ class Strings {
       'createFirstDocument': 'Create your first invoice in under a minute.',
       'viewAll': 'View all',
       'setupBusinessTitle': 'Set up your business',
-      'setupBusinessBody':
-          'Add your name, logo and details so every invoice looks professional.',
+      'setupBusinessBody': 'Add your name, logo and details so every invoice looks professional.',
       'setupBusinessAction': 'Set up now',
 
       // Documents list
@@ -275,6 +274,10 @@ class Strings {
       'accentColor': 'Accent color',
       'pdfLanguage': 'PDF language',
       'pdfLangAuto': 'Same as app',
+      'pageSize': 'Page size',
+      'pageSizeAuto': 'Automatic by country',
+      'pageSizeA4': 'A4',
+      'pageSizeLetter': 'US Letter',
       'templateClassic': 'Classic',
       'templateModern': 'Modern',
       'templateMinimal': 'Minimal',
@@ -296,14 +299,12 @@ class Strings {
       'importConfirmBody':
           'Importing replaces ALL current documents, clients and settings.',
       'importAction': 'Replace and import',
-      'noLockinNote':
-          'Your data is yours. Export it any time, no account needed, everything works offline.',
+      'noLockinNote': 'Your data is yours. Export it any time, no account needed, everything works offline.',
 
       // Premium (placeholder, not wired)
       'premiumTitle': 'Premium',
       'premiumComingSoon': 'Subscriptions are coming soon',
-      'premiumBody':
-          'Right now every feature is free and fully works offline. Premium will support development and add extras like cloud sync.',
+      'premiumBody': 'Right now every feature is free and fully works offline. Premium will support development and add extras like cloud sync.',
       'premiumFreeNote': 'Everything you see today stays free.',
 
       // PDF document
@@ -374,24 +375,21 @@ class Strings {
       'repeatYearly': 'Every year',
       'recurringTitle': 'Recurring invoices',
       'recurringSettingsSub': 'Auto-create repeat invoices',
-      'recurringEmpty':
-          'No recurring invoices yet. Open an invoice and choose "Repeat…" to bill a client on a schedule.',
+      'recurringEmpty': 'No recurring invoices yet. Open an invoice and choose "Repeat…" to bill a client on a schedule.',
       'recurringSub': '{freq} · next {date} · {total}',
       'recurringCreated': 'Recurring invoice scheduled',
 
       // Due-date reminders
       'remindersTitle': 'Due-date reminders',
       'remindersSub': 'Notify me when invoices are due or overdue',
-      'remindersDenied':
-          'Notifications are off for this app. Enable them in system settings to use reminders.',
+      'remindersDenied': 'Notifications are off for this app. Enable them in system settings to use reminders.',
       'notifDueTitle': 'Invoice due today',
       'notifDueBody': 'Invoice {number} for {client} is due today.',
       'notifOverdueTitle': 'Invoice overdue',
       'notifOverdueBody': 'Invoice {number} for {client} is still unpaid.',
       // Onboarding & paywall
       'onboardingWelcomeTitle': 'Get paid, look professional',
-      'onboardingWelcomeBody':
-          'Invoices, estimates and receipts as polished PDFs in under a minute - offline, no account.',
+      'onboardingWelcomeBody': 'Invoices, estimates and receipts as polished PDFs in under a minute - offline, no account.',
       'onboardingBusinessTitle': 'What describes your work?',
       'bizFreelancer': 'Freelancer / solo',
       'bizAgency': 'Agency or studio',
@@ -417,23 +415,19 @@ class Strings {
       'perWeekEquiv': '{price} per week',
       'perMonthEquiv': '{price} per month',
       'trialBadge': '7 days free',
-      'trialLine':
-          '{days} days free, then {price}/year. We remind you before the trial ends.',
+      'trialLine': '{days} days free, then {price}/year. We remind you before the trial ends.',
       'mostPopular': 'Most popular',
       'morePlans': 'More plans',
       'oneTimePayment': 'One-time payment, yours forever',
       'paywallCta': 'Continue',
       'paywallRestore': 'Restore Purchases',
-      'paywallLegal':
-          'Payment is charged to your store account. Subscriptions renew automatically until canceled in your store settings.',
+      'paywallLegal': 'Payment is charged to your store account. Subscriptions renew automatically until canceled in your store settings.',
       'welcomeTitle': 'Welcome offer',
-      'welcomeBody':
-          'Start Pro yearly at {price} - a special first-day price for new users.',
+      'welcomeBody': 'Start Pro yearly at {price} - a special first-day price for new users.',
       'welcomeCta': 'Claim offer',
       'welcomeDecline': 'Not now',
       'freeLimitTitle': 'Free limit reached',
-      'freeLimitBody':
-          'The free plan includes {count} invoices per month. Upgrade for unlimited documents.',
+      'freeLimitBody': 'The free plan includes {count} invoices per month. Upgrade for unlimited documents.',
       'restoreDone': 'Purchases restored.',
       'restoreNone': 'No previous purchases found.',
       'purchaseFailed': 'The purchase could not be completed.',
@@ -648,7 +642,8 @@ class Strings {
       'rateApp': 'قيّم التطبيق',
       'shareApp': 'شارك مع الأصدقاء',
       'shareSubject': 'جرّب {name}',
-      'shareText': 'أنشئ فواتير وعروض أسعار وإيصالات احترافية مع تطبيق {name}:\n{url}',
+      'shareText':
+          'أنشئ فواتير وعروض أسعار وإيصالات احترافية مع تطبيق {name}:\n{url}',
       'feedback': 'أرسل ملاحظة',
       'feedbackHint': 'اكتب اقتراحك أو مشكلتك هنا…',
       'send': 'إرسال',
@@ -696,6 +691,10 @@ class Strings {
       'accentColor': 'اللون المميز',
       'pdfLanguage': 'لغة المستند',
       'pdfLangAuto': 'مثل التطبيق',
+      'pageSize': 'حجم الصفحة',
+      'pageSizeAuto': 'تلقائي حسب البلد',
+      'pageSizeA4': 'A4',
+      'pageSizeLetter': 'US Letter',
       'templateClassic': 'كلاسيكي',
       'templateModern': 'عصري',
       'templateMinimal': 'بسيط',
@@ -717,14 +716,12 @@ class Strings {
       'importConfirmBody':
           'الاستيراد يستبدل كل المستندات والعملاء والإعدادات الحالية.',
       'importAction': 'استبدال واستيراد',
-      'noLockinNote':
-          'بياناتك ملكك. صدّرها في أي وقت، بدون حساب، وكل شيء يعمل بدون إنترنت.',
+      'noLockinNote': 'بياناتك ملكك. صدّرها في أي وقت، بدون حساب، وكل شيء يعمل بدون إنترنت.',
 
       // Premium (placeholder, not wired)
       'premiumTitle': 'بريميوم',
       'premiumComingSoon': 'الاشتراكات قادمة قريباً',
-      'premiumBody':
-          'حالياً كل الميزات مجانية وتعمل بالكامل بدون إنترنت. بريميوم سيدعم التطوير ويضيف مزايا مثل المزامنة السحابية.',
+      'premiumBody': 'حالياً كل الميزات مجانية وتعمل بالكامل بدون إنترنت. بريميوم سيدعم التطوير ويضيف مزايا مثل المزامنة السحابية.',
       'premiumFreeNote': 'كل ما تراه اليوم سيبقى مجانياً.',
 
       // PDF document
@@ -751,7 +748,7 @@ class Strings {
       'pdfTotal': 'الإجمالي',
       'pdfAmountPaid': 'المدفوع',
       'pdfBalanceDue': 'المبلغ المستحق',
-            'paymentLink': 'رابط الدفع الإلكتروني',
+      'paymentLink': 'رابط الدفع الإلكتروني',
       'paymentLinkHint': 'https://pay.example.com/…',
       'pdfPayOnline': 'ادفع إلكترونياً',
       'signature': 'توقيع العميل',
@@ -796,24 +793,22 @@ class Strings {
       'repeatYearly': 'كل سنة',
       'recurringTitle': 'الفواتير المتكررة',
       'recurringSettingsSub': 'إنشاء فواتير دورية تلقائياً',
-      'recurringEmpty':
-          'لا توجد فواتير متكررة بعد. افتح فاتورة واختر "تكرار…" لفوترة عميل بجدول ثابت.',
+      'recurringEmpty': 'لا توجد فواتير متكررة بعد. افتح فاتورة واختر "تكرار…" لفوترة عميل بجدول ثابت.',
       'recurringSub': '{freq} · التالية {date} · {total}',
       'recurringCreated': 'تم جدولة الفاتورة المتكررة',
 
       // Due-date reminders
       'remindersTitle': 'تذكيرات الاستحقاق',
       'remindersSub': 'نبّهني عند استحقاق الفواتير أو تأخرها',
-      'remindersDenied':
-          'الإشعارات متوقفة لهذا التطبيق. فعّلها من إعدادات النظام لاستخدام التذكيرات.',
+      'remindersDenied': 'الإشعارات متوقفة لهذا التطبيق. فعّلها من إعدادات النظام لاستخدام التذكيرات.',
       'notifDueTitle': 'فاتورة تستحق اليوم',
       'notifDueBody': 'الفاتورة {number} للعميل {client} تستحق اليوم.',
       'notifOverdueTitle': 'فاتورة متأخرة',
-      'notifOverdueBody': 'الفاتورة {number} للعميل {client} ما زالت غير مدفوعة.',
+      'notifOverdueBody':
+          'الفاتورة {number} للعميل {client} ما زالت غير مدفوعة.',
       // Onboarding & paywall
       'onboardingWelcomeTitle': 'قبض مستحقاتك بمظهر احترافي',
-      'onboardingWelcomeBody':
-          'فواتير وعروض أسعار وسندات قبض كملفات PDF أنيقة في أقل من دقيقة - بدون إنترنت وبدون حساب.',
+      'onboardingWelcomeBody': 'فواتير وعروض أسعار وسندات قبض كملفات PDF أنيقة في أقل من دقيقة - بدون إنترنت وبدون حساب.',
       'onboardingBusinessTitle': 'ما الذي يصف عملك؟',
       'bizFreelancer': 'مستقل / فردي',
       'bizAgency': 'وكالة أو استوديو',
@@ -839,21 +834,20 @@ class Strings {
       'perWeekEquiv': '{price} في الأسبوع',
       'perMonthEquiv': '{price} في الشهر',
       'trialBadge': '7 أيام مجاناً',
-      'trialLine': '{days} أيام مجاناً ثم {price}/سنة. نذكّرك قبل انتهاء التجربة.',
+      'trialLine':
+          '{days} أيام مجاناً ثم {price}/سنة. نذكّرك قبل انتهاء التجربة.',
       'mostPopular': 'الأكثر شيوعاً',
       'morePlans': 'خطط أخرى',
       'oneTimePayment': 'دفعة واحدة، لك للأبد',
       'paywallCta': 'متابعة',
       'paywallRestore': 'استعادة المشتريات',
-      'paywallLegal':
-          'يتم الخصم من حساب متجرك. تتجدد الاشتراكات تلقائياً حتى تلغيها من إعدادات المتجر.',
+      'paywallLegal': 'يتم الخصم من حساب متجرك. تتجدد الاشتراكات تلقائياً حتى تلغيها من إعدادات المتجر.',
       'welcomeTitle': 'عرض ترحيبي',
       'welcomeBody': 'ابدأ برو السنوي بسعر {price} - سعر خاص للمستخدمين الجدد.',
       'welcomeCta': 'احصل على العرض',
       'welcomeDecline': 'ليس الآن',
       'freeLimitTitle': 'بلغت حد الخطة المجانية',
-      'freeLimitBody':
-          'تشمل الخطة المجانية {count} فواتير شهرياً. رقِّ للحصول على مستندات بلا حدود.',
+      'freeLimitBody': 'تشمل الخطة المجانية {count} فواتير شهرياً. رقِّ للحصول على مستندات بلا حدود.',
       'restoreDone': 'تمت استعادة المشتريات.',
       'restoreNone': 'لم يتم العثور على مشتريات سابقة.',
       'purchaseFailed': 'تعذر إتمام الشراء.',

@@ -41,17 +41,22 @@ class ClientsPage extends ConsumerWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.people_outline_rounded,
-                          size: 56,
-                          color: theme.colorScheme.onSurfaceVariant),
+                      Icon(
+                        Icons.people_outline_rounded,
+                        size: 56,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                       const SizedBox(height: 12),
-                      Text(context.tr('noClientsYet'),
-                          style: theme.textTheme.titleMedium),
+                      Text(
+                        context.tr('noClientsYet'),
+                        style: theme.textTheme.titleMedium,
+                      ),
                       const SizedBox(height: 4),
                       Text(
                         context.tr('noClientsBody'),
                         style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant),
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -71,23 +76,26 @@ class ClientsPage extends ConsumerWidget {
                   return Card(
                     child: ListTile(
                       contentPadding: const EdgeInsetsDirectional.fromSTEB(
-                          16, 8, 8, 8),
+                        16,
+                        8,
+                        8,
+                        8,
+                      ),
                       leading: CircleAvatar(
-                        backgroundColor:
-                            theme.colorScheme.primaryContainer,
+                        backgroundColor: theme.colorScheme.primaryContainer,
                         child: Text(
                           c.displayName.isEmpty
                               ? '?'
-                              : c.displayName
-                                  .substring(0, 1)
-                                  .toUpperCase(),
+                              : c.displayName.substring(0, 1).toUpperCase(),
                           style: TextStyle(
-                              color:
-                                  theme.colorScheme.onPrimaryContainer),
+                            color: theme.colorScheme.onPrimaryContainer,
+                          ),
                         ),
                       ),
-                      title: Text(c.displayName,
-                          style: const TextStyle(fontWeight: FontWeight.w700)),
+                      title: Text(
+                        c.displayName,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -99,21 +107,25 @@ class ClientsPage extends ConsumerWidget {
                               context.tr(
                                 lang == 'ar'
                                     ? (docs.length == 1
-                                        ? 'clientInvoicesOne'
-                                        : docs.length == 2
-                                            ? 'clientInvoicesTwo'
-                                            : 'clientInvoices')
+                                          ? 'clientInvoicesOne'
+                                          : docs.length == 2
+                                          ? 'clientInvoicesTwo'
+                                          : 'clientInvoices')
                                     : (docs.length == 1
-                                        ? 'clientInvoicesOne'
-                                        : 'clientInvoices'),
+                                          ? 'clientInvoicesOne'
+                                          : 'clientInvoices'),
                                 {
                                   'count': '${docs.length}',
-                                  'total': formatMoneyCompact(total,
-                                      app.business.defaultCurrency, lang),
+                                  'total': formatMoneyCompact(
+                                    total,
+                                    app.business.defaultCurrency,
+                                    lang,
+                                  ),
                                 },
                               ),
                               style: theme.textTheme.bodySmall?.copyWith(
-                                  color: theme.colorScheme.primary),
+                                color: theme.colorScheme.primary,
+                              ),
                             ),
                         ],
                       ),

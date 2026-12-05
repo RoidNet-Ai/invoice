@@ -29,16 +29,17 @@ class ProState {
     Offerings? offerings,
     bool? ready,
     bool? purchasing,
-  }) =>
-      ProState(
-        isPro: isPro ?? this.isPro,
-        offerings: offerings ?? this.offerings,
-        ready: ready ?? this.ready,
-        purchasing: purchasing ?? this.purchasing,
-      );
+  }) => ProState(
+    isPro: isPro ?? this.isPro,
+    offerings: offerings ?? this.offerings,
+    ready: ready ?? this.ready,
+    purchasing: purchasing ?? this.purchasing,
+  );
 }
 
-final proProvider = NotifierProvider<ProController, ProState>(ProController.new);
+final proProvider = NotifierProvider<ProController, ProState>(
+  ProController.new,
+);
 
 class ProController extends Notifier<ProState> {
   @override
@@ -97,8 +98,8 @@ class ProController extends Notifier<ProState> {
     final type = productId == IAPConfig.yearlyId
         ? PackageType.annual
         : productId == IAPConfig.monthlyId
-            ? PackageType.monthly
-            : null;
+        ? PackageType.monthly
+        : null;
     if (type != null) {
       for (final p in list) {
         if (p.packageType == type) return p;
@@ -169,8 +170,7 @@ class ProController extends Notifier<ProState> {
 /// Invoices created in the current calendar month (free-tier meter).
 int invoicesThisMonth(List<InvoiceDocument> docs) {
   final now = DateTime.now();
-  final prefix =
-      '${now.year}-${now.month.toString().padLeft(2, '0')}';
+  final prefix = '${now.year}-${now.month.toString().padLeft(2, '0')}';
   return docs
       .where((d) => d.type == DocType.invoice && d.issueDate.startsWith(prefix))
       .length;

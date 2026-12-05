@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/money.dart';
+
 import 'dart:io';
 
 import 'package:image_picker/image_picker.dart';
@@ -16,14 +17,17 @@ import '../../core/utils/ext.dart';
 
 /// Editor for invoices, estimates and receipts. Creates or edits a document.
 class DocumentEditorPage extends ConsumerStatefulWidget {
-  const DocumentEditorPage({super.key, this.docType = DocType.invoice, this.docId});
+  const DocumentEditorPage({
+    super.key,
+    this.docType = DocType.invoice,
+    this.docId,
+  });
 
   final DocType docType;
   final String? docId;
 
   @override
-  ConsumerState<DocumentEditorPage> createState() =>
-      _DocumentEditorPageState();
+  ConsumerState<DocumentEditorPage> createState() => _DocumentEditorPageState();
 }
 
 class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
@@ -65,9 +69,18 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
   @override
   void dispose() {
     for (final c in [
-      _clientName, _clientCompany, _clientEmail, _clientPhone,
-      _clientAddress, _number, _notes, _terms, _paymentLink, _taxRate,
-      _shipping, _discountValue,
+      _clientName,
+      _clientCompany,
+      _clientEmail,
+      _clientPhone,
+      _clientAddress,
+      _number,
+      _notes,
+      _terms,
+      _paymentLink,
+      _taxRate,
+      _shipping,
+      _discountValue,
     ]) {
       c.dispose();
     }
@@ -97,13 +110,14 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
       _terms.text = existing.terms;
       _paymentLink.text = existing.paymentLink;
       _signaturePath = existing.signaturePath;
-      _taxRate.text =
-          existing.taxRate == 0 ? '' : existing.taxRate.toString();
-      _shipping.text =
-          existing.shipping == 0 ? '' : existing.shipping.toString();
+      _taxRate.text = existing.taxRate == 0 ? '' : existing.taxRate.toString();
+      _shipping.text = existing.shipping == 0
+          ? ''
+          : existing.shipping.toString();
       _discountType = existing.discountType;
-      _discountValue.text =
-          existing.discountValue == 0 ? '' : existing.discountValue.toString();
+      _discountValue.text = existing.discountValue == 0
+          ? ''
+          : existing.discountValue.toString();
       _currency = existing.currency;
       _issueDate = existing.issueDate;
       _dueDate = existing.dueDate;
@@ -126,8 +140,9 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
       _terms.text = app.business.defaultTerms;
       _paymentLink.text = app.business.defaultPaymentLink;
       if (_type == DocType.invoice) {
-        _dueDate = dateKey(DateTime.now()
-            .add(Duration(days: app.business.defaultDueDays)));
+        _dueDate = dateKey(
+          DateTime.now().add(Duration(days: app.business.defaultDueDays)),
+        );
       }
     }
   }
@@ -135,12 +150,14 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
   double get _subtotal => _items.fold(0.0, (s, i) => s + i.total);
 
   double get _discountAmount => switch (_discountType) {
-        DiscountType.none => 0,
-        DiscountType.percent =>
-          _subtotal * (double.tryParse(_discountValue.text) ?? 0) / 100,
-        DiscountType.amount =>
-          (double.tryParse(_discountValue.text) ?? 0).clamp(0, _subtotal),
-      };
+    DiscountType.none => 0,
+    DiscountType.percent =>
+      _subtotal * (double.tryParse(_discountValue.text) ?? 0) / 100,
+    DiscountType.amount => (double.tryParse(_discountValue.text) ?? 0).clamp(
+      0,
+      _subtotal,
+    ),
+  };
 
   /// Tax with per-line rates: each line uses its own rate when set,
   /// otherwise the document rate. Discount scales the tax base.
@@ -169,8 +186,10 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
       (double.tryParse(_shipping.text) ?? 0);
 
   Future<void> _pickDate(bool issue) async {
-    final initial = DateTime.tryParse(
-            (issue ? _issueDate : _dueDate).replaceAll('/', '-')) ??
+    final initial =
+        DateTime.tryParse(
+          (issue ? _issueDate : _dueDate).replaceAll('/', '-'),
+        ) ??
         DateTime.now();
     final picked = await showDatePicker(
       context: context,
@@ -217,21 +236,25 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                 _selectClient(null);
               },
             ),
-            ...app.clients.map((c) => ListTile(
-                  leading: CircleAvatar(
-                    child: Text(c.displayName.isEmpty
+            ...app.clients.map(
+              (c) => ListTile(
+                leading: CircleAvatar(
+                  child: Text(
+                    c.displayName.isEmpty
                         ? '?'
-                        : c.displayName.substring(0, 1).toUpperCase()),
+                        : c.displayName.substring(0, 1).toUpperCase(),
                   ),
-                  title: Text(c.displayName),
-                  subtitle: c.company.isNotEmpty && c.name.isNotEmpty
-                      ? Text(c.company)
-                      : null,
-                  onTap: () {
-                    Navigator.pop(context);
-                    _selectClient(c);
-                  },
-                )),
+                ),
+                title: Text(c.displayName),
+                subtitle: c.company.isNotEmpty && c.name.isNotEmpty
+                    ? Text(c.company)
+                    : null,
+                onTap: () {
+                  Navigator.pop(context);
+                  _selectClient(c);
+                },
+              ),
+            ),
             ListTile(
               leading: const Icon(Icons.person_add_alt_rounded),
               title: Text(context.tr('addClient')),
@@ -253,8 +276,9 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
         .map((i) => i.toLineItem())
         .toList();
     if (validItems.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(context.tr('editorMissingItems'))));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.tr('editorMissingItems'))));
       return;
     }
     if (_number.text.trim().isEmpty && !_numberAllocated) {
@@ -343,8 +367,8 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                         hintText: _type == DocType.invoice
                             ? app.business.invoicePrefix
                             : _type == DocType.estimate
-                                ? app.business.estimatePrefix
-                                : app.business.receiptPrefix,
+                            ? app.business.estimatePrefix
+                            : app.business.receiptPrefix,
                       ),
                     ),
                   ),
@@ -358,13 +382,16 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                       isExpanded: true,
                       decoration: const InputDecoration(),
                       items: kCurrencies
-                          .map((c) => DropdownMenuItem(
-                                value: c.code,
-                                child: Text(
-                                    '${c.code} · ${c.name(lang)}',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis),
-                              ))
+                          .map(
+                            (c) => DropdownMenuItem(
+                              value: c.code,
+                              child: Text(
+                                '${c.code} · ${c.name(lang)}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          )
                           .toList(),
                       onChanged: (v) =>
                           setState(() => _currency = v ?? _currency),
@@ -393,9 +420,9 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                     child: OutlinedButton.icon(
                       onPressed: () => _pickDate(false),
                       icon: const Icon(Icons.event_rounded, size: 18),
-                      label: Text(_dueDate.isEmpty
-                          ? '—'
-                          : formatDate(_dueDate, lang)),
+                      label: Text(
+                        _dueDate.isEmpty ? '—' : formatDate(_dueDate, lang),
+                      ),
                     ),
                   ),
                 ),
@@ -407,9 +434,12 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(context.tr('billTo'),
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  context.tr('billTo'),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 TextButton.icon(
                   onPressed: () => _showClientPicker(app),
                   icon: const Icon(Icons.people_outline_rounded, size: 18),
@@ -425,12 +455,20 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
             Row(
               children: [
                 Expanded(
-                    child: _field(_clientEmail, context.tr('email'),
-                        keyboard: TextInputType.emailAddress)),
+                  child: _field(
+                    _clientEmail,
+                    context.tr('email'),
+                    keyboard: TextInputType.emailAddress,
+                  ),
+                ),
                 const SizedBox(width: 8),
                 Expanded(
-                    child: _field(_clientPhone, context.tr('phone'),
-                        keyboard: TextInputType.phone)),
+                  child: _field(
+                    _clientPhone,
+                    context.tr('phone'),
+                    keyboard: TextInputType.phone,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -441,9 +479,12 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(context.tr('lineItems'),
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  context.tr('lineItems'),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 if (app.catalog.isNotEmpty)
                   TextButton.icon(
                     onPressed: () => _showCatalogPicker(app),
@@ -453,25 +494,27 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
               ],
             ),
             const SizedBox(height: 8),
-            ..._items.asMap().entries.map((entry) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: _ItemCard(
-                    key: ObjectKey(entry.value),
-                    item: entry.value,
-                    currency: _currency,
-                    onChanged: () => setState(() {}),
-                    onRemove: _items.length > 1
-                        ? () => setState(() {
-                              entry.value.dispose();
-                              _items.remove(entry.value);
-                            })
-                        : null,
-                    onPickImage: () => _pickItemImage(entry.value),
-                    onRemoveImage: entry.value.imagePath != null
-                        ? () => setState(() => entry.value.imagePath = null)
-                        : null,
-                  ),
-                )),
+            ..._items.asMap().entries.map(
+              (entry) => Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: _ItemCard(
+                  key: ObjectKey(entry.value),
+                  item: entry.value,
+                  currency: _currency,
+                  onChanged: () => setState(() {}),
+                  onRemove: _items.length > 1
+                      ? () => setState(() {
+                          entry.value.dispose();
+                          _items.remove(entry.value);
+                        })
+                      : null,
+                  onPickImage: () => _pickItemImage(entry.value),
+                  onRemoveImage: entry.value.imagePath != null
+                      ? () => setState(() => entry.value.imagePath = null)
+                      : null,
+                ),
+              ),
+            ),
             OutlinedButton.icon(
               onPressed: () => setState(() => _items.add(_EditableItem())),
               icon: const Icon(Icons.add_rounded),
@@ -490,17 +533,21 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                       decoration: const InputDecoration(),
                       items: [
                         DropdownMenuItem(
-                            value: DiscountType.none,
-                            child: Text(context.tr('discountNone'))),
+                          value: DiscountType.none,
+                          child: Text(context.tr('discountNone')),
+                        ),
                         DropdownMenuItem(
-                            value: DiscountType.percent,
-                            child: Text(context.tr('discountPercent'))),
+                          value: DiscountType.percent,
+                          child: Text(context.tr('discountPercent')),
+                        ),
                         DropdownMenuItem(
-                            value: DiscountType.amount,
-                            child: Text(context.tr('discountAmount'))),
+                          value: DiscountType.amount,
+                          child: Text(context.tr('discountAmount')),
+                        ),
                       ],
                       onChanged: (v) => setState(
-                          () => _discountType = v ?? DiscountType.none),
+                        () => _discountType = v ?? DiscountType.none,
+                      ),
                     ),
                   ),
                 ),
@@ -508,11 +555,14 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                 if (_discountType != DiscountType.none)
                   Expanded(
                     child: _LabeledField(
-                      label: _discountType == DiscountType.percent ? '%' : _currency,
+                      label: _discountType == DiscountType.percent
+                          ? '%'
+                          : _currency,
                       child: TextField(
                         controller: _discountValue,
                         keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true),
+                          decimal: true,
+                        ),
                         onChanged: (_) => setState(() {}),
                         decoration: const InputDecoration(hintText: '0'),
                       ),
@@ -528,8 +578,9 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                     label: context.tr('taxRate'),
                     child: TextField(
                       controller: _taxRate,
-                      keyboardType:
-                          const TextInputType.numberWithOptions(decimal: true),
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
                       onChanged: (_) => setState(() {}),
                       decoration: const InputDecoration(hintText: '0'),
                     ),
@@ -541,8 +592,9 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                     label: context.tr('shipping'),
                     child: TextField(
                       controller: _shipping,
-                      keyboardType:
-                          const TextInputType.numberWithOptions(decimal: true),
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
                       onChanged: (_) => setState(() {}),
                       decoration: const InputDecoration(hintText: '0'),
                     ),
@@ -570,8 +622,7 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
               child: TextField(
                 controller: _notes,
                 maxLines: 2,
-                decoration:
-                    InputDecoration(hintText: context.tr('notesHint')),
+                decoration: InputDecoration(hintText: context.tr('notesHint')),
               ),
             ),
             const SizedBox(height: 8),
@@ -581,7 +632,8 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                 controller: _paymentLink,
                 keyboardType: TextInputType.url,
                 decoration: InputDecoration(
-                    hintText: context.tr('paymentLinkHint')),
+                  hintText: context.tr('paymentLinkHint'),
+                ),
               ),
             ),
             const SizedBox(height: 8),
@@ -598,8 +650,9 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
-                    border:
-                        Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.outlineVariant,
+                    ),
                   ),
                   child: Row(
                     children: [
@@ -608,24 +661,29 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                         Expanded(
                           child: Align(
                             alignment: AlignmentDirectional.centerStart,
-                            child: Image.file(File(_signaturePath),
-                                height: 48, fit: BoxFit.contain),
+                            child: Image.file(
+                              File(_signaturePath),
+                              height: 48,
+                              fit: BoxFit.contain,
+                            ),
                           ),
                         )
                       else
                         Expanded(
-                          child: Text(context.tr('signHereHint'),
-                              style: TextStyle(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurfaceVariant)),
+                          child: Text(
+                            context.tr('signHereHint'),
+                            style: TextStyle(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                            ),
+                          ),
                         ),
                       if (_signaturePath.isNotEmpty)
                         IconButton(
                           tooltip: context.tr('removeLogo'),
                           icon: const Icon(Icons.delete_outline_rounded),
-                          onPressed: () =>
-                              setState(() => _signaturePath = ''),
+                          onPressed: () => setState(() => _signaturePath = ''),
                         )
                       else
                         const Icon(Icons.draw_rounded),
@@ -640,8 +698,7 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
               child: TextField(
                 controller: _terms,
                 maxLines: 2,
-                decoration:
-                    InputDecoration(hintText: context.tr('termsHint')),
+                decoration: InputDecoration(hintText: context.tr('termsHint')),
               ),
             ),
             const SizedBox(height: 24),
@@ -657,13 +714,15 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
   }
 
   Future<void> _pickItemImage(_EditableItem item) async {
-    final picked = await ImagePicker()
-        .pickImage(source: ImageSource.gallery, maxWidth: 1024);
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1024,
+    );
     if (picked == null) return;
     final dir = await getApplicationDocumentsDirectory();
     final ext = picked.path.split('.').last;
-    final saved = await File(picked.path).copy(
-        '${dir.path}/item_${DateTime.now().millisecondsSinceEpoch}.$ext');
+    final saved = await File(picked.path)
+        .copy('${dir.path}/item_${DateTime.now().millisecondsSinceEpoch}.$ext');
     setState(() => item.imagePath = saved.path);
   }
 
@@ -675,47 +734,56 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
         child: ListView(
           shrinkWrap: true,
           children: app.catalog
-              .map((item) => ListTile(
-                    title: Text(item.name),
-                    subtitle: item.description.isNotEmpty
-                        ? Text(item.description)
-                        : null,
-                    trailing: Text(formatMoney(
-                        item.unitPrice,
-                        _currency,
-                        Localizations.localeOf(context).languageCode)),
-                    onTap: () {
-                      Navigator.pop(context);
-                      setState(() {
-                        // Reuse the first empty row if there is one.
-                        final empty = _items
-                            .where((i) =>
+              .map(
+                (item) => ListTile(
+                  title: Text(item.name),
+                  subtitle: item.description.isNotEmpty
+                      ? Text(item.description)
+                      : null,
+                  trailing: Text(
+                    formatMoney(
+                      item.unitPrice,
+                      _currency,
+                      Localizations.localeOf(context).languageCode,
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.pop(context);
+                    setState(() {
+                      // Reuse the first empty row if there is one.
+                      final empty = _items
+                          .where(
+                            (i) =>
                                 i.description.text.trim().isEmpty &&
-                                i.price.text.trim().isEmpty)
-                            .firstOrNullOrEmpty;
-                        final target = empty ?? _EditableItem();
-                        target.description.text = item.description.isNotEmpty
-                            ? '${item.name} — ${item.description}'
-                            : item.name;
-                        target.price.text = item.unitPrice.toString();
-                        target.unit.text = item.unit;
-                        if (empty == null) _items.add(target);
-                      });
-                    },
-                  ))
+                                i.price.text.trim().isEmpty,
+                          )
+                          .firstOrNullOrEmpty;
+                      final target = empty ?? _EditableItem();
+                      target.description.text = item.description.isNotEmpty
+                          ? '${item.name} — ${item.description}'
+                          : item.name;
+                      target.price.text = item.unitPrice.toString();
+                      target.unit.text = item.unit;
+                      if (empty == null) _items.add(target);
+                    });
+                  },
+                ),
+              )
               .toList(),
         ),
       ),
     );
   }
 
-  Widget _field(TextEditingController controller, String hint,
-          {TextInputType? keyboard}) =>
-      TextField(
-        controller: controller,
-        keyboardType: keyboard,
-        decoration: InputDecoration(hintText: hint),
-      );
+  Widget _field(
+    TextEditingController controller,
+    String hint, {
+    TextInputType? keyboard,
+  }) => TextField(
+    controller: controller,
+    keyboardType: keyboard,
+    decoration: InputDecoration(hintText: hint),
+  );
 }
 
 class _EditableItem {
@@ -743,13 +811,13 @@ class _EditableItem {
       (double.tryParse(qty.text) ?? 0) * (double.tryParse(price.text) ?? 0);
 
   LineItem toLineItem() => LineItem(
-        description: description.text.trim(),
-        quantity: double.tryParse(qty.text) ?? 1,
-        unitPrice: double.tryParse(price.text) ?? 0,
-        unit: unit.text.trim(),
-        taxRate: tax.text.trim().isEmpty ? null : double.tryParse(tax.text),
-        imagePath: imagePath,
-      );
+    description: description.text.trim(),
+    quantity: double.tryParse(qty.text) ?? 1,
+    unitPrice: double.tryParse(price.text) ?? 0,
+    unit: unit.text.trim(),
+    taxRate: tax.text.trim().isEmpty ? null : double.tryParse(tax.text),
+    imagePath: imagePath,
+  );
 
   void dispose() {
     description.dispose();
@@ -800,8 +868,10 @@ class _ItemCard extends StatelessWidget {
                 ),
                 if (onRemove != null)
                   IconButton(
-                    icon: Icon(Icons.close_rounded,
-                        color: theme.colorScheme.error),
+                    icon: Icon(
+                      Icons.close_rounded,
+                      color: theme.colorScheme.error,
+                    ),
                     onPressed: onRemove,
                   ),
               ],
@@ -813,11 +883,13 @@ class _ItemCard extends StatelessWidget {
                   width: 76,
                   child: TextField(
                     controller: item.qty,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     onChanged: (_) => onChanged(),
-                    decoration:
-                        InputDecoration(hintText: context.tr('quantity')),
+                    decoration: InputDecoration(
+                      hintText: context.tr('quantity'),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -826,26 +898,30 @@ class _ItemCard extends StatelessWidget {
                   child: TextField(
                     controller: item.unit,
                     onChanged: (_) => onChanged(),
-                    decoration:
-                        InputDecoration(hintText: context.tr('unitHint')),
+                    decoration: InputDecoration(
+                      hintText: context.tr('unitHint'),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: TextField(
                     controller: item.price,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     onChanged: (_) => onChanged(),
-                    decoration:
-                        InputDecoration(hintText: context.tr('unitPrice')),
+                    decoration: InputDecoration(
+                      hintText: context.tr('unitPrice'),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Text(
                   formatMoney(item.total, currency, lang),
-                  style: theme.textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ],
             ),
@@ -856,8 +932,9 @@ class _ItemCard extends StatelessWidget {
                   width: 100,
                   child: TextField(
                     controller: item.tax,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     onChanged: (_) => onChanged(),
                     decoration: InputDecoration(
                       hintText: context.tr('taxPct'),
@@ -870,7 +947,8 @@ class _ItemCard extends StatelessWidget {
                   child: Text(
                     context.tr('lineTaxHint'),
                     style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant),
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ],
@@ -888,14 +966,17 @@ class _ItemCard extends StatelessWidget {
                         height: 44,
                         fit: BoxFit.cover,
                         errorBuilder: (_, _, _) => Icon(
-                            Icons.broken_image_outlined,
-                            color: theme.colorScheme.onSurfaceVariant),
+                          Icons.broken_image_outlined,
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                     IconButton(
                       tooltip: context.tr('itemPhotoRemove'),
-                      icon: Icon(Icons.delete_outline_rounded,
-                          color: theme.colorScheme.error),
+                      icon: Icon(
+                        Icons.delete_outline_rounded,
+                        color: theme.colorScheme.error,
+                      ),
                       onPressed: onRemoveImage,
                     ),
                   ] else
@@ -939,23 +1020,29 @@ class _TotalsPreview extends StatelessWidget {
     final lang = Localizations.localeOf(context).languageCode;
 
     Widget row(String label, double value, {bool bold = false}) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 3),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(label,
-                  style: bold
-                      ? theme.textTheme.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w800)
-                      : theme.textTheme.bodyMedium),
-              Text(formatMoney(value, currency, lang),
-                  style: bold
-                      ? theme.textTheme.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w800)
-                      : theme.textTheme.bodyMedium),
-            ],
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            label,
+            style: bold
+                ? theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  )
+                : theme.textTheme.bodyMedium,
           ),
-        );
+          Text(
+            formatMoney(value, currency, lang),
+            style: bold
+                ? theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  )
+                : theme.textTheme.bodyMedium,
+          ),
+        ],
+      ),
+    );
 
     return Card(
       color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),

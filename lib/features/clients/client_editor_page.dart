@@ -36,20 +36,22 @@ class _ClientEditorPageState extends ConsumerState<ClientEditorPage> {
 
   void _save() {
     if (_name.text.trim().isEmpty && _company.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.tr('clientRequired'))));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.tr('clientRequired'))));
       return;
     }
     final ctrl = ref.read(appProvider.notifier);
-    ctrl.saveClient(Client(
-      id: widget.clientId ?? '',
-      name: _name.text.trim(),
-      company: _company.text.trim(),
-      email: _email.text.trim(),
-      phone: _phone.text.trim(),
-      address: _address.text.trim(),
-      notes: _notes.text.trim(),
-    ));
+    ctrl.saveClient(
+      Client(
+        id: widget.clientId ?? '',
+        name: _name.text.trim(),
+        company: _company.text.trim(),
+        email: _email.text.trim(),
+        phone: _phone.text.trim(),
+        address: _address.text.trim(),
+        notes: _notes.text.trim(),
+      ),
+    );
     context.pop();
   }
 
@@ -77,14 +79,15 @@ class _ClientEditorPageState extends ConsumerState<ClientEditorPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-            context.tr(existing == null ? 'addClient' : 'editClient')),
+        title: Text(context.tr(existing == null ? 'addClient' : 'editClient')),
         actions: [
           if (existing != null)
             IconButton(
               tooltip: context.tr('delete'),
-              icon: Icon(Icons.delete_outline_rounded,
-                  color: theme.colorScheme.error),
+              icon: Icon(
+                Icons.delete_outline_rounded,
+                color: theme.colorScheme.error,
+              ),
               onPressed: () async {
                 final confirm = await showDialog<bool>(
                   context: context,
@@ -165,14 +168,21 @@ class _ClientEditorPageState extends ConsumerState<ClientEditorPage> {
             ),
             if (docs.isNotEmpty) ...[
               const SizedBox(height: 24),
-              Text(context.tr('tabDocuments'),
-                  style: theme.textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w700)),
+              Text(
+                context.tr('tabDocuments'),
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               const SizedBox(height: 8),
-              ...docs.take(10).map((d) => Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: DocumentTile(doc: d),
-                  )),
+              ...docs
+                  .take(10)
+                  .map(
+                    (d) => Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: DocumentTile(doc: d),
+                    ),
+                  ),
             ],
           ],
         ),

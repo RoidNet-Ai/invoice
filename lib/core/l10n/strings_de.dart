@@ -36,8 +36,7 @@ const Map<String, String> deStrings = {
       'Erstelle deine erste Rechnung in weniger als einer Minute.',
   'viewAll': 'Alle anzeigen',
   'setupBusinessTitle': 'Unternehmen einrichten',
-  'setupBusinessBody':
-      'Füge Name, Logo und Daten hinzu, damit jede Rechnung professionell aussieht.',
+  'setupBusinessBody': 'Füge Name, Logo und Daten hinzu, damit jede Rechnung professionell aussieht.',
   'setupBusinessAction': 'Jetzt einrichten',
 
   // Documents
@@ -110,8 +109,7 @@ const Map<String, String> deStrings = {
   'save': 'Speichern',
   'saveDraft': 'Entwurf speichern',
   'previewPdf': 'PDF-Vorschau',
-  'editorMissingItems':
-      'Füge mindestens eine Position mit Beschreibung hinzu.',
+  'editorMissingItems': 'Füge mindestens eine Position mit Beschreibung hinzu.',
   'editorMissingNumber': 'Belegnummer fehlt.',
 
   // Document actions
@@ -169,8 +167,7 @@ const Map<String, String> deStrings = {
   'editCatalogItem': 'Artikel bearbeiten',
   'itemName': 'Artikelname',
   'noItemsYet': 'Noch keine gespeicherten Artikel',
-  'noItemsBody':
-      'Speichere deine Produkte oder Dienstleistungen einmal und verwende sie auf jeder Rechnung wieder.',
+  'noItemsBody': 'Speichere deine Produkte oder Dienstleistungen einmal und verwende sie auf jeder Rechnung wieder.',
   'itemRequired': 'Artikelname ist erforderlich.',
   'deleteItemTitle': 'Artikel löschen?',
 
@@ -205,8 +202,7 @@ const Map<String, String> deStrings = {
   'rateApp': 'App bewerten',
   'shareApp': 'Mit Freunden teilen',
   'shareSubject': 'Schau dir {name} an',
-  'shareText':
-      'Erstelle professionelle Rechnungen, Angebote und Quittungen mit {name}:\n{url}',
+  'shareText': 'Erstelle professionelle Rechnungen, Angebote und Quittungen mit {name}:\n{url}',
   'feedback': 'Feedback senden',
   'feedbackHint': 'Schreibe hier deinen Vorschlag oder dein Problem…',
   'send': 'Senden',
@@ -254,6 +250,10 @@ const Map<String, String> deStrings = {
   'accentColor': 'Akzentfarbe',
   'pdfLanguage': 'PDF-Sprache',
   'pdfLangAuto': 'Wie die App',
+  'pageSize': 'Seitengröße',
+  'pageSizeAuto': 'Automatisch je nach Land',
+  'pageSizeA4': 'A4',
+  'pageSizeLetter': 'US Letter',
   'templateClassic': 'Klassisch',
   'templateModern': 'Modern',
   'templateMinimal': 'Minimal',
@@ -275,14 +275,12 @@ const Map<String, String> deStrings = {
   'importConfirmBody':
       'Der Import ersetzt ALLE aktuellen Belege, Kunden und Einstellungen.',
   'importAction': 'Ersetzen und importieren',
-  'noLockinNote':
-      'Deine Daten gehören dir. Exportiere sie jederzeit, ohne Konto, alles funktioniert offline.',
+  'noLockinNote': 'Deine Daten gehören dir. Exportiere sie jederzeit, ohne Konto, alles funktioniert offline.',
 
   // Premium
   'premiumTitle': 'Premium',
   'premiumComingSoon': 'Abos kommen bald',
-  'premiumBody':
-      'Derzeit sind alle Funktionen kostenlos und funktionieren vollständig offline. Premium unterstützt die Entwicklung und bringt Extras wie Cloud-Synchronisierung.',
+  'premiumBody': 'Derzeit sind alle Funktionen kostenlos und funktionieren vollständig offline. Premium unterstützt die Entwicklung und bringt Extras wie Cloud-Synchronisierung.',
   'premiumFreeNote': 'Alles, was du heute siehst, bleibt kostenlos.',
 
   // PDF
@@ -353,8 +351,7 @@ const Map<String, String> deStrings = {
   'repeatYearly': 'Jährlich',
   'recurringTitle': 'Wiederkehrende Rechnungen',
   'recurringSettingsSub': 'Wiederholungsrechnungen automatisch erstellen',
-  'recurringEmpty':
-      'Noch keine wiederkehrenden Rechnungen. Öffne eine Rechnung und wähle „Wiederholen…“, um einen Kunden regelmäßig abzurechnen.',
+  'recurringEmpty': 'Noch keine wiederkehrenden Rechnungen. Öffne eine Rechnung und wähle „Wiederholen…“, um einen Kunden regelmäßig abzurechnen.',
   'recurringSub': '{freq} · nächste {date} · {total}',
   'recurringCreated': 'Wiederkehrende Rechnung geplant',
 
@@ -362,16 +359,14 @@ const Map<String, String> deStrings = {
   'remindersTitle': 'Fälligkeitserinnerungen',
   'remindersSub':
       'Benachrichtigen, wenn Rechnungen fällig oder überfällig sind',
-  'remindersDenied':
-      'Benachrichtigungen sind für diese App deaktiviert. Aktiviere sie in den Systemeinstellungen, um Erinnerungen zu nutzen.',
+  'remindersDenied': 'Benachrichtigungen sind für diese App deaktiviert. Aktiviere sie in den Systemeinstellungen, um Erinnerungen zu nutzen.',
   'notifDueTitle': 'Rechnung heute fällig',
   'notifDueBody': 'Rechnung {number} für {client} ist heute fällig.',
   'notifOverdueTitle': 'Rechnung überfällig',
   'notifOverdueBody': 'Rechnung {number} für {client} ist noch unbezahlt.',
   // Onboarding & paywall
   'onboardingWelcomeTitle': 'Professionell aussehen, schneller bezahlt werden',
-  'onboardingWelcomeBody':
-      'Rechnungen, Angebote und Quittungen als elegante PDFs in unter einer Minute - offline, ohne Konto.',
+  'onboardingWelcomeBody': 'Rechnungen, Angebote und Quittungen als elegante PDFs in unter einer Minute - offline, ohne Konto.',
   'onboardingBusinessTitle': 'Was beschreibt deine Arbeit?',
   'bizFreelancer': 'Freelancer / Solo',
   'bizAgency': 'Agentur oder Studio',
@@ -397,23 +392,19 @@ const Map<String, String> deStrings = {
   'perWeekEquiv': '{price} pro Woche',
   'perMonthEquiv': '{price} pro Monat',
   'trialBadge': '7 Tage gratis',
-  'trialLine':
-      '{days} Tage gratis, danach {price}/Jahr. Wir erinnern dich, bevor der Test endet.',
+  'trialLine': '{days} Tage gratis, danach {price}/Jahr. Wir erinnern dich, bevor der Test endet.',
   'mostPopular': 'Am beliebtesten',
   'morePlans': 'Weitere Pläne',
   'oneTimePayment': 'Einmalzahlung, für immer deins',
   'paywallCta': 'Weiter',
   'paywallRestore': 'Käufe wiederherstellen',
-  'paywallLegal':
-      'Die Zahlung erfolgt über dein Store-Konto. Abos verlängern sich automatisch, bis du sie in den Store-Einstellungen kündigst.',
+  'paywallLegal': 'Die Zahlung erfolgt über dein Store-Konto. Abos verlängern sich automatisch, bis du sie in den Store-Einstellungen kündigst.',
   'welcomeTitle': 'Willkommensangebot',
-  'welcomeBody':
-      'Starte Pro jährlich für {price} - ein spezieller Preis am ersten Tag für neue Nutzer.',
+  'welcomeBody': 'Starte Pro jährlich für {price} - ein spezieller Preis am ersten Tag für neue Nutzer.',
   'welcomeCta': 'Angebot sichern',
   'welcomeDecline': 'Nicht jetzt',
   'freeLimitTitle': 'Gratis-Limit erreicht',
-  'freeLimitBody':
-      'Der Gratis-Tarif umfasst {count} Rechnungen pro Monat. Upgrade für unbegrenzte Belege.',
+  'freeLimitBody': 'Der Gratis-Tarif umfasst {count} Rechnungen pro Monat. Upgrade für unbegrenzte Belege.',
   'restoreDone': 'Käufe wiederhergestellt.',
   'restoreNone': 'Keine früheren Käufe gefunden.',
   'purchaseFailed': 'Der Kauf konnte nicht abgeschlossen werden.',

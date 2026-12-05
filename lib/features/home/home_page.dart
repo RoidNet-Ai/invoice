@@ -44,10 +44,11 @@ class HomePage extends ConsumerWidget {
               app.business.name.isEmpty
                   ? greeting
                   : lang == 'ar'
-                      ? '$greeting، ${app.business.name}'
-                      : '$greeting, ${app.business.name}',
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700),
+                  ? '$greeting، ${app.business.name}'
+                  : '$greeting, ${app.business.name}',
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: 16),
             if (needsSetup)
@@ -58,12 +59,17 @@ class HomePage extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(context.tr('setupBusinessTitle'),
-                          style: theme.textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w700)),
+                      Text(
+                        context.tr('setupBusinessTitle'),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       const SizedBox(height: 4),
-                      Text(context.tr('setupBusinessBody'),
-                          style: theme.textTheme.bodyMedium),
+                      Text(
+                        context.tr('setupBusinessBody'),
+                        style: theme.textTheme.bodyMedium,
+                      ),
                       const SizedBox(height: 12),
                       FilledButton(
                         onPressed: () => context.push('/settings/business'),
@@ -80,7 +86,10 @@ class HomePage extends ConsumerWidget {
                   child: _StatCard(
                     label: context.tr('outstanding'),
                     value: formatMoneyCompact(
-                        outstandingTotal(app), currency, lang),
+                      outstandingTotal(app),
+                      currency,
+                      lang,
+                    ),
                     icon: Icons.schedule_rounded,
                     color: theme.colorScheme.primary,
                   ),
@@ -89,8 +98,11 @@ class HomePage extends ConsumerWidget {
                 Expanded(
                   child: _StatCard(
                     label: context.tr('overdue'),
-                    value:
-                        formatMoneyCompact(overdueTotal(app), currency, lang),
+                    value: formatMoneyCompact(
+                      overdueTotal(app),
+                      currency,
+                      lang,
+                    ),
                     icon: Icons.warning_amber_rounded,
                     color: theme.colorScheme.error,
                   ),
@@ -103,8 +115,11 @@ class HomePage extends ConsumerWidget {
                 Expanded(
                   child: _StatCard(
                     label: context.tr('paidThisMonth'),
-                    value:
-                        formatMoneyCompact(paidThisMonth(app), currency, lang),
+                    value: formatMoneyCompact(
+                      paidThisMonth(app),
+                      currency,
+                      lang,
+                    ),
                     icon: Icons.payments_outlined,
                     color: paidColor(context),
                   ),
@@ -121,9 +136,12 @@ class HomePage extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 24),
-            Text(context.tr('quickActions'),
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              context.tr('quickActions'),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 8),
             Row(
               children: [
@@ -188,9 +206,12 @@ class HomePage extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(context.tr('recentDocuments'),
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  context.tr('recentDocuments'),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 if (app.documents.isNotEmpty)
                   TextButton(
                     onPressed: () => context.go('/documents'),
@@ -205,17 +226,22 @@ class HomePage extends ConsumerWidget {
                   padding: const EdgeInsets.all(24),
                   child: Column(
                     children: [
-                      Icon(Icons.description_outlined,
-                          size: 48,
-                          color: theme.colorScheme.onSurfaceVariant),
+                      Icon(
+                        Icons.description_outlined,
+                        size: 48,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                       const SizedBox(height: 12),
-                      Text(context.tr('noDocumentsYet'),
-                          style: theme.textTheme.titleMedium),
+                      Text(
+                        context.tr('noDocumentsYet'),
+                        style: theme.textTheme.titleMedium,
+                      ),
                       const SizedBox(height: 4),
                       Text(
                         context.tr('createFirstDocument'),
                         style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant),
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -223,10 +249,14 @@ class HomePage extends ConsumerWidget {
                 ),
               )
             else
-              ...app.documents.take(5).map((d) => Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: DocumentTile(doc: d),
-                  )),
+              ...app.documents
+                  .take(5)
+                  .map(
+                    (d) => Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: DocumentTile(doc: d),
+                    ),
+                  ),
           ],
         ),
       ),
@@ -258,14 +288,20 @@ class _StatCard extends StatelessWidget {
           children: [
             Icon(icon, color: color, size: 22),
             const SizedBox(height: 8),
-            Text(value,
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w800),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis),
-            Text(label,
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            Text(
+              value,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              label,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
           ],
         ),
       ),
@@ -274,8 +310,11 @@ class _StatCard extends StatelessWidget {
 }
 
 class _QuickAction extends StatelessWidget {
-  const _QuickAction(
-      {required this.icon, required this.label, required this.onTap});
+  const _QuickAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   final IconData icon;
   final String label;
@@ -294,11 +333,13 @@ class _QuickAction extends StatelessWidget {
             children: [
               Icon(icon, color: theme.colorScheme.primary, size: 26),
               const SizedBox(height: 6),
-              Text(label,
-                  style: theme.textTheme.labelLarge,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis),
+              Text(
+                label,
+                style: theme.textTheme.labelLarge,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ],
           ),
         ),

@@ -2,8 +2,13 @@ import 'package:intl/intl.dart';
 
 /// Currency metadata: ISO code, symbol and localized display name.
 class CurrencyInfo {
-  const CurrencyInfo(this.code, this.symbol, this.nameEn, this.nameAr,
-      {this.decimals = 2});
+  const CurrencyInfo(
+    this.code,
+    this.symbol,
+    this.nameEn,
+    this.nameAr, {
+    this.decimals = 2,
+  });
 
   final String code;
   final String symbol;
@@ -58,7 +63,12 @@ const List<CurrencyInfo> kCurrencies = [
   CurrencyInfo('AFN', '؋', 'Afghan Afghani', 'أفغاني أفغانستان'),
   CurrencyInfo('ALL', 'L', 'Albanian Lek', 'لك ألباني'),
   CurrencyInfo('AMD', '֏', 'Armenian Dram', 'درام أرميني'),
-  CurrencyInfo('ANG', 'ƒ', 'Netherlands Antillean Guilder', 'غيلدر الأنتيل الهولندية'),
+  CurrencyInfo(
+    'ANG',
+    'ƒ',
+    'Netherlands Antillean Guilder',
+    'غيلدر الأنتيل الهولندية',
+  ),
   CurrencyInfo('AOA', 'Kz', 'Angolan Kwanza', 'كوانزا أنغولي'),
   CurrencyInfo('ARS', r'AR$', 'Argentine Peso', 'بيزو أرجنتيني'),
   CurrencyInfo('AWG', 'ƒ', 'Aruban Florin', 'فلورن أروبي'),
@@ -100,7 +110,13 @@ const List<CurrencyInfo> kCurrencies = [
   CurrencyInfo('HNL', 'L', 'Honduran Lempira', 'لمبيرا هندوراسي'),
   CurrencyInfo('HTG', 'G', 'Haitian Gourde', 'غورد هايتي'),
   CurrencyInfo('HUF', 'Ft', 'Hungarian Forint', 'فورنت مجري', decimals: 0),
-  CurrencyInfo('IDR', 'Rp', 'Indonesian Rupiah', 'روبية إندونيسية', decimals: 0),
+  CurrencyInfo(
+    'IDR',
+    'Rp',
+    'Indonesian Rupiah',
+    'روبية إندونيسية',
+    decimals: 0,
+  ),
   CurrencyInfo('ILS', '₪', 'Israeli Shekel', 'شيكل إسرائيلي'),
   CurrencyInfo('ISK', 'kr', 'Icelandic Krona', 'كرونة آيسلندية', decimals: 0),
   CurrencyInfo('JMD', r'J$', 'Jamaican Dollar', 'دولار جامايكي'),
@@ -132,9 +148,20 @@ const List<CurrencyInfo> kCurrencies = [
   CurrencyInfo('NZD', r'NZ$', 'New Zealand Dollar', 'دولار نيوزيلندي'),
   CurrencyInfo('PAB', 'B/.', 'Panamanian Balboa', 'بالبوا بنمي'),
   CurrencyInfo('PEN', 'S/', 'Peruvian Sol', 'سول بيروفي'),
-  CurrencyInfo('PGK', 'K', 'Papua New Guinean Kina', 'كينا بابوا غينيا الجديدة'),
+  CurrencyInfo(
+    'PGK',
+    'K',
+    'Papua New Guinean Kina',
+    'كينا بابوا غينيا الجديدة',
+  ),
   CurrencyInfo('PHP', '₱', 'Philippine Peso', 'بيزو فلبيني'),
-  CurrencyInfo('PYG', '₲', 'Paraguayan Guarani', 'غواراني باراغواي', decimals: 0),
+  CurrencyInfo(
+    'PYG',
+    '₲',
+    'Paraguayan Guarani',
+    'غواراني باراغواي',
+    decimals: 0,
+  ),
   CurrencyInfo('RON', 'lei', 'Romanian Leu', 'ليو روماني'),
   CurrencyInfo('RSD', 'дин', 'Serbian Dinar', 'دينار صربي'),
   CurrencyInfo('RWF', 'FRw', 'Rwandan Franc', 'فرنك رواندي', decimals: 0),
@@ -151,7 +178,12 @@ const List<CurrencyInfo> kCurrencies = [
   CurrencyInfo('TJS', 'SM', 'Tajikistani Somoni', 'سوموني طاجيكي'),
   CurrencyInfo('TMT', 'm', 'Turkmenistani Manat', 'مانات تركماني'),
   CurrencyInfo('TOP', r'T$', 'Tongan Paanga', 'بانغا تونغي'),
-  CurrencyInfo('TTD', r'TT$', 'Trinidad and Tobago Dollar', 'دولار ترينيداد وتوباغو'),
+  CurrencyInfo(
+    'TTD',
+    r'TT$',
+    'Trinidad and Tobago Dollar',
+    'دولار ترينيداد وتوباغو',
+  ),
   CurrencyInfo('TWD', r'NT$', 'New Taiwan Dollar', 'دولار تايواني'),
   CurrencyInfo('TZS', 'TSh', 'Tanzanian Shilling', 'شلن تنزاني', decimals: 0),
   CurrencyInfo('UAH', '₴', 'Ukrainian Hryvnia', 'هريفنيا أوكرانية'),
@@ -162,18 +194,30 @@ const List<CurrencyInfo> kCurrencies = [
   CurrencyInfo('VND', '₫', 'Vietnamese Dong', 'دونغ فيتنامي', decimals: 0),
   CurrencyInfo('VUV', 'VT', 'Vanuatu Vatu', 'فاتو فانواتي', decimals: 0),
   CurrencyInfo('WST', 'T', 'Samoan Tala', 'تالا ساموانية'),
-  CurrencyInfo('XAF', 'FCFA', 'Central African CFA Franc', 'فرنك وسط أفريقي', decimals: 0),
+  CurrencyInfo(
+    'XAF',
+    'FCFA',
+    'Central African CFA Franc',
+    'فرنك وسط أفريقي',
+    decimals: 0,
+  ),
   CurrencyInfo('XCD', r'EC$', 'East Caribbean Dollar', 'دولار شرق الكاريبي'),
-  CurrencyInfo('XOF', 'CFA', 'West African CFA Franc', 'فرنك غرب أفريقي', decimals: 0),
+  CurrencyInfo(
+    'XOF',
+    'CFA',
+    'West African CFA Franc',
+    'فرنك غرب أفريقي',
+    decimals: 0,
+  ),
   CurrencyInfo('XPF', '₣', 'CFP Franc', 'فرنك المحيط الهادئ', decimals: 0),
   CurrencyInfo('ZMW', 'ZK', 'Zambian Kwacha', 'كواشا زامبي'),
   CurrencyInfo('ZWG', 'ZiG', 'Zimbabwe Gold', 'ذهب زيمبابوي'),
 ];
 
 CurrencyInfo currencyInfo(String code) => kCurrencies.firstWhere(
-      (c) => c.code == code,
-      orElse: () => CurrencyInfo(code, code, code, code),
-    );
+  (c) => c.code == code,
+  orElse: () => CurrencyInfo(code, code, code, code),
+);
 
 /// Formats [amount] in [currencyCode] for [languageCode], e.g. `$1,250.00`
 /// or `١٬٢٥٠٫٠٠ ر.س` depending on locale digits settings.
@@ -190,7 +234,11 @@ String formatMoney(double amount, String currencyCode, String languageCode) {
 }
 
 /// Compact money format without decimals when the value is whole.
-String formatMoneyCompact(double amount, String currencyCode, String languageCode) {
+String formatMoneyCompact(
+  double amount,
+  String currencyCode,
+  String languageCode,
+) {
   final info = currencyInfo(currencyCode);
   final locale = languageCode == 'ar' ? 'ar' : 'en';
   final hasFraction = amount != amount.roundToDouble();
@@ -209,8 +257,8 @@ String formatDate(String key, String languageCode) {
     final d = DateTime(p[0], p[1], p[2]);
     const locales = {'en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'};
     return DateFormat.yMMMd(
-            locales.contains(languageCode) ? languageCode : 'en')
-        .format(d);
+      locales.contains(languageCode) ? languageCode : 'en',
+    ).format(d);
   } catch (_) {
     return key;
   }

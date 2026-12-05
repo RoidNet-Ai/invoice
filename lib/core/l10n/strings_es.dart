@@ -166,8 +166,7 @@ const Map<String, String> esStrings = {
   'editCatalogItem': 'Editar artículo',
   'itemName': 'Nombre del artículo',
   'noItemsYet': 'Aún no hay artículos guardados',
-  'noItemsBody':
-      'Guarda tus productos o servicios una vez y reutilízalos en cada factura.',
+  'noItemsBody': 'Guarda tus productos o servicios una vez y reutilízalos en cada factura.',
   'itemRequired': 'Se requiere el nombre del artículo.',
   'deleteItemTitle': '¿Eliminar artículo?',
 
@@ -251,6 +250,10 @@ const Map<String, String> esStrings = {
   'accentColor': 'Color de acento',
   'pdfLanguage': 'Idioma del PDF',
   'pdfLangAuto': 'Igual que la app',
+  'pageSize': 'Tamaño de página',
+  'pageSizeAuto': 'Automático según el país',
+  'pageSizeA4': 'A4',
+  'pageSizeLetter': 'US Letter',
   'templateClassic': 'Clásica',
   'templateModern': 'Moderna',
   'templateMinimal': 'Minimalista',
@@ -269,17 +272,14 @@ const Map<String, String> esStrings = {
   'importDone': 'Datos restaurados correctamente',
   'importFailed': 'No se pudo leer ese archivo de copia',
   'importConfirmTitle': '¿Reemplazar los datos actuales?',
-  'importConfirmBody':
-      'La importación reemplaza TODOS los documentos, clientes y ajustes actuales.',
+  'importConfirmBody': 'La importación reemplaza TODOS los documentos, clientes y ajustes actuales.',
   'importAction': 'Reemplazar e importar',
-  'noLockinNote':
-      'Tus datos son tuyos. Expórtalos cuando quieras, sin cuenta y todo funciona sin conexión.',
+  'noLockinNote': 'Tus datos son tuyos. Expórtalos cuando quieras, sin cuenta y todo funciona sin conexión.',
 
   // Premium
   'premiumTitle': 'Premium',
   'premiumComingSoon': 'Las suscripciones llegarán pronto',
-  'premiumBody':
-      'Ahora mismo todas las funciones son gratuitas y funcionan sin conexión. Premium apoyará el desarrollo y añadirá extras como la sincronización en la nube.',
+  'premiumBody': 'Ahora mismo todas las funciones son gratuitas y funcionan sin conexión. Premium apoyará el desarrollo y añadirá extras como la sincronización en la nube.',
   'premiumFreeNote': 'Todo lo que ves hoy seguirá siendo gratuito.',
 
   // PDF
@@ -350,24 +350,21 @@ const Map<String, String> esStrings = {
   'repeatYearly': 'Cada año',
   'recurringTitle': 'Facturas recurrentes',
   'recurringSettingsSub': 'Crear facturas repetidas automáticamente',
-  'recurringEmpty':
-      'Aún no hay facturas recurrentes. Abre una factura y elige "Repetir…" para facturar a un cliente periódicamente.',
+  'recurringEmpty': 'Aún no hay facturas recurrentes. Abre una factura y elige "Repetir…" para facturar a un cliente periódicamente.',
   'recurringSub': '{freq} · próxima {date} · {total}',
   'recurringCreated': 'Factura recurrente programada',
 
   // Reminders
   'remindersTitle': 'Recordatorios de vencimiento',
   'remindersSub': 'Avisarme cuando las facturas venzan o estén vencidas',
-  'remindersDenied':
-      'Las notificaciones están desactivadas para esta app. Actívalas en los ajustes del sistema para usar recordatorios.',
+  'remindersDenied': 'Las notificaciones están desactivadas para esta app. Actívalas en los ajustes del sistema para usar recordatorios.',
   'notifDueTitle': 'Factura vence hoy',
   'notifDueBody': 'La factura {number} de {client} vence hoy.',
   'notifOverdueTitle': 'Factura vencida',
   'notifOverdueBody': 'La factura {number} de {client} sigue sin pagarse.',
   // Onboarding & paywall
   'onboardingWelcomeTitle': 'Cobra antes, con imagen profesional',
-  'onboardingWelcomeBody':
-      'Facturas, presupuestos y recibos en PDF impecables en menos de un minuto, sin conexión y sin cuenta.',
+  'onboardingWelcomeBody': 'Facturas, presupuestos y recibos en PDF impecables en menos de un minuto, sin conexión y sin cuenta.',
   'onboardingBusinessTitle': '¿Qué describe tu trabajo?',
   'bizFreelancer': 'Autónomo / freelance',
   'bizAgency': 'Agencia o estudio',
@@ -393,29 +390,24 @@ const Map<String, String> esStrings = {
   'perWeekEquiv': '{price} por semana',
   'perMonthEquiv': '{price} por mes',
   'trialBadge': '7 días gratis',
-  'trialLine':
-      '{days} días gratis, luego {price}/año. Te recordamos antes de que termine la prueba.',
+  'trialLine': '{days} días gratis, luego {price}/año. Te recordamos antes de que termine la prueba.',
   'mostPopular': 'Más popular',
   'morePlans': 'Más planes',
   'oneTimePayment': 'Pago único, tuyo para siempre',
   'paywallCta': 'Continuar',
   'paywallRestore': 'Restaurar compras',
-  'paywallLegal':
-      'El pago se carga a tu cuenta de la tienda. Las suscripciones se renuevan automáticamente hasta que las canceles en los ajustes de la tienda.',
+  'paywallLegal': 'El pago se carga a tu cuenta de la tienda. Las suscripciones se renuevan automáticamente hasta que las canceles en los ajustes de la tienda.',
   'welcomeTitle': 'Oferta de bienvenida',
-  'welcomeBody':
-      'Empieza Pro anual por {price}: un precio especial de primer día para usuarios nuevos.',
+  'welcomeBody': 'Empieza Pro anual por {price}: un precio especial de primer día para usuarios nuevos.',
   'welcomeCta': 'Aprovechar oferta',
   'welcomeDecline': 'Ahora no',
   'freeLimitTitle': 'Límite gratuito alcanzado',
-  'freeLimitBody':
-      'El plan gratuito incluye {count} facturas al mes. Mejora para documentos ilimitados.',
+  'freeLimitBody': 'El plan gratuito incluye {count} facturas al mes. Mejora para documentos ilimitados.',
   'restoreDone': 'Compras restauradas.',
   'restoreNone': 'No se encontraron compras anteriores.',
   'purchaseFailed': 'No se pudo completar la compra.',
   'proActive': 'Pro activo',
   'proActiveSub': 'Documentos ilimitados, sin marca de agua ni anuncios.',
   'trialReminderTitle': 'Tu prueba Pro termina pronto',
-  'trialReminderBody':
-      'Tu prueba gratuita termina mañana. Gestiónala en tu cuenta de la tienda.',
+  'trialReminderBody': 'Tu prueba gratuita termina mañana. Gestiónala en tu cuenta de la tienda.',
 };

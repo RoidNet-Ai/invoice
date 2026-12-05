@@ -29,11 +29,14 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
     await file.writeAsString(csv);
     if (!context.mounted) return;
     final box = context.findRenderObject() as RenderBox?;
-    await SharePlus.instance.share(ShareParams(
-      files: [XFile(file.path)],
-      sharePositionOrigin:
-          box == null ? null : box.localToGlobal(Offset.zero) & box.size,
-    ));
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(file.path)],
+        sharePositionOrigin: box == null
+            ? null
+            : box.localToGlobal(Offset.zero) & box.size,
+      ),
+    );
   }
 
   @override
@@ -63,17 +66,21 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
             showSelectedIcon: false,
             segments: [
               ButtonSegment(
-                  value: ReportPeriod.thisMonth,
-                  label: Text(context.tr('periodThisMonth'))),
+                value: ReportPeriod.thisMonth,
+                label: Text(context.tr('periodThisMonth')),
+              ),
               ButtonSegment(
-                  value: ReportPeriod.lastMonth,
-                  label: Text(context.tr('periodLastMonth'))),
+                value: ReportPeriod.lastMonth,
+                label: Text(context.tr('periodLastMonth')),
+              ),
               ButtonSegment(
-                  value: ReportPeriod.thisYear,
-                  label: Text(context.tr('periodThisYear'))),
+                value: ReportPeriod.thisYear,
+                label: Text(context.tr('periodThisYear')),
+              ),
               ButtonSegment(
-                  value: ReportPeriod.allTime,
-                  label: Text(context.tr('periodAllTime'))),
+                value: ReportPeriod.allTime,
+                label: Text(context.tr('periodAllTime')),
+              ),
             ],
             selected: {_period},
             onSelectionChanged: (s) => setState(() => _period = s.first),
@@ -83,9 +90,12 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 48),
               child: Center(
-                child: Text(context.tr('reportEmpty'),
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant)),
+                child: Text(
+                  context.tr('reportEmpty'),
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
               ),
             )
           else
@@ -95,9 +105,12 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
             ],
           if (totals.isNotEmpty) ...[
             const SizedBox(height: 12),
-            Text(context.tr('perClient'),
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              context.tr('perClient'),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 8),
             for (final currency in totals.keys)
               ..._clientTiles(context, docs, currency, lang),
@@ -107,44 +120,59 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
     );
   }
 
-  List<Widget> _clientTiles(BuildContext context, List<dynamic> docs,
-      String currency, String lang) {
+  List<Widget> _clientTiles(
+    BuildContext context,
+    List<dynamic> docs,
+    String currency,
+    String lang,
+  ) {
     final theme = Theme.of(context);
     final clients = perClient(docs.cast(), currency);
     return [
       for (final c in clients)
         Card(
           child: ListTile(
-            title: Text(c.name,
-                style: theme.textTheme.titleSmall
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            title: Text(
+              c.name,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             subtitle: Text(
-                context.tr(
-                  Localizations.localeOf(context).languageCode == 'ar'
-                      ? (c.count == 1
+              context.tr(
+                Localizations.localeOf(context).languageCode == 'ar'
+                    ? (c.count == 1
                           ? 'reportInvoiceCountOne'
                           : c.count == 2
-                              ? 'reportInvoiceCountTwo'
-                              : 'reportInvoiceCount')
-                      : (c.count == 1
+                          ? 'reportInvoiceCountTwo'
+                          : 'reportInvoiceCount')
+                    : (c.count == 1
                           ? 'reportInvoiceCountOne'
                           : 'reportInvoiceCount'),
-                  {'count': '${c.count}'},
-                ),
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                {'count': '${c.count}'},
+              ),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
             trailing: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(formatMoneyCompact(c.invoiced, currency, lang),
-                    style: theme.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w700)),
                 Text(
-                    context.tr('reportCollectedAmount',
-                        {'total': formatMoneyCompact(c.collected, currency, lang)}),
-                    style: theme.textTheme.bodySmall
-                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  formatMoneyCompact(c.invoiced, currency, lang),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  context.tr('reportCollectedAmount', {
+                    'total': formatMoneyCompact(c.collected, currency, lang),
+                  }),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
           ),
@@ -163,51 +191,74 @@ class _CurrencyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     Widget stat(String label, String value, {Color? color}) => Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(value,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w800, color: color),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis),
-              Text(label,
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            value,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-        );
+          Text(
+            label,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(totals.currency,
-                style: theme.textTheme.labelLarge
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-            const SizedBox(height: 8),
-            Row(children: [
-              stat(context.tr('reportInvoiced'),
-                  formatMoneyCompact(totals.invoiced, totals.currency, lang)),
-              stat(context.tr('reportCollected'),
-                  formatMoneyCompact(totals.collected, totals.currency, lang)),
-            ]),
-            const SizedBox(height: 12),
-            Row(children: [
-              stat(
-                  context.tr('reportOutstanding'),
-                  formatMoneyCompact(
-                      totals.outstanding, totals.currency, lang)),
-              stat(
-                context.tr('reportOverdueCount',
-                    {'count': '${totals.overdueCount}'}),
-                formatMoneyCompact(totals.overdueAmount, totals.currency, lang),
-                color: totals.overdueCount > 0
-                    ? theme.colorScheme.error
-                    : null,
+            Text(
+              totals.currency,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
               ),
-            ]),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                stat(
+                  context.tr('reportInvoiced'),
+                  formatMoneyCompact(totals.invoiced, totals.currency, lang),
+                ),
+                stat(
+                  context.tr('reportCollected'),
+                  formatMoneyCompact(totals.collected, totals.currency, lang),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                stat(
+                  context.tr('reportOutstanding'),
+                  formatMoneyCompact(totals.outstanding, totals.currency, lang),
+                ),
+                stat(
+                  context.tr('reportOverdueCount', {
+                    'count': '${totals.overdueCount}',
+                  }),
+                  formatMoneyCompact(
+                    totals.overdueAmount,
+                    totals.currency,
+                    lang,
+                  ),
+                  color: totals.overdueCount > 0
+                      ? theme.colorScheme.error
+                      : null,
+                ),
+              ],
+            ),
           ],
         ),
       ),

@@ -23,8 +23,8 @@ String statusLabel(BuildContext context, InvoiceDocument doc) {
 /// WCAG AA (4.5:1) against its tinted background.
 Color paidColor(BuildContext context) =>
     Theme.of(context).brightness == Brightness.light
-        ? const Color(0xFF1B5E20)
-        : const Color(0xFF81C784);
+    ? const Color(0xFF1B5E20)
+    : const Color(0xFF81C784);
 
 Color statusColor(BuildContext context, InvoiceDocument doc) {
   final scheme = Theme.of(context).colorScheme;
@@ -43,20 +43,20 @@ Color statusColor(BuildContext context, InvoiceDocument doc) {
 }
 
 String docTypeLabel(BuildContext context, DocType type) => switch (type) {
-      DocType.invoice => context.tr('typeInvoice'),
-      DocType.estimate => context.tr('typeEstimate'),
-      DocType.receipt => context.tr('typeReceipt'),
-      DocType.proforma => context.tr('typeProforma'),
-      DocType.purchaseOrder => context.tr('typePO'),
-    };
+  DocType.invoice => context.tr('typeInvoice'),
+  DocType.estimate => context.tr('typeEstimate'),
+  DocType.receipt => context.tr('typeReceipt'),
+  DocType.proforma => context.tr('typeProforma'),
+  DocType.purchaseOrder => context.tr('typePO'),
+};
 
 IconData docTypeIcon(DocType type) => switch (type) {
-      DocType.invoice => Icons.receipt_long_rounded,
-      DocType.estimate => Icons.request_quote_rounded,
-      DocType.receipt => Icons.payments_rounded,
-      DocType.proforma => Icons.article_outlined,
-      DocType.purchaseOrder => Icons.shopping_cart_outlined,
-    };
+  DocType.invoice => Icons.receipt_long_rounded,
+  DocType.estimate => Icons.request_quote_rounded,
+  DocType.receipt => Icons.payments_rounded,
+  DocType.proforma => Icons.article_outlined,
+  DocType.purchaseOrder => Icons.shopping_cart_outlined,
+};
 
 class DocumentTile extends StatelessWidget {
   const DocumentTile({super.key, required this.doc});
@@ -91,10 +91,11 @@ class DocumentTile extends StatelessWidget {
                       doc.clientName.isNotEmpty
                           ? doc.clientName
                           : (doc.clientCompany.isNotEmpty
-                              ? doc.clientCompany
-                              : doc.number),
-                      style: theme.textTheme.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w700),
+                                ? doc.clientCompany
+                                : doc.number),
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -102,7 +103,8 @@ class DocumentTile extends StatelessWidget {
                     Text(
                       '${docTypeLabel(context, doc.type)} ${doc.number} · ${formatDate(doc.issueDate, lang)}',
                       style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant),
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -115,13 +117,16 @@ class DocumentTile extends StatelessWidget {
                 children: [
                   Text(
                     formatMoney(doc.total, doc.currency, lang),
-                    style: theme.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w700),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   const SizedBox(height: 2),
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
                       color: color.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(8),

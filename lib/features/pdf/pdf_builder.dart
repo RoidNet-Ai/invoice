@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:intl/date_symbol_data_local.dart';
@@ -17,6 +18,17 @@ class PdfBuilder {
   PdfBuilder._();
 
   static bool _dateDataReady = false;
+
+  /// Letter for US/Canada-style locales when set to auto, A4 elsewhere.
+  static PdfPageFormat _pageFormat(String setting) {
+    if (setting == 'letter') return PdfPageFormat.letter;
+    if (setting == 'a4') return PdfPageFormat.a4;
+    const letterCountries = {'US', 'CA', 'MX', 'PH', 'CL', 'CO', 'VE', 'CR'};
+    final country = ui.PlatformDispatcher.instance.locale.countryCode;
+    return letterCountries.contains(country)
+        ? PdfPageFormat.letter
+        : PdfPageFormat.a4;
+  }
 
   static Future<pw.Font> _loadFont(String file) async {
     final dir = file.startsWith('Inter') ? 'inter' : 'almarai';
@@ -665,7 +677,7 @@ class PdfBuilder {
     pdf.addPage(
       pw.MultiPage(
         pageTheme: pw.PageTheme(
-          pageFormat: PdfPageFormat.a4,
+          pageFormat: _pageFormat(business.pageSize),
           margin: (isBold || isModern)
               ? pw.EdgeInsets.zero
               : pw.EdgeInsets.all(isCompact ? 28 : 40),
