@@ -1,1 +1,1 @@
-invoicing,bill,pdf,reminder,recurring,client,payment,expense,bookkeeping,tax,vat,statement,template
+invoice,estimate,receipt,billing,pdf,generator,maker,quote,bill,business

@@ -1,32 +1,34 @@
-Fatura Kesme & Makbuz - saniyeler içinde profesyonel fatura, teklif ve makbuz.
+🧾 Fatura Kesme & Teklif - fatura oluşturma, teklif hazırlama ve makbuz kesme tek uygulamada
 
-Tablolarla uğraşmadan telefonundan müşteriye satış yapmak isteyen serbest çalışanlar ve küçük işletmeler için tasarlandı. Kalemleri yazın, müşteriyi seçin, toplantıdan çıkmadan şık bir PDF paylaşın.
+Serbest çalışanlar, esnaflar ve küçük işletmeler için hazırlanan Fatura Kesme & Teklif ile profesyonel fatura, teklif ve makbuz saniyeler içinde elinizde. Hesap yok, internet şartı yok: uygulama tamamen çevrimdışı çalışır, verileriniz cihazınızda kalır.
 
-FATURALAMAK İÇİN HER ŞEY
+✅ Sınırsız fatura oluşturma, kayıt olmadan
+✅ Teklif hazırlayın, tek dokunuşla faturaya dönüştürün
+✅ Ödeme aldığınız an makbuz kesin
+✅ Logo, renk ve 6 PDF şablonu ile kendi markanız
+✅ Proforma fatura ve satın alma siparişi desteği
+✅ Tamamen çevrimdışı: sahada, dükkanda, yolda
 
-- Otomatik numaralandırma ile fatura, teklif ve makbuz
-- Teklifi tek dokunuşla faturaya dönüştürün
-- Kalem bazında KDV, indirim ve birim fiyat, siz yazarken hesaplanır
-- Doğru simgelerle 152 para birimi
-- Her PDF'de logonuz, firma bilgileriniz ve marka renginiz
+📄 Profesyonel Faturalar
 
-ÖDEMENİZİ ZAMANINDA ALIN
+Kalem bazında KDV oranları, indirim, kısmi ödeme ve otomatik numaralandırma ile fatura kesme hiç olmadığı kadar kolay. 152 para birimi (₺ dahil) doğru simge ve biçimle. Faturanıza ürün fotoğrafları ekleyin, müşteri imzasını cihazda alın ve online ödeme bağlantınızı PDF'e ekleyin. Paylaşmaya hazır PDF'i WhatsApp, e-posta veya yazıcı ile gönderin.
 
-- Fatura bazında vade, bakiye ve kısmi ödeme takibi
-- Vadesi gelen ve geçen faturalar için yerel hatırlatmalar
-- Takviminize göre otomatik yinelenen faturalar
-- Gelir, alacak ve gecikme raporları, CSV dışa aktarma
+✅ Kalem bazında farklı KDV oranları
+✅ Fotoğraflı kalemler ve imza alanı
+✅ PDF'de tıklanabilir online ödeme bağlantısı
+✅ Otomatik fatura, teklif ve makbuz numaralandırma
 
-VERİLERİNİZ SİZDE KALIR
+💼 Teklif, Makbuz ve Cari Yönetimi
 
-- Tamamen çevrimdışı çalışır, hesap ve kayıt gerekmez
-- Müşteriler ve kalemler tek dokunuşla tekrar kullanım için saklanır
-- Tüm verilerinizi dosya olarak yedekleyin ve geri yükleyin
-- Türkçe dahil 7 dilli arayüz
+Teklif gönderin, onaylanınca tek dokunuşla faturaya çevirin. Makbuzlar ödenen faturaya otomatik bağlanır. Rehberden müşteri içe aktarın; her müşterinin fatura, teklif ve makbuz geçmişi tek ekranda. Yinelenen faturalar takviminize göre otomatik oluşur, vade hatırlatmaları ödemeyi unutturmaz, raporlar gelir ve alacakları CSV ile dışa aktarır.
 
-Hız için tasarlandı: çoğu fatura bir dakikanın altında hazır. Müşteriniz temiz bir PDF alır, siz kimin ödediğini net görürsünüz.
+✅ Tekliften faturaya tek dokunuşla dönüşüm
+✅ Rehberden müşteri içe aktarma
+✅ Yinelenen faturalar ve vade hatırlatmaları
+✅ CSV dışa aktarma ile raporlar
 
-İndirin ve ilk faturanızı bugün gönderin.
+🔒 Verileriniz Sizde Kalır
 
-Destek: info@roidnet.com
-Kullanım Koşulları: https://roidnet.com/links/app-terms.html
+Hesap açmadan kullanın, yedekleme ve geri yükleme dosyası tamamen sizde. 7 dilde arayüz: Türkçe, Arapça, İngilizce, İspanyolca, Almanca, Fransızca ve Portekizce.
+
+İlk faturanızı bugün gönderin.

@@ -1,9 +1,11 @@
-Notre Première Version
+🎉 Notre Première Version
 
-- Factures, devis et reçus en PDF impeccables
-- Suivi des paiements avec échéances et acomptes
-- Factures récurrentes et rappels d'échéance
-- Rapports avec export CSV
-- 154 devises, 7 langues
-- Fonctionne hors ligne, sauvegarde et restauration
-- Si l'app vous plaît, une note sur l'App Store nous aide.
+✅ Factures, devis et reçus illimités
+⚡ 6 modèles de PDF, logo et couleurs de marque
+✨ Devis acceptés convertis en facture en un geste
+🧾 Reçus instantanés liés aux paiements
+🔁 Factures récurrentes et rappels d'échéance
+📊 Rapports avec export CSV
+🌍 Interface en 7 langues, langue du PDF par document
+🛠️ 100 % hors ligne, sauvegarde et restauration
+⭐ Vous aimez ? Votre note nous aide à grandir !

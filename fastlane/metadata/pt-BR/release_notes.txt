@@ -1,9 +1,11 @@
-Nossa Primeira Versão
+🎉 Nossa Primeira Versão
 
-- Recibos, orçamentos e faturas em PDF impecáveis
-- Controle de recebimentos com vencimentos e parciais
-- Faturas recorrentes e lembretes de vencimento
-- Relatórios com exportação CSV
-- 154 moedas, 7 idiomas
-- Funciona offline, com backup e restauração
-- Se gostar, uma avaliação na App Store nos ajuda a melhorar.
+✅ Recibos, orçamentos e faturas ilimitados
+⚡ 6 modelos de PDF, logo e cores da marca
+✨ Orçamentos aprovados viram fatura com um toque
+🧾 Recibos instantâneos ligados aos pagamentos
+🔁 Faturas recorrentes e lembretes de vencimento
+📊 Relatórios com exportação CSV
+🌍 Interface em 7 idiomas, idioma do PDF por documento
+🛠️ Funciona offline, com backup e restauração
+⭐ Gostou? Sua avaliação nos ajuda a crescer!

@@ -1,1 +1,1 @@
-autonomo,plantillas,iva,albaran,proforma,clientes,pagos,cobros,negocio,vencimiento
+factura,presupuesto,recibo,pdf,crear

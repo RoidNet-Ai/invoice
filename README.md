@@ -54,3 +54,5 @@ GENERATE_SCREENSHOTS=1 flutter test test/screenshots_test.dart --update-goldens
 ```
 
 Outputs to `test/goldens/` (git-ignored).
+
+iOS metadata: `fastlane/metadata/ios/<locale>/` is the canonical iOS source; top-level `fastlane/metadata/<locale>/` dirs are synced copies of it.

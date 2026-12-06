@@ -1,9 +1,11 @@
-Unsere Erste Version
+🎉 Unsere Erste Version
 
-- Rechnungen, Angebote und Quittungen als saubere PDFs
-- Zahlungsverfolgung mit Fälligkeiten und Teilzahlungen
-- Wiederkehrende Rechnungen und Fälligkeitserinnerungen
-- Berichte mit CSV-Export
-- 154 Währungen, 7 Sprachen
-- Komplett offline, mit Sicherung und Wiederherstellung
-- Wenn dir die App gefällt, hilft uns eine App-Store-Bewertung.
+✅ Unbegrenzt Rechnungen, Angebote & Quittungen
+⚡ 6 PDF-Vorlagen, Logo und Markenfarben
+✨ Angenommene Angebote per Fingertipp als Rechnung
+🧾 Sofortige Quittungen, mit Zahlungen verknüpft
+🔁 Wiederkehrende Rechnungen & Fälligkeitserinnerungen
+📊 Berichte mit CSV-Export
+🌍 Oberfläche in 7 Sprachen, PDF-Sprache pro Dokument
+🛠️ Komplett offline, mit Sicherung und Wiederherstellung
+⭐ Gefällt dir die App? Deine Bewertung hilft uns!

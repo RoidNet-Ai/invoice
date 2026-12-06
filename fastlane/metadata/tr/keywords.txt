@@ -1,1 +1,1 @@
-irsaliye,cari,kdv,tahsilat,ödeme,müşteri,şablon,logo,çevrimdışı,indirim
+fatura,teklif,makbuz,pdf,oluştur

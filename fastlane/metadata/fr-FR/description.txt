@@ -1,32 +1,34 @@
-Facture & Devis - factures, devis et reçus professionnels en quelques secondes.
+🧾 Facture & Devis en ligne - facturation pour auto-entrepreneurs et petites entreprises
 
-Pensée pour les auto-entrepreneurs, artisans et petites entreprises qui veulent facturer depuis le téléphone, sans tableur. Saisissez vos lignes, choisissez le client et partagez un PDF impeccable avant de quitter le rendez-vous.
+Facture & Devis est l'application de facturation pensée pour les auto-entrepreneurs, artisans et petites entreprises. Créez une facture, un devis ou un reçu professionnel en quelques secondes. Sans compte, sans internet : tout fonctionne hors ligne et vos données restent sur votre appareil.
 
-TOUT POUR FACTURER
+✅ Factures illimitées, sans inscription
+✅ Devis accepté, converti en facture en un geste
+✅ Reçu immédiat dès le paiement
+✅ Logo, couleurs et 6 modèles de PDF
+✅ Facture proforma et bon de commande inclus
+✅ 100 % hors ligne : sur chantier, en boutique, en déplacement
 
-- Factures, devis et reçus avec numérotation automatique
-- Un devis devient une facture en un geste
-- Lignes avec quantité, prix, remise et TVA calculés en direct
-- 152 devises avec symboles et formats corrects
-- Logo, coordonnées et couleur sur chaque PDF
+📄 Des Factures Professionnelles
 
-SOYEZ PAYÉ À TEMPS
+Tout ce qu'un logiciel de facturation doit offrir : TVA par ligne avec taux différents, remises, acomptes et numérotation automatique. 152 devises avec symboles corrects. Ajoutez des photos à vos lignes, faites signer le client sur l'écran et affichez votre lien de paiement en ligne sur le PDF. Partagez le PDF par WhatsApp, e-mail ou impression.
 
-- Échéances, soldes et acomptes suivis par facture
-- Rappels locaux des factures dues ou en retard
-- Factures récurrentes créées automatiquement
-- Rapports de revenus, en cours et retards, avec CSV
+✅ Taux de TVA différents par ligne
+✅ Lignes avec photos et signature du client
+✅ Lien de paiement en ligne cliquable sur le PDF
+✅ Numérotation automatique factures, devis et reçus
 
-VOS DONNÉES VOUS APPARTIENNENT
+💼 Devis, Reçus et Clients
 
-- Fonctionne hors ligne - sans compte ni inscription
-- Clients et articles enregistrés pour réutilisation immédiate
-- Sauvegarde et restauration dans un fichier à vous
-- Interface complète en 7 langues
+Envoyez un devis, puis transformez-le en facture en un geste une fois accepté. Les reçus se lient automatiquement à la facture payée. Importez vos clients depuis vos contacts ; l'historique de chaque client reste réuni. Factures récurrentes automatiques, rappels d'échéance et rapports avec export CSV.
 
-Pensée pour la vitesse : la plupart des factures prennent moins d'une minute. Votre client reçoit un PDF propre et professionnel ; vous voyez clairement qui a payé.
+✅ Du devis à la facture en un geste
+✅ Import de clients depuis vos contacts
+✅ Factures récurrentes et rappels d'échéance
+✅ Rapports avec export CSV
+
+🔒 Vos Données Vous Appartiennent
+
+Utilisable sans créer de compte ; la sauvegarde est un fichier qui vous appartient. Interface en 7 langues : français, anglais, arabe, turc, espagnol, allemand et portugais.
 
 Téléchargez et envoyez votre première facture aujourd'hui.
-
-Assistance : info@roidnet.com
-Conditions d'utilisation : https://roidnet.com/links/app-terms.html

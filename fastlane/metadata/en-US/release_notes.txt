@@ -1,9 +1,11 @@
-Our First Release
+🎉 Our First Release
 
-- Invoices, estimates and receipts as polished PDFs
-- Payment tracking with due dates and partial payments
-- Recurring invoices and due-date reminders
-- Reports with CSV export
-- 154 currencies, Arabic and English
-- Works fully offline, with backup and restore
-- If you enjoy the app, a rating on the App Store helps us keep improving.
+✅ Free invoice generator: unlimited invoices, estimates & receipts
+⚡ Invoice maker with 6 PDF templates, logo and brand colors
+✨ Estimate maker: convert accepted estimates to invoices in one tap
+🧾 Receipt maker: instant receipts linked to payments
+🔁 Recurring invoices & due-date reminders
+📊 Reports with CSV export
+🌍 Arabic + English UI, per-document PDF language
+🛠️ Works fully offline with backup and restore
+⭐ Enjoying the app? Your rating helps us grow!

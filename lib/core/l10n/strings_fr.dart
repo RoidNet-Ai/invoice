@@ -330,7 +330,7 @@ const Map<String, String> frStrings = {
   // Reports
   'reports': 'Rapports',
   'periodThisMonth': 'Mois',
-  'periodLastMonth': 'Précédent',
+  'periodLastMonth': 'Préc.',
   'periodThisYear': 'Année',
   'periodAllTime': 'Tout',
   'exportCsv': 'Exporter en CSV',

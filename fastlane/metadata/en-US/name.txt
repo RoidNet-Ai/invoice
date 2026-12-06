@@ -1,1 +1,1 @@
-Easy Invoice Maker & Receipts
+Invoice Generator & Receipt

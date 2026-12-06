@@ -1,1 +1,1 @@
-vorlage,kleinunternehmer,mwst,gutschrift,mahnung,kunden,belege,offline,vorlagen,handwerker
+rechnung,angebot,quittung,pdf,rechnungen,erstellen

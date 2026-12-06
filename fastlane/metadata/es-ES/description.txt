@@ -1,32 +1,34 @@
-Factura & Presupuesto - facturas, presupuestos y recibos profesionales en segundos.
+🧾 Factura & Presupuesto - programa de facturación para hacer facturas, presupuestos y recibos
 
-Hecha para autónomos y pequeños negocios que quieren facturar desde el móvil sin hojas de cálculo. Escribe las líneas, elige el cliente y comparte un PDF impecable antes de salir de la reunión.
+Factura & Presupuesto es el programa de facturación pensado para autónomos y pequeños negocios. Crea una factura, un presupuesto o un recibo profesional en segundos. Sin cuenta y sin internet: funciona totalmente sin conexión y tus datos se quedan en tu dispositivo.
 
-TODO LO QUE NECESITAS PARA FACTURAR
+✅ Facturas ilimitadas, sin registrarte
+✅ Presupuestos que se convierten en factura con un toque
+✅ Recibos al instante cuando cobras
+✅ Tu logo, colores y 6 plantillas de PDF
+✅ Factura proforma y orden de compra incluidas
+✅ Funciona sin conexión: en la obra, la tienda o la carretera
 
-- Facturas, presupuestos y recibos con numeración automática
-- Convierte un presupuesto en factura con un toque
-- Líneas con cantidad, precio, descuento e IVA calculados al escribir
-- 152 monedas con símbolos y formato correctos
-- Tu logo, datos fiscales y color en cada PDF
+📄 Facturas Profesionales
 
-COBRA A TIEMPO
+Todo lo que debe tener un programa de facturación: IVA por línea con tipos distintos, descuentos, pagos parciales y numeración automática. 152 monedas con formato correcto. Añade fotos de productos, recoge la firma del cliente en la pantalla y muestra tu enlace de pago online en el PDF. Comparte el PDF por WhatsApp, correo o imprímelo.
 
-- Vencimientos, saldos y pagos parciales por factura
-- Recordatorios locales de facturas vencidas o por vencer
-- Facturas recurrentes creadas automáticamente
-- Informes de ingresos, pendientes y vencidos, con CSV
+✅ IVA por línea y descuentos
+✅ Fotos en las líneas y firma del cliente
+✅ Enlace de pago online clicable en el PDF
+✅ Numeración automática de facturas, presupuestos y recibos
 
-TUS DATOS SON TUYOS
+💼 Presupuestos, Recibos y Clientes
 
-- Funciona sin conexión: sin cuenta y sin registro
-- Clientes y artículos guardados para reutilizar con un toque
-- Copia de seguridad y restauración en un archivo que controlas
-- Interfaz completa en 7 idiomas
+Envía un presupuesto y, al aceptarlo, conviértelo en factura con un toque. Los recibos se vinculan a su factura pagada. Importa clientes desde tus contactos y ten el historial de cada uno en una pantalla. Facturas recurrentes automáticas, avisos de vencimiento e informes con exportación CSV.
 
-Diseñada para la velocidad: la mayoría de las facturas tardan menos de un minuto. Tu cliente recibe un PDF limpio y profesional; tú ves claro quién pagó y quién no.
+✅ De presupuesto a factura con un toque
+✅ Importa clientes desde tus contactos
+✅ Facturas recurrentes y avisos de vencimiento
+✅ Informes de ingresos y pendientes con CSV
 
-Descárgala y envía tu primera factura hoy.
+🔒 Tus Datos Son Tuyos
 
-Soporte: info@roidnet.com
-Condiciones de uso: https://roidnet.com/links/app-terms.html
+Úsala sin crear cuenta; la copia de seguridad es un archivo que guardas tú. Interfaz en 7 idiomas: español, inglés, árabe, turco, alemán, francés y portugués.
+
+Descarga y envía tu primera factura hoy.

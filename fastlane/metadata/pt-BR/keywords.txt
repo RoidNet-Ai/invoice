@@ -1,1 +1,1 @@
-mei,pagamento,serviços,clientes,nota,boleto,cobrança,modelo,offline,prestador
+recibo,orçamento,fatura,pdf,criar
