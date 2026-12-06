@@ -52,6 +52,14 @@ class AdConfig {
   static const String appOpenIos = kReleaseMode
       ? 'ca-app-pub-1953373847953177/2001137489'
       : 'ca-app-pub-3940256099942544/5575463023';
+  // Declared from his AdMob file (6 Dec 2026). These formats are not
+  // served by this app today; the IDs are recorded so nothing is lost.
+  static const String nativeAndroid = kReleaseMode
+      ? 'ca-app-pub-1953373847953177/2202981641'
+      : 'ca-app-pub-3940256099942544/2247696110';
+  static const String nativeIos = kReleaseMode
+      ? 'ca-app-pub-1953373847953177/9635618026'
+      : 'ca-app-pub-3940256099942544/3986624511';
 
   static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'G';
