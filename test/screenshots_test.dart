@@ -123,7 +123,14 @@ void main() {
           theme: appTheme(Brightness.light,
               Color(seedState(arabic: arabic).business.accentColor),
               arabic: arabic,
-              fontFamily: brandFontFor(locale)),
+              fontFamily: brandFontFor(locale)).copyWith(
+              // Headless captures paint elevation shadows as solid black
+              // rings; flatten FAB elevation for the store shots only.
+              floatingActionButtonTheme: const FloatingActionButtonThemeData(
+                  elevation: 0,
+                  focusElevation: 0,
+                  hoverElevation: 0,
+                  highlightElevation: 0)),
           home: page,
         ),
       ),
