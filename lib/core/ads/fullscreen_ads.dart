@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'ads_controller.dart';
 
 /// App-open and interstitial ads with load retry and show guards.
 ///
@@ -89,7 +90,7 @@ class FullScreenAds with WidgetsBindingObserver {
     _loadingInterstitial = true;
     InterstitialAd.load(
       adUnitId: _interstitialId,
-      request: const AdRequest(),
+      request: AdsController.instance.adRequest,
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
           _loadingInterstitial = false;
@@ -117,7 +118,7 @@ class FullScreenAds with WidgetsBindingObserver {
     _loadingAppOpen = true;
     AppOpenAd.load(
       adUnitId: _appOpenId,
-      request: const AdRequest(),
+      request: AdsController.instance.adRequest,
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
           _loadingAppOpen = false;
@@ -150,7 +151,7 @@ class FullScreenAds with WidgetsBindingObserver {
     _loadingRewarded = true;
     RewardedAd.load(
       adUnitId: _rewardedId,
-      request: const AdRequest(),
+      request: AdsController.instance.adRequest,
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           _loadingRewarded = false;

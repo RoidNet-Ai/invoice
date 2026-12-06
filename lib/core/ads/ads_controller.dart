@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -19,6 +21,31 @@ class AdsController {
   bool _consentReady = false;
   bool _isPro = false;
 
+  /// iOS App Tracking Transparency result: true when the user declined or
+  /// is restricted, so every ad request goes out non-personalized.
+  bool _trackingDenied = false;
+
+  /// Ad request used by every format: non-personalized when tracking is
+  /// denied on iOS.
+  AdRequest get adRequest => AdRequest(nonPersonalizedAds: _trackingDenied);
+
+  Future<void> _requestTrackingAuthorization() async {
+    if (kIsWeb || !Platform.isIOS) return;
+    try {
+      var s = await AppTrackingTransparency.trackingAuthorizationStatus;
+      if (s == TrackingStatus.notDetermined) {
+        // The system ignores the prompt if the app is not active yet.
+        await Future<void>.delayed(const Duration(milliseconds: 1200));
+        s = await AppTrackingTransparency.requestTrackingAuthorization();
+      }
+      _trackingDenied =
+          s == TrackingStatus.denied || s == TrackingStatus.restricted;
+    } catch (e) {
+      debugPrint('ATT: $e');
+      _trackingDenied = true;
+    }
+  }
+
   /// Call once at startup AND again whenever Pro status flips. Ads only ever
   /// initialize for non-Pro users, and only after the UMP consent flow has
   /// run (EEA users get the consent form, everyone else is marked through).
@@ -30,6 +57,7 @@ class AdsController {
     try {
       await _gatherConsent();
       if (!_consentReady) return;
+      await _requestTrackingAuthorization();
       await MobileAds.instance.initialize();
       _initialized = true;
       ready.value = true;
