@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:in_app_review/in_app_review.dart';
@@ -248,7 +250,7 @@ class SettingsPage extends ConsumerWidget {
                   ShareParams(
                     text: context.tr('shareText', {
                       'name': context.tr('appName'),
-                      'url': AppConfig.playStoreUrl,
+                      'url': Platform.isIOS ? AppConfig.appStoreUrl : AppConfig.playStoreUrl,
                     }),
                     sharePositionOrigin: box == null
                         ? null
