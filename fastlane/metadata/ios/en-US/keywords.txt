@@ -1,1 +1,1 @@
-invoice,estimate,receipt,billing,pdf,generator,maker,quote,bill,business
+estimate,billing,maker,quote,bill,business,proforma,client,tax,expenses

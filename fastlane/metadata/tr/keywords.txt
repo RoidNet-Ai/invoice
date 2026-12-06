@@ -1,1 +1,1 @@
-fatura,teklif,makbuz,pdf,oluştur
+makbuz,oluştur,müşteri,tahsilat,irsaliye

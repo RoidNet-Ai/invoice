@@ -1,1 +1,1 @@
-recibo,orçamento,fatura,pdf,criar
+fatura,criar,cliente,negócio,cobrança,vendas

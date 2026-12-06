@@ -1,1 +1,1 @@
-rechnung,angebot,quittung,pdf,rechnungen,erstellen
+quittung,erstellen,beleg,mahnung,kunde,netto

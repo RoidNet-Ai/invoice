@@ -1,1 +1,1 @@
-facture,devis,reçu,pdf,créer
+reçu,créer,client,entreprise,tva,devises
