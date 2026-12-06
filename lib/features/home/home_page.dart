@@ -7,6 +7,8 @@ import '../../core/money.dart';
 import '../../core/store/app_store.dart';
 import '../../core/ads/banner_ad_bar.dart';
 import '../documents/document_widgets.dart';
+import '../../core/models/models.dart';
+import '../../core/theme/app_theme.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -80,6 +82,10 @@ class HomePage extends ConsumerWidget {
                 ),
               ),
             if (needsSetup) const SizedBox(height: 16),
+            _NewInvoiceHero(app: app, currency: currency, lang: lang),
+            const SizedBox(height: 12),
+            _StatusTiles(app: app),
+            const SizedBox(height: 16),
             Row(
               children: [
                 Expanded(
@@ -347,6 +353,210 @@ class _QuickAction extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Big "New invoice" button over a live preview of the latest document.
+class _NewInvoiceHero extends ConsumerWidget {
+  const _NewInvoiceHero({
+    required this.app,
+    required this.currency,
+    required this.lang,
+  });
+  final AppState app;
+  final String currency;
+  final String lang;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final latest = app.documents.isEmpty ? null : app.documents.last;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FilledButton.icon(
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.ink,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 18),
+            textStyle: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          onPressed: () => context.push('/doc/new/invoice'),
+          icon: const Icon(Icons.add_rounded),
+          label: Text(context.tr('newInvoice')),
+        ),
+        if (latest != null) ...[
+          const SizedBox(height: 12),
+          _LivePreview(doc: latest, currency: currency, lang: lang),
+        ],
+      ],
+    );
+  }
+}
+
+/// Paper-style mini preview of the latest document, with a rotated PAID
+/// stamp when it is settled.
+class _LivePreview extends StatelessWidget {
+  const _LivePreview({
+    required this.doc,
+    required this.currency,
+    required this.lang,
+  });
+  final InvoiceDocument doc;
+  final String currency;
+  final String lang;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final paid = doc.status == DocStatus.paid;
+    const figures = [FontFeature.tabularFigures()];
+    return Stack(
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        doc.number.isEmpty ? '—' : doc.number,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          fontFeatures: figures,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      statusLabel(context, doc),
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  doc.clientName.isEmpty
+                      ? context.tr('noDocumentsYet')
+                      : doc.clientName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  formatMoneyCompact(doc.total, currency, lang),
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    fontFeatures: figures,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (paid)
+          PositionedDirectional(
+            end: 14,
+            top: 40,
+            child: Transform.rotate(
+              angle: -0.21,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 3,
+                ),
+                decoration: BoxDecoration(
+                  border: Border.all(color: paidColor(context), width: 2.5),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  context.tr('paidStamp'),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: paidColor(context),
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 3,
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Status tiles: how many documents sit in each state.
+class _StatusTiles extends StatelessWidget {
+  const _StatusTiles({required this.app});
+  final AppState app;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    var draft = 0, sent = 0, overdue = 0, paid = 0;
+    for (final d in app.documents) {
+      if (d.isOverdue) {
+        overdue++;
+      } else {
+        switch (d.status) {
+          case DocStatus.draft:
+            draft++;
+          case DocStatus.sent:
+          case DocStatus.partiallyPaid:
+            sent++;
+          case DocStatus.paid:
+          case DocStatus.accepted:
+            paid++;
+          default:
+            break;
+        }
+      }
+    }
+    Widget tile(String label, int n, Color color) => Expanded(
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+          child: Column(
+            children: [
+              Text(
+                '$n',
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: color,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    return Row(
+      children: [
+        tile(context.tr('statusDraft'), draft, AppColors.inkSoft),
+        const SizedBox(width: 8),
+        tile(context.tr('statusSent'), sent, theme.colorScheme.primary),
+        const SizedBox(width: 8),
+        tile(context.tr('statusOverdue'), overdue, theme.colorScheme.error),
+        const SizedBox(width: 8),
+        tile(context.tr('statusPaid'), paid, paidColor(context)),
+      ],
     );
   }
 }

@@ -7,16 +7,43 @@ import 'package:material_ui/material_ui.dart';
 String brandFontFor(String languageCode) =>
     (languageCode == 'en' || languageCode == 'ar') ? 'Almarai' : 'Inter';
 
+/// Print-shop identity: paper, ink navy, amber.
+class AppColors {
+  static const Color paper = Color(0xFFFAFAF7);
+  static const Color ink = Color(0xFF14213D);
+  static const Color amber = Color(0xFFF59E0B);
+  static const Color inkSoft = Color(0xFF5A6274);
+  static const Color night = Color(0xFF0F1623);
+  static const Color nightText = Color(0xFFEDEAE0);
+}
+
 ThemeData appTheme(
   Brightness brightness,
   Color seedColor, {
   bool arabic = false,
   String fontFamily = 'Almarai',
 }) {
-  final scheme = ColorScheme.fromSeed(
+  final light = brightness == Brightness.light;
+  var scheme = ColorScheme.fromSeed(
     seedColor: seedColor,
     brightness: brightness,
   );
+  scheme = light
+      ? scheme.copyWith(
+          primary: AppColors.ink,
+          onPrimary: Colors.white,
+          onSurface: AppColors.ink,
+          onSurfaceVariant: AppColors.inkSoft,
+          secondary: AppColors.amber,
+          onSecondary: AppColors.ink,
+          surface: AppColors.paper,
+        )
+      : scheme.copyWith(
+          surface: AppColors.night,
+          onSurface: AppColors.nightText,
+          secondary: AppColors.amber,
+          onSecondary: AppColors.night,
+        );
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
   // Bundled OFL brand fonts (Almarai for en/ar, Inter for Latin Extended).
   final textTheme = base.textTheme.apply(fontFamily: fontFamily);

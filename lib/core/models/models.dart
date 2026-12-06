@@ -64,7 +64,7 @@ class BusinessProfile {
     this.nextProformaNumber = 1,
     this.nextPoNumber = 1,
     this.templateId = 'classic',
-    this.accentColor = 0xFF1B5E20,
+    this.accentColor = 0xFF14213D,
     this.pdfLanguage = 'auto',
     this.pageSize = 'auto',
   });
@@ -219,7 +219,7 @@ class BusinessProfile {
     nextProformaNumber: (j['nextProformaNumber'] as int?) ?? 1,
     nextPoNumber: (j['nextPoNumber'] as int?) ?? 1,
     templateId: (j['templateId'] as String?) ?? 'classic',
-    accentColor: (j['accentColor'] as int?) ?? 0xFF1B5E20,
+    accentColor: (j['accentColor'] as int?) ?? 0xFF14213D,
     pdfLanguage: (j['pdfLanguage'] as String?) ?? 'auto',
     pageSize: (j['pageSize'] as String?) ?? 'auto',
   );
