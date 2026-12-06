@@ -22,7 +22,7 @@ dependencies:
   pdf: 3.11.3
   printing: ^5.14.2
   file_picker: ^13.4.1
-  purchases_flutter: ^9.9.4
+  purchases_flutter: ^11.0.0
   google_mobile_ads: ^9.2.0
   flutter_localizations:
     sdk: flutter
