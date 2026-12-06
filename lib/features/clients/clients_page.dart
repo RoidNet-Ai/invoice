@@ -101,7 +101,7 @@ class ClientsPage extends ConsumerWidget {
                         children: [
                           if (c.company.isNotEmpty && c.name.isNotEmpty)
                             Text(c.company),
-                          if (c.phone.isNotEmpty) Text(c.phone),
+                          if (c.phone.isNotEmpty) Text('\u2066${c.phone}\u2069'),
                           if (docs.isNotEmpty)
                             Text(
                               context.tr(

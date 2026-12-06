@@ -145,8 +145,8 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                   final c = widget.candidates[i];
                   final subtitle = [
                     if (c.company.isNotEmpty) c.company,
-                    if (c.phone.isNotEmpty) c.phone,
-                    if (c.email.isNotEmpty) c.email,
+                    if (c.phone.isNotEmpty) '\u2066${c.phone}\u2069',
+                    if (c.email.isNotEmpty) '\u2066${c.email}\u2069',
                   ].join(' · ');
                   return CheckboxListTile(
                     value: _selected.contains(i),
