@@ -104,7 +104,7 @@ class DocumentTile extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            '${docTypeLabel(context, doc.type)} ${doc.number}',
+                            docTypeLabel(context, doc.type),
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                             ),
@@ -112,12 +112,25 @@ class DocumentTile extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
+                        // The document number keeps priority: it never
+                        // shrinks; the date takes what space is left and
+                        // wraps to a second line instead of cutting text.
                         Text(
-                          ' · ${formatDate(doc.issueDate, lang)}',
+                          ' ${doc.number}',
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
                           maxLines: 1,
+                        ),
+                        Flexible(
+                          child: Text(
+                            ' · ${formatDate(doc.issueDate, lang)}',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ],
                     ),
