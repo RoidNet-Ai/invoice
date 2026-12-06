@@ -9,8 +9,10 @@ import '../config/ad_config.dart';
 import '../premium/pro_controller.dart';
 import 'ads_controller.dart';
 
-/// Anchored banner for the free plan. Renders nothing for Pro users, before
-/// consent allows ads, or when the ad fails to load.
+/// Anchored adaptive banner for the free plan. Renders nothing for Pro
+/// users, before consent allows ads, or when the ad fails to load. No
+/// SafeArea here: the shell's NavigationBar already clears the system inset,
+/// and padding both leaves a dead band between the banner and the nav bar.
 class BannerAdBar extends ConsumerStatefulWidget {
   const BannerAdBar({super.key});
 
@@ -41,7 +43,7 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeLoad());
   }
 
-  void _maybeLoad() {
+  Future<void> _maybeLoad() async {
     if (!mounted || _requested || kIsWeb) return;
     if (!AdConfig.adsEnabled || !AdsController.instance.ready.value) return;
     if (adsSuppressedFor(ref.read(proProvider))) return;
@@ -49,9 +51,18 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
     final id = defaultTargetPlatform == TargetPlatform.iOS
         ? AdConfig.bannerIos
         : AdConfig.bannerAndroid;
+    // Full-width adaptive banner sized to the actual screen width, so the ad
+    // never renders as a narrow fixed strip with dead space around it.
+    final width = MediaQuery.of(context).size.width.truncate();
+    final size =
+        await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
+    if (!mounted || size == null) {
+      _requested = false;
+      return;
+    }
     _ad = BannerAd(
       adUnitId: id,
-      size: AdSize.banner,
+      size: size,
       request: AdsController.instance.adRequest,
       listener: BannerAdListener(
         onAdLoaded: (_) {
@@ -86,13 +97,10 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
     final pro = adsSuppressedFor(ref.watch(proProvider));
     final ad = _ad;
     if (pro || !_loaded || ad == null) return const SizedBox.shrink();
-    return SafeArea(
-      top: false,
-      child: SizedBox(
-        width: ad.size.width.toDouble(),
-        height: ad.size.height.toDouble(),
-        child: AdWidget(ad: ad),
-      ),
+    return SizedBox(
+      width: double.infinity,
+      height: ad.size.height.toDouble(),
+      child: AdWidget(ad: ad),
     );
   }
 }
