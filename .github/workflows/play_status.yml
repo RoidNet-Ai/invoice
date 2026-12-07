@@ -11,7 +11,7 @@ jobs:
           printf '%s' "$PLAY_SA_JSON" > play-sa.json
           gcloud auth activate-service-account --key-file=play-sa.json >/dev/null
           T=$(gcloud auth print-access-token --scopes=https://www.googleapis.com/auth/androidpublisher)
-          for p in sleepsounds.whitenoise quitvaping.vapefree cdlprep zakatcalculator savingscircle.organizer citizenshiptest invoice agecalculator.hijri; do
+          for p in dgsprep ekpssprep series7series63 learnarabic yds kpssales ykstytdeneme ehliyetsinav nooraniqaida.learnquran turkishforarabic; do
             B=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.roidnet.$p
             E=$(curl -s -X POST -H "Authorization: Bearer $T" -H 'Content-Length: 0' "$B/edits" | jq -r .id)
             echo "== $p"
