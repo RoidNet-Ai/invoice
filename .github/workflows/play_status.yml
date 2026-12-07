@@ -13,7 +13,7 @@ jobs:
           T=$(gcloud auth print-access-token --scopes=https://www.googleapis.com/auth/androidpublisher)
           for p in dgsprep ekpssprep series7series63 learnarabic yds kpssales ykstytdeneme ehliyetsinav nooraniqaida.learnquran turkishforarabic; do
             B=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.roidnet.$p
-            E=$(curl -s -X POST -H "Authorization: Bearer $T" -H 'Content-Length: 0' "$B/edits" | jq -r .id)
+            R=$(curl -s -X POST -H "Authorization: Bearer $T" -H "Content-Length: 0" "$B/edits"); echo "$R" | jq -c "{id, e: .error.message}"; E=$(echo "$R" | jq -r .id)
             echo "== $p"
             curl -s -H "Authorization: Bearer $T" "$B/edits/$E/tracks" | jq -c '.tracks[]? | {track, r: [.releases[]? | {status, versionCodes, userFraction}]}'
             curl -s -X DELETE -H "Authorization: Bearer $T" "$B/edits/$E" >/dev/null
