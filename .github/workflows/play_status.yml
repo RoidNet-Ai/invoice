@@ -1,0 +1,21 @@
+name: play_status
+on: workflow_dispatch
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Status all
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          gcloud auth activate-service-account --key-file=play-sa.json >/dev/null
+          T=$(gcloud auth print-access-token --scopes=https://www.googleapis.com/auth/androidpublisher)
+          for p in sleepsounds.whitenoise quitvaping.vapefree cdlprep zakatcalculator savingscircle.organizer citizenshiptest invoice agecalculator.hijri; do
+            B=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.roidnet.$p
+            E=$(curl -s -X POST -H "Authorization: Bearer $T" -H 'Content-Length: 0' "$B/edits" | jq -r .id)
+            echo "== $p"
+            curl -s -H "Authorization: Bearer $T" "$B/edits/$E/tracks" | jq -c '.tracks[]? | {track, r: [.releases[]? | {status, versionCodes, userFraction}]}'
+            curl -s -X DELETE -H "Authorization: Bearer $T" "$B/edits/$E" >/dev/null
+          done
+          rm -f play-sa.json
