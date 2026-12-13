@@ -3,7 +3,7 @@ name: CI (analyze, test, debug-signed build)
 on: workflow_dispatch
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.actor }}
   cancel-in-progress: true
 
 jobs:
