@@ -85,13 +85,44 @@ class RecurringPage extends ConsumerWidget {
                               rule.copyWith(active: v),
                             ),
                           ),
-                          IconButton(
-                            tooltip: context.tr('delete'),
+                          TextButton.icon(
                             icon: Icon(
                               Icons.delete_outline_rounded,
+                              size: 18,
                               color: theme.colorScheme.error,
                             ),
-                            onPressed: () => ctrl.deleteRecurringRule(rule.id),
+                            label: Text(
+                              context.tr('delete'),
+                              style: TextStyle(
+                                color: theme.colorScheme.error,
+                              ),
+                            ),
+                            onPressed: () async {
+                              final confirm = await showDialog<bool>(
+                                context: context,
+                                builder: (context) => AlertDialog(
+                                  title: Text(context.tr('delete')),
+                                  content: Text(
+                                    context.tr('deleteConfirmBody'),
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () =>
+                                          Navigator.pop(context, false),
+                                      child: Text(context.tr('cancel')),
+                                    ),
+                                    TextButton(
+                                      onPressed: () =>
+                                          Navigator.pop(context, true),
+                                      child: Text(context.tr('delete')),
+                                    ),
+                                  ],
+                                ),
+                              );
+                              if (confirm == true) {
+                                ctrl.deleteRecurringRule(rule.id);
+                              }
+                            },
                           ),
                         ],
                       ),

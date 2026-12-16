@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/native_ad_bar.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/store/app_store.dart';
@@ -89,9 +90,19 @@ class _DocumentsPageState extends ConsumerState<DocumentsPage> {
                         16,
                         16,
                       ),
-                      itemCount: docs.length,
+                      // Native ad sits in the list after the 3rd document
+                      // (labelled "Ad" by the platform factory); it
+                      // collapses to nothing for Pro / no-fill.
+                      itemCount: docs.length + (docs.length >= 3 ? 1 : 0),
                       separatorBuilder: (_, _) => const SizedBox(height: 8),
-                      itemBuilder: (_, i) => DocumentTile(doc: docs[i]),
+                      itemBuilder: (_, i) {
+                        if (docs.length >= 3 && i == 3) {
+                          return const NativeAdBar();
+                        }
+                        return DocumentTile(
+                          doc: docs[i > 3 && docs.length >= 3 ? i - 1 : i],
+                        );
+                      },
                     ),
             ),
           ],

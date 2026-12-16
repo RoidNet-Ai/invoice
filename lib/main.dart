@@ -17,6 +17,7 @@ Future<void> main() async {
   try {
     final p = await SharedPreferences.getInstance();
     proCachedAtLaunch = p.getBool('pro_cached_ads') ?? false;
+    await loadRewardedBonus();
   } catch (e) {
     debugPrint('Pro cache read failed: $e');
   }

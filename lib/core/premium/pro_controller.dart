@@ -195,10 +195,37 @@ int invoicesThisMonth(List<InvoiceDocument> docs) {
 }
 
 /// Whether creating one more invoice stays inside the free tier.
-bool canCreateInvoice(bool isPro, List<InvoiceDocument> docs) {
+/// [bonus] is the extra invoices earned by watching rewarded ads.
+bool canCreateInvoice(bool isPro, List<InvoiceDocument> docs, {int bonus = 0}) {
   if (!IAPConfig.paymentsEnabled) return true;
   if (isPro) return true;
-  return invoicesThisMonth(docs) < IAPConfig.freeMonthlyInvoiceLimit;
+  return invoicesThisMonth(docs) <
+      IAPConfig.freeMonthlyInvoiceLimit + bonus;
+}
+
+/// Extra free invoices earned this month by watching rewarded ads.
+/// Persisted per calendar month; the entry point is on Home, visible
+/// before the free limit is reached (owner rule).
+int rewardedBonusInvoices = 0;
+
+String _bonusMonthKey() {
+  final now = DateTime.now();
+  return 'rewarded_bonus_${now.year}_${now.month}';
+}
+
+Future<void> loadRewardedBonus() async {
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    rewardedBonusInvoices = prefs.getInt(_bonusMonthKey()) ?? 0;
+  } catch (_) {}
+}
+
+Future<void> grantRewardedBonus() async {
+  rewardedBonusInvoices++;
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_bonusMonthKey(), rewardedBonusInvoices);
+  } catch (_) {}
 }
 
 /// PDF watermark rule: free users get one, Pro doesn't.

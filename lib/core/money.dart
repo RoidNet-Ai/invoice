@@ -219,11 +219,11 @@ CurrencyInfo currencyInfo(String code) => kCurrencies.firstWhere(
   orElse: () => CurrencyInfo(code, code, code, code),
 );
 
-/// Formats [amount] in [currencyCode] for [languageCode], e.g. `$1,250.00`
-/// or `١٬٢٥٠٫٠٠ ر.س` depending on locale digits settings.
+/// Latin digits (0-9) in every language (owner rule): numbers always use
+/// the 'en' formatter; only the currency symbol/name is localized.
 String formatMoney(double amount, String currencyCode, String languageCode) {
   final info = currencyInfo(currencyCode);
-  final locale = languageCode == 'ar' ? 'ar' : 'en';
+  const locale = 'en';
   final number = NumberFormat('#,##0.00', locale);
   final formatted = info.decimals == 2
       ? number.format(amount)
@@ -240,7 +240,7 @@ String formatMoneyCompact(
   String languageCode,
 ) {
   final info = currencyInfo(currencyCode);
-  final locale = languageCode == 'ar' ? 'ar' : 'en';
+  const locale = 'en';
   final hasFraction = amount != amount.roundToDouble();
   final pattern = info.decimals == 0 || !hasFraction ? '#,##0' : '#,##0.00';
   final formatted = NumberFormat(pattern, locale).format(amount);
@@ -256,9 +256,17 @@ String formatDate(String key, String languageCode) {
     final p = key.split('-').map(int.parse).toList();
     final d = DateTime(p[0], p[1], p[2]);
     const locales = {'en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'};
-    return DateFormat.yMMMd(
+    // Localized month names, Latin digits always (owner rule).
+    final formatted = DateFormat.yMMMd(
       locales.contains(languageCode) ? languageCode : 'en',
     ).format(d);
+    return formatted.replaceAllMapped(
+      RegExp(r'[\u0660-\u0669\u06F0-\u06F9]'),
+      (m) {
+        final c = m[0]!.codeUnitAt(0);
+        return '${c >= 0x6F0 ? c - 0x6F0 : c - 0x660}';
+      },
+    );
   } catch (_) {
     return key;
   }

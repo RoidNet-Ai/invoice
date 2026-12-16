@@ -99,7 +99,7 @@ async def send_to_telegram(
                 progress_last["p"] = bucket
                 print(f"   ⬆️  {pct}% ({sent // (1024 * 1024)} / {total // (1024 * 1024)} MB)")
 
-        await client.send_file(
+        sent = await client.send_file(
             entity=target,
             file=file_path,
             caption=caption[:1024],  # Telegram caption limit
@@ -107,7 +107,34 @@ async def send_to_telegram(
             progress_callback=progress,
             force_document=True,
         )
-        print("✅ Sent to Telegram!")
+        print(f"✅ Sent to Telegram! message_id={sent.id}")
+
+        # Owner rule: only the newest APK of this app stays in the group.
+        # Captions look like "🚀 invoice v1.0.15+15"; match this app only.
+        app_token = caption.split()[1] if len(caption.split()) > 1 else ""
+        if app_token:
+            old_ids = []
+            async for msg in client.iter_messages(target, limit=300):
+                text = msg.message or ""
+                if (
+                    msg.id != sent.id
+                    and msg.document is not None
+                    and app_token in text
+                    and " v" in text
+                ):
+                    old_ids.append(msg.id)
+            if old_ids:
+                await client.delete_messages(target, old_ids)
+                print(f"🧹 Deleted {len(old_ids)} old {app_token} APK(s): {old_ids}")
+            remaining = []
+            async for msg in client.iter_messages(target, limit=300):
+                text = msg.message or ""
+                if msg.document is not None and app_token in text and " v" in text:
+                    remaining.append(msg.id)
+            print(f"🔎 {app_token} APKs remaining: {remaining}")
+            if remaining != [sent.id]:
+                print("❌ Cleanup verification failed")
+                return 1
         return 0
     except Exception as e:  # noqa: BLE001
         print(f"❌ Telegram send failed: {e}")

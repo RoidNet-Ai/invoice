@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/ads/banner_ad_bar.dart';
 import 'core/l10n/strings.dart';
 import 'core/models/models.dart';
 import 'core/store/app_store.dart';
@@ -220,13 +221,20 @@ class _ShellState extends ConsumerState<_Shell> {
       },
       child: Scaffold(
         body: shell,
-        bottomNavigationBar: MediaQuery(
+        // Banner fully above the slim bottom bar on every tab; it collapses
+        // to nothing while loading, on no-fill, and for Pro users.
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const BannerAdBar(),
+            MediaQuery(
           // Keep tab labels on one line even with large system font scale.
           data: MediaQuery.of(context).copyWith(
             textScaler: MediaQuery.textScalerOf(context)
                 .clamp(maxScaleFactor: 1.0),
           ),
           child: NavigationBar(
+            height: 64,
             selectedIndex: shell.currentIndex,
             onDestinationSelected: (i) =>
                 shell.goBranch(i, initialLocation: i == shell.currentIndex),
@@ -257,7 +265,9 @@ class _ShellState extends ConsumerState<_Shell> {
                 label: context.tr('tabSettings'),
               ),
             ],
-          ),
+            ),
+            ),
+          ],
         ),
       ),
     );
