@@ -418,14 +418,14 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
         ),
       ),
     );
-    if (!mounted) return;
+    if (!context.mounted) return;
     if (claim == true) {
       setState(() => _busy = true);
       try {
         final ok = await ref.read(proProvider.notifier).purchase(welcome);
-        if (ok && mounted) Navigator.of(context).pop(true);
+        if (ok && context.mounted) Navigator.of(context).pop(true);
       } catch (_) {
-        if (mounted) {
+        if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(context.tr('purchaseFailed'))),
           );
@@ -433,7 +433,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       } finally {
         if (mounted) setState(() => _busy = false);
       }
-    } else if (mounted) {
+    } else if (context.mounted) {
       Navigator.of(context).pop(false);
     }
   }
