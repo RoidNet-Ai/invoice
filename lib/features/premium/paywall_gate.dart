@@ -21,6 +21,7 @@ class NewDocumentGate extends ConsumerWidget {
         !canCreateInvoice(
           ref.read(proProvider).isPro,
           ref.read(appProvider).documents,
+          bonus: rewardedBonusInvoices,
         )) {
       return const PaywallPage(trigger: PaywallTrigger.freeLimit);
     }

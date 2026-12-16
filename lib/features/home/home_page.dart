@@ -2,10 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/fullscreen_ads.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/premium/pro_controller.dart';
 import '../../core/money.dart';
 import '../../core/store/app_store.dart';
-import '../../core/ads/banner_ad_bar.dart';
 import '../documents/document_widgets.dart';
 
 class HomePage extends ConsumerWidget {
@@ -25,7 +26,6 @@ class HomePage extends ConsumerWidget {
         : context.tr(hour < 18 ? 'goodAfternoon' : 'goodEvening');
 
     return Scaffold(
-      bottomNavigationBar: const BannerAdBar(),
       appBar: AppBar(
         title: Text(context.tr('dashboardTitle')),
         actions: [
@@ -135,6 +135,59 @@ class HomePage extends ConsumerWidget {
                 ),
               ],
             ),
+            if (!ref.watch(proProvider).isPro) ...[
+              const SizedBox(height: 16),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.tr('rewardedBonusTitle'),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        context.tr('rewardedBonusBody'),
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () async {
+                          final earned =
+                              await FullScreenAds.instance.showRewarded();
+                          if (!context.mounted) return;
+                          if (earned) {
+                            await grantRewardedBonus();
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  context.tr('rewardedBonusDone'),
+                                ),
+                              ),
+                            );
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  context.tr('rewardedUnavailable'),
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.play_circle_outline_rounded),
+                        label: Text(context.tr('rewardedBonusCta')),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 24),
             Text(
               context.tr('quickActions'),

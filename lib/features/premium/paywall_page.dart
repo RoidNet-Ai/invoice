@@ -372,7 +372,69 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     if (ok) Navigator.of(context).pop(true);
   }
 
+  bool _discountShown = false;
+
+  /// Closing the first paywall immediately shows the discount offer with
+  /// its real store price; closing that goes back/home (owner rule).
   Future<void> _close(BuildContext context) async {
-    Navigator.of(context).pop(false);
+    final welcome = ref.read(proProvider.notifier).welcomePackage;
+    if (_discountShown || welcome == null) {
+      Navigator.of(context).pop(false);
+      return;
+    }
+    _discountShown = true;
+    final price = welcome.storeProduct.priceString;
+    final claim = await showModalBottomSheet<bool>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(24, 8, 24, 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              sheetContext.tr('welcomeTitle'),
+              style: Theme.of(sheetContext).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w800),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              sheetContext.tr('welcomeBody', {'price': price}),
+              style: Theme.of(sheetContext).textTheme.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 20),
+            FilledButton(
+              onPressed: () => Navigator.of(sheetContext).pop(true),
+              child: Text(sheetContext.tr('welcomeCta')),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(sheetContext).pop(false),
+              child: Text(sheetContext.tr('welcomeDecline')),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!context.mounted) return;
+    if (claim == true) {
+      setState(() => _busy = true);
+      try {
+        final ok = await ref.read(proProvider.notifier).purchase(welcome);
+        if (ok && context.mounted) Navigator.of(context).pop(true);
+      } catch (_) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.tr('purchaseFailed'))),
+          );
+        }
+      } finally {
+        if (mounted) setState(() => _busy = false);
+      }
+    } else if (context.mounted) {
+      Navigator.of(context).pop(false);
+    }
   }
 }

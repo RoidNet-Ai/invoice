@@ -44,10 +44,10 @@ class DocumentDetailPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text('${docTypeLabel(context, doc.type)} ${doc.number}'),
         actions: [
-          IconButton(
-            tooltip: context.tr('edit'),
-            icon: const Icon(Icons.edit_outlined),
+          TextButton.icon(
             onPressed: () => context.push('/doc/${doc.id}/edit'),
+            icon: const Icon(Icons.edit_outlined, size: 18),
+            label: Text(context.tr('edit')),
           ),
           PopupMenuButton<String>(
             onSelected: (v) async {

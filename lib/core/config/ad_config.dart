@@ -2,14 +2,14 @@ import 'package:flutter/foundation.dart';
 
 /// AdMob configuration.
 ///
-/// Ads are intentionally NOT wired yet: no SDK, nothing renders. This file
-/// only holds the real AdMob IDs (release builds) and Google's official test
-/// IDs (debug builds), so flipping on the SDK later is a config change.
-/// Real unit IDs are never used in debug - clicking live ads in development
-/// violates AdMob policy.
+/// Real AdMob IDs (release builds) and Google's official test IDs (debug
+/// builds). Real unit IDs are never used in debug - clicking live ads in
+/// development violates AdMob policy.
 ///
-/// Formats covered match the app's planned placements: banner, interstitial,
-/// rewarded and app open. Native advanced is not used by the app.
+/// All five formats are shown: banner above the bottom bar, interstitial
+/// at natural breaks, app-open on return from background, native in the
+/// documents list (own MediaView factory, labelled Ad), rewarded entry on
+/// Home before the free limit. Pro removes all.
 class AdConfig {
   static const bool adsEnabled = true;
 
@@ -52,8 +52,7 @@ class AdConfig {
   static const String appOpenIos = kReleaseMode
       ? 'ca-app-pub-1953373847953177/2001137489'
       : 'ca-app-pub-3940256099942544/5575463023';
-  // Declared from his AdMob file (6 Dec 2026). These formats are not
-  // served by this app today; the IDs are recorded so nothing is lost.
+  // -- Native (documents list, own listTile factory) -------------------------
   static const String nativeAndroid = kReleaseMode
       ? 'ca-app-pub-1953373847953177/2202981641'
       : 'ca-app-pub-3940256099942544/2247696110';

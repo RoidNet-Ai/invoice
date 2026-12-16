@@ -74,11 +74,15 @@ class _ItemEditorPageState extends ConsumerState<ItemEditorPage> {
         ),
         actions: [
           if (existing != null)
-            IconButton(
-              tooltip: context.tr('delete'),
+            TextButton.icon(
               icon: Icon(
                 Icons.delete_outline_rounded,
+                size: 18,
                 color: theme.colorScheme.error,
+              ),
+              label: Text(
+                context.tr('delete'),
+                style: TextStyle(color: theme.colorScheme.error),
               ),
               onPressed: () async {
                 final confirm = await showDialog<bool>(
