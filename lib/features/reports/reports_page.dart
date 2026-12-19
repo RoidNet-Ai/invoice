@@ -190,19 +190,27 @@ class _CurrencyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    Widget stat(String label, String value, {Color? color}) => Expanded(
-      child: Column(
+    // The figure shrinks rather than clips, and the label wraps rather than
+    // clipping: at 390dp a long German or Turkish label beside a long currency
+    // amount is the normal case, not the edge one.
+    Widget stat(String label, String value, {Color? color, bool expanded = true}) {
+      final column = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            value,
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: color,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              value,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: color,
+              ),
+              maxLines: 1,
+              softWrap: false,
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
+          const SizedBox(height: 2),
           Text(
             label,
             style: theme.textTheme.bodySmall?.copyWith(
@@ -210,8 +218,9 @@ class _CurrencyCard extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
+      );
+      return expanded ? Expanded(child: column) : column;
+    }
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -225,26 +234,27 @@ class _CurrencyCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Row(
-              children: [
-                stat(
+            // Two figures side by side only when there is room for two. Below
+            // that they stack, because side by side is what made them touch.
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final wide = constraints.maxWidth >= 360;
+                final first = stat(
                   context.tr('reportInvoiced'),
                   formatMoneyCompact(totals.invoiced, totals.currency, lang),
-                ),
-                stat(
+                  expanded: wide,
+                );
+                final second = stat(
                   context.tr('reportCollected'),
                   formatMoneyCompact(totals.collected, totals.currency, lang),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                stat(
+                  expanded: wide,
+                );
+                final third = stat(
                   context.tr('reportOutstanding'),
                   formatMoneyCompact(totals.outstanding, totals.currency, lang),
-                ),
-                stat(
+                  expanded: wide,
+                );
+                final fourth = stat(
                   context.tr('reportOverdueCount', {
                     'count': '${totals.overdueCount}',
                   }),
@@ -256,8 +266,30 @@ class _CurrencyCard extends StatelessWidget {
                   color: totals.overdueCount > 0
                       ? theme.colorScheme.error
                       : null,
-                ),
-              ],
+                  expanded: wide,
+                );
+                if (wide) {
+                  return Column(
+                    children: [
+                      Row(children: [first, second]),
+                      const SizedBox(height: 12),
+                      Row(children: [third, fourth]),
+                    ],
+                  );
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    first,
+                    const SizedBox(height: 10),
+                    second,
+                    const SizedBox(height: 10),
+                    third,
+                    const SizedBox(height: 10),
+                    fourth,
+                  ],
+                );
+              },
             ),
           ],
         ),
