@@ -11,7 +11,7 @@ import 'package:flutter/foundation.dart';
 /// documents list (own MediaView factory, labelled Ad), rewarded entry on
 /// Home before the free limit. Pro removes all.
 class AdConfig {
-  static const bool adsEnabled = true;
+  static bool get adsEnabled => isConfigured;
 
   // -- App IDs (also declared in AndroidManifest.xml / Info.plist) ----------
   static const String admobAppIdAndroid = kReleaseMode
