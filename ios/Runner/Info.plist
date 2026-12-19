@@ -205,9 +205,7 @@
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>This identifier is used to show ads that are more relevant to you. You can decline and still use the whole app.</string>
-	<key>NSContactsUsageDescription</key>
+<key>NSContactsUsageDescription</key>
 	<string>Import contacts as clients for your invoices. Contacts stay on your device.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose your business logo for your invoices. Photos stay on your device.</string>
