@@ -17,10 +17,26 @@ import 'seed.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  // The all-time period label and the card's first label, in each language.
+  const allTimeLabel = {
+    'de': 'Gesamt',
+    'tr': 'Tümü',
+    'fr': 'Tout',
+    'es': 'Todo',
+    'pt': 'Tudo',
+    'en': 'All',
+    'ar': 'الكل',
+  };
+
+  // The first label of the card in each language the app ships.
   const labels = {
     'de': 'In Rechnung gestellt',
     'tr': 'Faturalanan',
+    'fr': 'Facturé',
+    'es': 'Facturado',
+    'pt': 'Faturado',
     'en': 'Invoiced',
+    'ar': 'المُفوتر',
   };
 
   for (final locale in labels.keys) {
@@ -36,7 +52,15 @@ void main() {
           ],
           child: MaterialApp(
             locale: Locale(locale),
-            supportedLocales: const [Locale('en'), Locale('de'), Locale('tr')],
+            supportedLocales: const [
+              Locale('en'),
+              Locale('ar'),
+              Locale('de'),
+              Locale('tr'),
+              Locale('fr'),
+              Locale('es'),
+              Locale('pt'),
+            ],
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
             theme: appTheme(
               Brightness.light,
@@ -51,15 +75,11 @@ void main() {
       await tester.pumpAndSettle();
 
       // The seed is dated November, so the all-time period is where money shows.
-      final allTime = find.text(switch (locale) {
-        'de' => 'Gesamt',
-        'tr' => 'Tümü',
-        _ => 'All',
-      });
-      if (allTime.evaluate().isNotEmpty) {
-        await tester.tap(allTime.first);
-        await tester.pumpAndSettle();
-      }
+      // The seed is dated November, so the all-time period is where money shows.
+      final allTime = find.text(allTimeLabel[locale]!);
+      expect(allTime, findsWidgets, reason: 'no $locale all-time segment');
+      await tester.tap(allTime.first);
+      await tester.pumpAndSettle();
 
       expect(find.text(labels[locale]!), findsWidgets);
 
@@ -71,11 +91,26 @@ void main() {
       }
       expect(cut, isEmpty, reason: 'text clipped at 390dp in $locale: $cut');
 
+      // The bare currency heading is gone: every figure already carries it.
+      final bare = <String>[];
+      for (final element in find.byType(RichText).evaluate()) {
+        final t = (element.renderObject as RenderParagraph).text.toPlainText();
+        if (t.trim() == 'SAR') bare.add(t);
+      }
+      expect(bare, isEmpty, reason: 'a bare currency heading is back in $locale');
+
       // 2. Two figures on one line keep a real gap between them.
       final money = <Rect>[];
       for (final element in find.byType(RichText).evaluate()) {
         final p = element.renderObject as RenderParagraph;
-        if (p.text.toPlainText().contains('SAR')) {
+        final t = p.text.toPlainText();
+        // A figure: a currency token and a digit. Arabic writes both its own
+        // currency abbreviation and its own digits.
+        final isMoney = (t.contains('SAR') ||
+                t.contains('ر.س') ||
+                t.contains('﷼')) &&
+            RegExp(r'[0-9\u0660-\u0669]').hasMatch(t);
+        if (isMoney) {
           money.add(MatrixUtils.transformRect(
             p.getTransformTo(null),
             Offset.zero & p.size,

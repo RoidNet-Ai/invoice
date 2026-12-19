@@ -227,13 +227,8 @@ class _CurrencyCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              totals.currency,
-              style: theme.textTheme.labelLarge?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: 8),
+            // No bare currency heading: every figure below already reads
+            // "SAR 19,492.50", so a heading saying "SAR" says it a fifth time.
             // Two figures side by side only when there is room for two. Below
             // that they stack, because side by side is what made them touch.
             LayoutBuilder(
