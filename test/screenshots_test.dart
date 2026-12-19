@@ -87,6 +87,7 @@ void main() {
     String name,
     Widget page, {
     required String locale,
+    Future<void> Function(WidgetTester tester)? after,
   }) async {
     final arabic = locale == 'ar';
     // Store targets: phone (Play feature frames), apple (App Store iPhone
@@ -136,6 +137,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    if (after != null) {
+      await after(tester);
+      await tester.pumpAndSettle();
+    }
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('$dir/${name}_$locale.png'));
   }
@@ -156,8 +161,24 @@ void main() {
           (t) => shot(t, 'clients', const ClientsPage(), locale: locale));
       testWidgets('settings $tag',
           (t) => shot(t, 'settings', const SettingsPage(), locale: locale));
-      testWidgets('reports $tag',
-          (t) => shot(t, 'reports', const ReportsPage(), locale: locale));
+      // Reports opens on this month, and the seed is dated November, so the
+      // default frame is the empty state. The all-time period is the screen
+      // with the money on it, which is the one worth showing.
+      const allTime = {
+        'en': 'All',
+        'ar': 'الكل',
+        'tr': 'Tümü',
+        'es': 'Todo',
+        'de': 'Gesamt',
+        'fr': 'Tout',
+        'pt': 'Tudo',
+      };
+      testWidgets(
+          'reports $tag',
+          (t) => shot(t, 'reports', const ReportsPage(),
+              locale: locale, after: (tester) async {
+                await tester.tap(find.text(allTime[locale]!).first);
+              }));
       testWidgets('recurring $tag',
           (t) => shot(t, 'recurring', const RecurringPage(), locale: locale));
       testWidgets(
