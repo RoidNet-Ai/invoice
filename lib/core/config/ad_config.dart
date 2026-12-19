@@ -62,4 +62,8 @@ class AdConfig {
 
   static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'G';
+  /// True only when a real unit id is configured for this build. There is no
+  /// test-id fallback: without a real unit the app shows no ads at all.
+  static bool get isConfigured => bannerUnitId.isNotEmpty;
+
 }
