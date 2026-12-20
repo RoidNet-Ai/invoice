@@ -1,0 +1,48 @@
+{
+  "name": {
+    "en": "Easy Invoice Maker & Receipts",
+    "ar": "Easy Invoice Maker & Receipts"
+  },
+  "tagline": {
+    "en": "An invoice, a receipt and a record of who owes what",
+    "ar": "فاتورة وإيصال وسجل بمن عليه"
+  },
+  "claims": {
+    "en": [
+      "PDF invoices",
+      "Clients and items on file",
+      "Reports"
+    ],
+    "ar": [
+      "فواتير PDF",
+      "عملاء وأصناف محفوظة",
+      "تقارير"
+    ]
+  },
+  "langs": [
+    "en",
+    "ar"
+  ],
+  "bg": [
+    "#14213D",
+    "#0F1623"
+  ],
+  "arc": "#F59E0B",
+  "accent": "#F59E0B",
+  "tagline_colour": "#D7DCE7",
+  "icon": "assets/icon/icon.png",
+  "fonts": {
+    "bold": {
+      "en": "assets/fonts/inter/Inter-Bold.ttf",
+      "ar": "assets/fonts/almarai/Almarai-Bold.ttf"
+    },
+    "regular": {
+      "en": "assets/fonts/inter/Inter-Regular.ttf",
+      "ar": "assets/fonts/almarai/Almarai-Regular.ttf"
+    }
+  },
+  "shot": {
+    "en": "fastlane/metadata/android/en-US/images/phoneScreenshots/02_editor.png",
+    "ar": "fastlane/metadata/android/ar/images/phoneScreenshots/02_editor.png"
+  }
+}
