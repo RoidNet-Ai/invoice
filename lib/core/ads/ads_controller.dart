@@ -18,10 +18,6 @@ class AdsController {
   bool _consentReady = false;
   bool _isPro = false;
 
-  /// iOS App Tracking Transparency result: true when the user declined or
-  /// is restricted, so every ad request goes out non-personalized.
-  bool _trackingDenied = true;
-
   /// Ad request used by every format: non-personalized when tracking is
   /// denied on iOS.
   AdRequest get adRequest => AdRequest(nonPersonalizedAds: true);
