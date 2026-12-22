@@ -879,26 +879,14 @@ class _ItemCard extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Column(
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: item.description,
-                    onChanged: (_) => onChanged(),
-                    decoration: InputDecoration(
-                      hintText: context.tr('itemDescription'),
-                    ),
-                  ),
-                ),
-                if (onRemove != null)
-                  IconButton(
-                    icon: Icon(
-                      Icons.close_rounded,
-                      color: theme.colorScheme.error,
-                    ),
-                    onPressed: onRemove,
-                  ),
-              ],
+            // Full width: sharing this row with the delete button left the
+            // description one character short in Spanish.
+            TextField(
+              controller: item.description,
+              onChanged: (_) => onChanged(),
+              decoration: InputDecoration(
+                hintText: context.tr('itemDescription'),
+              ),
             ),
             const SizedBox(height: 8),
             Row(
@@ -950,14 +938,24 @@ class _ItemCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 6),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: Text(
-                formatMoney(item.total, currency, lang),
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
+            Row(
+              children: [
+                if (onRemove != null)
+                  IconButton(
+                    icon: Icon(
+                      Icons.close_rounded,
+                      color: theme.colorScheme.error,
+                    ),
+                    onPressed: onRemove,
+                  ),
+                const Spacer(),
+                Text(
+                  formatMoney(item.total, currency, lang),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
+              ],
             ),
             const SizedBox(height: 8),
             Row(
