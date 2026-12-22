@@ -393,6 +393,18 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                             ),
                           )
                           .toList(),
+                      selectedItemBuilder: (context) => kCurrencies
+                          .map(
+                            (c) => Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                c.code,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          )
+                          .toList(),
                       onChanged: (v) =>
                           setState(() => _currency = v ?? _currency),
                     ),
@@ -762,7 +774,7 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                       target.description.text = item.description.isNotEmpty
                           ? '${item.name} — ${item.description}'
                           : item.name;
-                      target.price.text = item.unitPrice.toString();
+                      target.price.text = item.unitPrice.toStringAsFixed(2);
                       target.unit.text = item.unit;
                       if (empty == null) _items.add(target);
                     });
@@ -793,7 +805,7 @@ class _EditableItem {
     final e = _EditableItem();
     e.description.text = item.description;
     e.qty.text = item.quantity.toString();
-    e.price.text = item.unitPrice.toString();
+    e.price.text = item.unitPrice.toStringAsFixed(2);
     e.unit.text = item.unit;
     e.tax.text = item.taxRate?.toString() ?? '';
     e.imagePath = item.imagePath;
@@ -880,7 +892,7 @@ class _ItemCard extends StatelessWidget {
             Row(
               children: [
                 SizedBox(
-                  width: 76,
+                  width: 56,
                   child: TextField(
                     controller: item.qty,
                     keyboardType: const TextInputType.numberWithOptions(
@@ -889,22 +901,27 @@ class _ItemCard extends StatelessWidget {
                     onChanged: (_) => onChanged(),
                     decoration: InputDecoration(
                       hintText: context.tr('quantity'),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                SizedBox(
-                  width: 72,
-                  child: TextField(
-                    controller: item.unit,
-                    onChanged: (_) => onChanged(),
-                    decoration: InputDecoration(
-                      hintText: context.tr('unitHint'),
+                      contentPadding:
+                          const EdgeInsetsDirectional.fromSTEB(8, 14, 8, 14),
                     ),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
+                  flex: 3,
+                  child: TextField(
+                    controller: item.unit,
+                    onChanged: (_) => onChanged(),
+                    decoration: InputDecoration(
+                      hintText: context.tr('unitHint'),
+                      contentPadding:
+                          const EdgeInsetsDirectional.fromSTEB(8, 14, 8, 14),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  flex: 4,
                   child: TextField(
                     controller: item.price,
                     keyboardType: const TextInputType.numberWithOptions(
@@ -913,17 +930,22 @@ class _ItemCard extends StatelessWidget {
                     onChanged: (_) => onChanged(),
                     decoration: InputDecoration(
                       hintText: context.tr('unitPrice'),
+                      contentPadding:
+                          const EdgeInsetsDirectional.fromSTEB(8, 14, 8, 14),
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Text(
-                  formatMoney(item.total, currency, lang),
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
               ],
+            ),
+            const SizedBox(height: 6),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Text(
+                formatMoney(item.total, currency, lang),
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
             const SizedBox(height: 8),
             Row(
