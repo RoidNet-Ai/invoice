@@ -223,7 +223,10 @@ CurrencyInfo currencyInfo(String code) => kCurrencies.firstWhere(
 /// the 'en' formatter; only the currency symbol/name is localized.
 String formatMoney(double amount, String currencyCode, String languageCode) {
   final info = currencyInfo(currencyCode);
-  const locale = 'en';
+  // Latin digits in every language (owner rule). Arabic therefore formats as
+  // English; the other locales keep their own grouping and decimal marks,
+  // which are Latin digits already.
+  final locale = languageCode == 'ar' ? 'en' : languageCode;
   final number = NumberFormat('#,##0.00', locale);
   final formatted = info.decimals == 2
       ? number.format(amount)
@@ -233,6 +236,23 @@ String formatMoney(double amount, String currencyCode, String languageCode) {
   return ascii ? '${info.symbol}$formatted' : '${info.code} $formatted';
 }
 
+/// Plain money text: the same symbol placement as [formatMoney] but no
+/// thousands grouping and a dot decimal, in Latin digits.
+///
+/// Used where the amount is edited in a field and for the total of the same
+/// row, so one row never shows two formats for one number.
+String formatMoneyPlain(
+  double amount,
+  String currencyCode,
+  String languageCode,
+) {
+  final info = currencyInfo(currencyCode);
+  final text = amount.toStringAsFixed(info.decimals);
+  if (languageCode == 'ar') return '$text\u00A0${info.symbol}';
+  final ascii = info.symbol.codeUnits.every((u) => u < 128);
+  return ascii ? '${info.symbol}$text' : '${info.code} $text';
+}
+
 /// Compact money format without decimals when the value is whole.
 String formatMoneyCompact(
   double amount,
@@ -240,7 +260,7 @@ String formatMoneyCompact(
   String languageCode,
 ) {
   final info = currencyInfo(currencyCode);
-  const locale = 'en';
+  final locale = languageCode == 'ar' ? 'en' : languageCode;
   final hasFraction = amount != amount.roundToDouble();
   final pattern = info.decimals == 0 || !hasFraction ? '#,##0' : '#,##0.00';
   final formatted = NumberFormat(pattern, locale).format(amount);

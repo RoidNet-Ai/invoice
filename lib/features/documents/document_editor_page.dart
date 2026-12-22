@@ -804,7 +804,7 @@ class _EditableItem {
   factory _EditableItem.from(LineItem item) {
     final e = _EditableItem();
     e.description.text = item.description;
-    e.qty.text = item.quantity.toString();
+    e.qty.text = _quantityText(item.quantity);
     e.price.text = item.unitPrice.toStringAsFixed(2);
     e.unit.text = item.unit;
     e.tax.text = item.taxRate?.toString() ?? '';
@@ -941,7 +941,7 @@ class _ItemCard extends StatelessWidget {
             Align(
               alignment: AlignmentDirectional.centerEnd,
               child: Text(
-                formatMoney(item.total, currency, lang),
+                formatMoneyPlain(item.total, currency, lang),
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -951,7 +951,7 @@ class _ItemCard extends StatelessWidget {
             Row(
               children: [
                 SizedBox(
-                  width: 100,
+                  width: 124,
                   child: TextField(
                     controller: item.tax,
                     keyboardType: const TextInputType.numberWithOptions(
@@ -961,6 +961,8 @@ class _ItemCard extends StatelessWidget {
                     decoration: InputDecoration(
                       hintText: context.tr('taxPct'),
                       isDense: true,
+                      contentPadding:
+                          const EdgeInsetsDirectional.fromSTEB(8, 14, 8, 14),
                     ),
                   ),
                 ),
@@ -1105,3 +1107,7 @@ class _LabeledField extends StatelessWidget {
     );
   }
 }
+
+/// A quantity is a count: no trailing ".0" in the field.
+String _quantityText(double q) =>
+    q == q.roundToDouble() ? q.toInt().toString() : q.toString();
