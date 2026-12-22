@@ -50,18 +50,17 @@ class _DocumentsPageState extends ConsumerState<DocumentsPage> {
               ),
             ),
             const SizedBox(height: 8),
-            SizedBox(
-              height: 44,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 0),
+            // A horizontal strip cut the last chip at the card edge in six of
+            // the seven languages; a wrap keeps every word whole.
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 0),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
                 children: [
                   _chip(null, context.tr('filterAll')),
-                  const SizedBox(width: 8),
                   _chip(DocType.invoice, context.tr('filterInvoices')),
-                  const SizedBox(width: 8),
                   _chip(DocType.estimate, context.tr('filterEstimates')),
-                  const SizedBox(width: 8),
                   _chip(DocType.receipt, context.tr('filterReceipts')),
                   _chip(DocType.proforma, context.tr('filterProforma')),
                   _chip(DocType.purchaseOrder, context.tr('filterPO')),

@@ -1,11 +1,20 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/status_grammar.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/money.dart';
 
 String statusLabel(BuildContext context, InvoiceDocument doc) {
+  final lang = Localizations.localeOf(context).languageCode;
+  final agreed = agreedStatusLabel(
+    lang,
+    doc.status,
+    docTypeGender(lang, doc.type),
+    overdue: doc.isOverdue,
+  );
+  if (agreed != null) return agreed;
   if (doc.isOverdue) return context.tr('statusOverdue');
   return switch (doc.status) {
     DocStatus.draft => context.tr('statusDraft'),

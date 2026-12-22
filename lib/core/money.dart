@@ -284,10 +284,14 @@ String formatDate(String key, String languageCode) {
     final p = key.split('-').map(int.parse).toList();
     final d = DateTime(p[0], p[1], p[2]);
     const locales = {'en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'};
-    // Localized month names, Latin digits always (owner rule).
-    final formatted = DateFormat.yMMMd(
-      locales.contains(languageCode) ? languageCode : 'en',
-    ).format(d);
+    // Localized month names, Latin digits always (owner rule). Portuguese
+    // month names are long enough to wrap a date chip onto two lines, so it
+    // uses the numeric form Brazilians read every day.
+    final formatted = languageCode == 'pt'
+        ? DateFormat('dd/MM/yyyy').format(d)
+        : DateFormat.yMMMd(
+            locales.contains(languageCode) ? languageCode : 'en',
+          ).format(d);
     return formatted.replaceAllMapped(
       RegExp(r'[\u0660-\u0669\u06F0-\u06F9]'),
       (m) {
