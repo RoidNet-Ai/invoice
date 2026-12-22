@@ -236,6 +236,14 @@ String formatMoney(double amount, String currencyCode, String languageCode) {
   return ascii ? '${info.symbol}$formatted' : '${info.code} $formatted';
 }
 
+/// Money as an editable field shows it: no thousands grouping (a grouped
+/// value would jump while typing) but the locale's own decimal separator, so
+/// a Turkish field reads 4500,00 and an English one 4500.00. Latin digits.
+String formatMoneyField(double amount, String languageCode) {
+  final locale = languageCode == 'ar' ? 'en' : languageCode;
+  return NumberFormat('0.00', locale).format(amount);
+}
+
 /// Plain money text: the same symbol placement as [formatMoney] but no
 /// thousands grouping and a dot decimal, in Latin digits.
 ///

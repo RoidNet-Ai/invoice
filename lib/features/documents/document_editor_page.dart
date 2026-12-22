@@ -128,9 +128,10 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
       for (final i in _items) {
         i.dispose();
       }
+      final lang = Localizations.localeOf(context).languageCode;
       _items = existing.items.isEmpty
           ? [_EditableItem()]
-          : existing.items.map(_EditableItem.from).toList();
+          : existing.items.map((i) => _EditableItem.from(i, lang)).toList();
     } else {
       _currency = app.business.defaultCurrency;
       _taxRate.text = app.business.defaultTaxRate == 0
@@ -473,15 +474,14 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                     keyboard: TextInputType.emailAddress,
                   ),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _field(
-                    _clientPhone,
-                    context.tr('phone'),
-                    keyboard: TextInputType.phone,
-                  ),
-                ),
               ],
+            ),
+            const SizedBox(height: 8),
+            _field(
+              _clientPhone,
+              context.tr('phone'),
+              keyboard: TextInputType.phone,
+              direction: TextDirection.ltr,
             ),
             const SizedBox(height: 8),
             _field(_clientAddress, context.tr('address')),
@@ -774,7 +774,9 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                       target.description.text = item.description.isNotEmpty
                           ? '${item.name} — ${item.description}'
                           : item.name;
-                      target.price.text = item.unitPrice.toStringAsFixed(2);
+                      target.price.text = formatMoneyField(
+                          item.unitPrice,
+                          Localizations.localeOf(context).languageCode);
                       target.unit.text = item.unit;
                       if (empty == null) _items.add(target);
                     });
@@ -791,9 +793,15 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
     TextEditingController controller,
     String hint, {
     TextInputType? keyboard,
+    TextDirection? direction,
   }) => TextField(
     controller: controller,
     keyboardType: keyboard,
+    // A phone number keeps its own left-to-right order inside an Arabic
+    // paragraph; without this the leading + lands at the wrong end.
+    textDirection: direction,
+    textAlign:
+        direction == TextDirection.ltr ? TextAlign.start : TextAlign.start,
     decoration: InputDecoration(hintText: hint),
   );
 }
@@ -801,11 +809,11 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
 class _EditableItem {
   _EditableItem();
 
-  factory _EditableItem.from(LineItem item) {
+  factory _EditableItem.from(LineItem item, String lang) {
     final e = _EditableItem();
     e.description.text = item.description;
     e.qty.text = _quantityText(item.quantity);
-    e.price.text = item.unitPrice.toStringAsFixed(2);
+    e.price.text = formatMoneyField(item.unitPrice, lang);
     e.unit.text = item.unit;
     e.tax.text = item.taxRate?.toString() ?? '';
     e.imagePath = item.imagePath;
@@ -820,12 +828,16 @@ class _EditableItem {
   String? imagePath;
 
   double get total =>
-      (double.tryParse(qty.text) ?? 0) * (double.tryParse(price.text) ?? 0);
+      (double.tryParse(qty.text) ?? 0) * (_amount(price.text) ?? 0);
+
+  /// A price may be typed with the locale's decimal comma.
+  static double? _amount(String text) =>
+      double.tryParse(text.replaceAll(',', '.'));
 
   LineItem toLineItem() => LineItem(
     description: description.text.trim(),
     quantity: double.tryParse(qty.text) ?? 1,
-    unitPrice: double.tryParse(price.text) ?? 0,
+    unitPrice: _amount(price.text) ?? 0,
     unit: unit.text.trim(),
     taxRate: tax.text.trim().isEmpty ? null : double.tryParse(tax.text),
     imagePath: imagePath,
@@ -941,7 +953,7 @@ class _ItemCard extends StatelessWidget {
             Align(
               alignment: AlignmentDirectional.centerEnd,
               child: Text(
-                formatMoneyPlain(item.total, currency, lang),
+                formatMoney(item.total, currency, lang),
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
