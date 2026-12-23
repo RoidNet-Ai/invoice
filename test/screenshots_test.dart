@@ -106,7 +106,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          initialStateProvider.overrideWithValue(seedState(arabic: arabic)),
+          initialStateProvider.overrideWithValue(seedState(locale: locale)),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -122,7 +122,7 @@ void main() {
           ],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           theme: appTheme(Brightness.light,
-              Color(seedState(arabic: arabic).business.accentColor),
+              Color(seedState(locale: locale).business.accentColor),
               arabic: arabic,
               fontFamily: brandFontFor(locale)).copyWith(
               // Headless captures paint elevation shadows as solid black

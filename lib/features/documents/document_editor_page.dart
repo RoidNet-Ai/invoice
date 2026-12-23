@@ -128,9 +128,10 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
       for (final i in _items) {
         i.dispose();
       }
+      final lang = Localizations.localeOf(context).languageCode;
       _items = existing.items.isEmpty
           ? [_EditableItem()]
-          : existing.items.map(_EditableItem.from).toList();
+          : existing.items.map((i) => _EditableItem.from(i, lang)).toList();
     } else {
       _currency = app.business.defaultCurrency;
       _taxRate.text = app.business.defaultTaxRate == 0
@@ -393,6 +394,18 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                             ),
                           )
                           .toList(),
+                      selectedItemBuilder: (context) => kCurrencies
+                          .map(
+                            (c) => Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                c.code,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          )
+                          .toList(),
                       onChanged: (v) =>
                           setState(() => _currency = v ?? _currency),
                     ),
@@ -461,15 +474,14 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                     keyboard: TextInputType.emailAddress,
                   ),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _field(
-                    _clientPhone,
-                    context.tr('phone'),
-                    keyboard: TextInputType.phone,
-                  ),
-                ),
               ],
+            ),
+            const SizedBox(height: 8),
+            _field(
+              _clientPhone,
+              context.tr('phone'),
+              keyboard: TextInputType.phone,
+              direction: TextDirection.ltr,
             ),
             const SizedBox(height: 8),
             _field(_clientAddress, context.tr('address')),
@@ -762,7 +774,9 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
                       target.description.text = item.description.isNotEmpty
                           ? '${item.name} — ${item.description}'
                           : item.name;
-                      target.price.text = item.unitPrice.toString();
+                      target.price.text = formatMoneyField(
+                          item.unitPrice,
+                          Localizations.localeOf(context).languageCode);
                       target.unit.text = item.unit;
                       if (empty == null) _items.add(target);
                     });
@@ -779,9 +793,15 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
     TextEditingController controller,
     String hint, {
     TextInputType? keyboard,
+    TextDirection? direction,
   }) => TextField(
     controller: controller,
     keyboardType: keyboard,
+    // A phone number keeps its own left-to-right order inside an Arabic
+    // paragraph; without this the leading + lands at the wrong end.
+    textDirection: direction,
+    textAlign:
+        direction == TextDirection.ltr ? TextAlign.start : TextAlign.start,
     decoration: InputDecoration(hintText: hint),
   );
 }
@@ -789,11 +809,11 @@ class _DocumentEditorPageState extends ConsumerState<DocumentEditorPage> {
 class _EditableItem {
   _EditableItem();
 
-  factory _EditableItem.from(LineItem item) {
+  factory _EditableItem.from(LineItem item, String lang) {
     final e = _EditableItem();
     e.description.text = item.description;
-    e.qty.text = item.quantity.toString();
-    e.price.text = item.unitPrice.toString();
+    e.qty.text = _quantityText(item.quantity);
+    e.price.text = formatMoneyField(item.unitPrice, lang);
     e.unit.text = item.unit;
     e.tax.text = item.taxRate?.toString() ?? '';
     e.imagePath = item.imagePath;
@@ -808,12 +828,16 @@ class _EditableItem {
   String? imagePath;
 
   double get total =>
-      (double.tryParse(qty.text) ?? 0) * (double.tryParse(price.text) ?? 0);
+      (double.tryParse(qty.text) ?? 0) * (_amount(price.text) ?? 0);
+
+  /// A price may be typed with the locale's decimal comma.
+  static double? _amount(String text) =>
+      double.tryParse(text.replaceAll(',', '.'));
 
   LineItem toLineItem() => LineItem(
     description: description.text.trim(),
     quantity: double.tryParse(qty.text) ?? 1,
-    unitPrice: double.tryParse(price.text) ?? 0,
+    unitPrice: _amount(price.text) ?? 0,
     unit: unit.text.trim(),
     taxRate: tax.text.trim().isEmpty ? null : double.tryParse(tax.text),
     imagePath: imagePath,
@@ -855,32 +879,20 @@ class _ItemCard extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Column(
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: item.description,
-                    onChanged: (_) => onChanged(),
-                    decoration: InputDecoration(
-                      hintText: context.tr('itemDescription'),
-                    ),
-                  ),
-                ),
-                if (onRemove != null)
-                  IconButton(
-                    icon: Icon(
-                      Icons.close_rounded,
-                      color: theme.colorScheme.error,
-                    ),
-                    onPressed: onRemove,
-                  ),
-              ],
+            // Full width: sharing this row with the delete button left the
+            // description one character short in Spanish.
+            TextField(
+              controller: item.description,
+              onChanged: (_) => onChanged(),
+              decoration: InputDecoration(
+                hintText: context.tr('itemDescription'),
+              ),
             ),
             const SizedBox(height: 8),
             Row(
               children: [
                 SizedBox(
-                  width: 76,
+                  width: 56,
                   child: TextField(
                     controller: item.qty,
                     keyboardType: const TextInputType.numberWithOptions(
@@ -889,22 +901,27 @@ class _ItemCard extends StatelessWidget {
                     onChanged: (_) => onChanged(),
                     decoration: InputDecoration(
                       hintText: context.tr('quantity'),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                SizedBox(
-                  width: 72,
-                  child: TextField(
-                    controller: item.unit,
-                    onChanged: (_) => onChanged(),
-                    decoration: InputDecoration(
-                      hintText: context.tr('unitHint'),
+                      contentPadding:
+                          const EdgeInsetsDirectional.fromSTEB(8, 14, 8, 14),
                     ),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
+                  flex: 3,
+                  child: TextField(
+                    controller: item.unit,
+                    onChanged: (_) => onChanged(),
+                    decoration: InputDecoration(
+                      hintText: context.tr('unitHint'),
+                      contentPadding:
+                          const EdgeInsetsDirectional.fromSTEB(8, 14, 8, 14),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  flex: 4,
                   child: TextField(
                     controller: item.price,
                     keyboardType: const TextInputType.numberWithOptions(
@@ -913,10 +930,25 @@ class _ItemCard extends StatelessWidget {
                     onChanged: (_) => onChanged(),
                     decoration: InputDecoration(
                       hintText: context.tr('unitPrice'),
+                      contentPadding:
+                          const EdgeInsetsDirectional.fromSTEB(8, 14, 8, 14),
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                if (onRemove != null)
+                  IconButton(
+                    icon: Icon(
+                      Icons.close_rounded,
+                      color: theme.colorScheme.error,
+                    ),
+                    onPressed: onRemove,
+                  ),
+                const Spacer(),
                 Text(
                   formatMoney(item.total, currency, lang),
                   style: theme.textTheme.titleSmall?.copyWith(
@@ -929,7 +961,7 @@ class _ItemCard extends StatelessWidget {
             Row(
               children: [
                 SizedBox(
-                  width: 100,
+                  width: 124,
                   child: TextField(
                     controller: item.tax,
                     keyboardType: const TextInputType.numberWithOptions(
@@ -939,6 +971,8 @@ class _ItemCard extends StatelessWidget {
                     decoration: InputDecoration(
                       hintText: context.tr('taxPct'),
                       isDense: true,
+                      contentPadding:
+                          const EdgeInsetsDirectional.fromSTEB(8, 14, 8, 14),
                     ),
                   ),
                 ),
@@ -1083,3 +1117,7 @@ class _LabeledField extends StatelessWidget {
     );
   }
 }
+
+/// A quantity is a count: no trailing ".0" in the field.
+String _quantityText(double q) =>
+    q == q.roundToDouble() ? q.toInt().toString() : q.toString();

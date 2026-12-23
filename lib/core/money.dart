@@ -223,7 +223,10 @@ CurrencyInfo currencyInfo(String code) => kCurrencies.firstWhere(
 /// the 'en' formatter; only the currency symbol/name is localized.
 String formatMoney(double amount, String currencyCode, String languageCode) {
   final info = currencyInfo(currencyCode);
-  const locale = 'en';
+  // Latin digits in every language (owner rule). Arabic therefore formats as
+  // English; the other locales keep their own grouping and decimal marks,
+  // which are Latin digits already.
+  final locale = languageCode == 'ar' ? 'en' : languageCode;
   final number = NumberFormat('#,##0.00', locale);
   final formatted = info.decimals == 2
       ? number.format(amount)
@@ -233,6 +236,31 @@ String formatMoney(double amount, String currencyCode, String languageCode) {
   return ascii ? '${info.symbol}$formatted' : '${info.code} $formatted';
 }
 
+/// Money as an editable field shows it: no thousands grouping (a grouped
+/// value would jump while typing) but the locale's own decimal separator, so
+/// a Turkish field reads 4500,00 and an English one 4500.00. Latin digits.
+String formatMoneyField(double amount, String languageCode) {
+  final locale = languageCode == 'ar' ? 'en' : languageCode;
+  return NumberFormat('0.00', locale).format(amount);
+}
+
+/// Plain money text: the same symbol placement as [formatMoney] but no
+/// thousands grouping and a dot decimal, in Latin digits.
+///
+/// Used where the amount is edited in a field and for the total of the same
+/// row, so one row never shows two formats for one number.
+String formatMoneyPlain(
+  double amount,
+  String currencyCode,
+  String languageCode,
+) {
+  final info = currencyInfo(currencyCode);
+  final text = amount.toStringAsFixed(info.decimals);
+  if (languageCode == 'ar') return '$text\u00A0${info.symbol}';
+  final ascii = info.symbol.codeUnits.every((u) => u < 128);
+  return ascii ? '${info.symbol}$text' : '${info.code} $text';
+}
+
 /// Compact money format without decimals when the value is whole.
 String formatMoneyCompact(
   double amount,
@@ -240,7 +268,7 @@ String formatMoneyCompact(
   String languageCode,
 ) {
   final info = currencyInfo(currencyCode);
-  const locale = 'en';
+  final locale = languageCode == 'ar' ? 'en' : languageCode;
   final hasFraction = amount != amount.roundToDouble();
   final pattern = info.decimals == 0 || !hasFraction ? '#,##0' : '#,##0.00';
   final formatted = NumberFormat(pattern, locale).format(amount);
@@ -256,10 +284,14 @@ String formatDate(String key, String languageCode) {
     final p = key.split('-').map(int.parse).toList();
     final d = DateTime(p[0], p[1], p[2]);
     const locales = {'en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'};
-    // Localized month names, Latin digits always (owner rule).
-    final formatted = DateFormat.yMMMd(
-      locales.contains(languageCode) ? languageCode : 'en',
-    ).format(d);
+    // Localized month names, Latin digits always (owner rule). Portuguese
+    // month names are long enough to wrap a date chip onto two lines, so it
+    // uses the numeric form Brazilians read every day.
+    final formatted = languageCode == 'pt'
+        ? DateFormat('dd/MM/yyyy').format(d)
+        : DateFormat.yMMMd(
+            locales.contains(languageCode) ? languageCode : 'en',
+          ).format(d);
     return formatted.replaceAllMapped(
       RegExp(r'[\u0660-\u0669\u06F0-\u06F9]'),
       (m) {
