@@ -41,9 +41,9 @@ class CurrencyTotals {
   CurrencyTotals(this.currency);
 
   final String currency;
-  double invoiced = 0; // sum of invoice totals (any status)
+  double invoiced = 0; // sum of issued invoice totals, excluding drafts/cancelled
   double collected = 0; // sum of amountPaid on invoices
-  double get outstanding => invoiced - collected;
+  double outstanding = 0; // balances due on issued, unpaid invoices
   int invoiceCount = 0;
   int overdueCount = 0;
   double overdueAmount = 0;
@@ -55,8 +55,15 @@ Map<String, CurrencyTotals> aggregateByCurrency(List<InvoiceDocument> docs) {
   final out = <String, CurrencyTotals>{};
   for (final d in docs.where((d) => d.type == DocType.invoice)) {
     final t = out.putIfAbsent(d.currency, () => CurrencyTotals(d.currency));
-    t.invoiced += d.total;
+    if (d.status != DocStatus.draft && d.status != DocStatus.cancelled) {
+      t.invoiced += d.total;
+    }
     t.collected += d.amountPaid.clamp(0, d.total);
+    if (d.status != DocStatus.draft &&
+        d.status != DocStatus.cancelled &&
+        d.status != DocStatus.paid) {
+      t.outstanding += d.balanceDue;
+    }
     t.invoiceCount++;
     if (d.isOverdue) {
       t.overdueCount++;
