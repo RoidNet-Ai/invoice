@@ -338,6 +338,7 @@ const Map<String, String> frStrings = {
   'reportInvoiced': 'Facturé',
   'reportCollected': 'Encaissé',
   'reportOutstanding': 'En attente',
+  'reportDraftsNotIncluded': 'Brouillons non inclus : {count}',
   'reportOverdueCount': 'En retard ({count})',
   'reportInvoiceCount': '{count} factures',
   'reportInvoiceCountOne': '{count} facture',

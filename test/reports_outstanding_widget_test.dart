@@ -76,6 +76,7 @@ void main() {
     final invoicedAmount = amountForLabel(tester, 'Invoiced');
     final collectedAmount = amountForLabel(tester, 'Collected');
     final reportsAmount = amountForLabel(tester, 'Outstanding');
+    expect(find.text('Drafts not included: 1'), findsOneWidget);
 
     // The fixture's issued balances are SAR 5,762.50 + SAR 6,555.00.
     // The SAR 100 draft must not change either screen's outstanding figure.

@@ -337,6 +337,7 @@ const Map<String, String> esStrings = {
   'reportInvoiced': 'Facturado',
   'reportCollected': 'Cobrado',
   'reportOutstanding': 'Pendiente',
+  'reportDraftsNotIncluded': 'Borradores no incluidos: {count}',
   'reportOverdueCount': 'Vencidas ({count})',
   'reportInvoiceCount': '{count} facturas',
   'reportInvoiceCountOne': '{count} factura',

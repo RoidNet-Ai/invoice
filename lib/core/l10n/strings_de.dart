@@ -338,6 +338,7 @@ const Map<String, String> deStrings = {
   'reportInvoiced': 'In Rechnung gestellt',
   'reportCollected': 'Eingegangen',
   'reportOutstanding': 'Offen',
+  'reportDraftsNotIncluded': 'Nicht enthaltene Entwürfe: {count}',
   'reportOverdueCount': 'Überfällig ({count})',
   'reportInvoiceCount': '{count} Rechnungen',
   'reportInvoiceCountOne': '{count} Rechnung',
