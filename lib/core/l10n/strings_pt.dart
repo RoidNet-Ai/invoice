@@ -338,6 +338,7 @@ const Map<String, String> ptStrings = {
   'reportInvoiced': 'Faturado',
   'reportCollected': 'Recebido',
   'reportOutstanding': 'Em aberto',
+  'reportDraftsNotIncluded': 'Rascunhos não incluídos: {count}',
   'reportOverdueCount': 'Vencidas ({count})',
   'reportInvoiceCount': '{count} faturas',
   'reportInvoiceCountOne': '{count} fatura',

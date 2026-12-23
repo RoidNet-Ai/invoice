@@ -44,7 +44,13 @@ void main() {
     final docs = [
       inv(currency: 'SAR', price: 100, paid: 40),
       inv(id: 'y', type: DocType.receipt, price: 50),
-      inv(id: 'z', currency: 'USD', price: 200, paid: 250),
+      inv(
+        id: 'z',
+        currency: 'USD',
+        price: 200,
+        paid: 250,
+        status: DocStatus.paid,
+      ),
     ];
     final t = aggregateByCurrency(docs);
     expect(t['SAR']!.invoiced, 100);

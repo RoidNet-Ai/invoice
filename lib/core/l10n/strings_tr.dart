@@ -336,6 +336,7 @@ const Map<String, String> trStrings = {
   'reportInvoiced': 'Faturalanan',
   'reportCollected': 'Tahsil edilen',
   'reportOutstanding': 'Bekleyen',
+  'reportDraftsNotIncluded': 'Dahil edilmeyen taslaklar: {count}',
   'reportOverdueCount': 'Vadesi geçen ({count})',
   'reportInvoiceCount': '{count} fatura',
   'reportInvoiceCountOne': '{count} fatura',

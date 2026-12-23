@@ -269,6 +269,20 @@ class _CurrencyCard extends StatelessWidget {
                       Row(children: [first, second]),
                       const SizedBox(height: 12),
                       Row(children: [third, fourth]),
+                      if (totals.draftCount > 0) ...[
+                        const SizedBox(height: 12),
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            context.tr('reportDraftsNotIncluded', {
+                              'count': '${totals.draftCount}',
+                            }),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
                   );
                 }
@@ -282,6 +296,17 @@ class _CurrencyCard extends StatelessWidget {
                     third,
                     const SizedBox(height: 10),
                     fourth,
+                    if (totals.draftCount > 0) ...[
+                      const SizedBox(height: 10),
+                      Text(
+                        context.tr('reportDraftsNotIncluded', {
+                          'count': '${totals.draftCount}',
+                        }),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ],
                 );
               },

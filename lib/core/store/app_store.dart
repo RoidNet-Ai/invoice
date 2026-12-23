@@ -372,7 +372,8 @@ class AppController extends Notifier<AppState> {
 
   void recordPayment(String id, double amount) {
     final doc = state.documents.where((d) => d.id == id).firstOrNull;
-    if (doc == null) return;
+    // A draft is not owed by anyone yet, so it cannot take money.
+    if (doc == null || doc.status == DocStatus.draft) return;
     final paid = doc.amountPaid + amount;
     final status = paid >= doc.total - 0.0001
         ? DocStatus.paid
