@@ -423,7 +423,8 @@ class DocumentDetailPage extends ConsumerWidget {
               ),
             if (doc.type == DocType.invoice &&
                 doc.status != DocStatus.paid &&
-                doc.status != DocStatus.cancelled) ...[
+                doc.status != DocStatus.cancelled &&
+                doc.status != DocStatus.draft) ...[
               const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: () => _recordPaymentSheet(context, ref, doc),
@@ -433,7 +434,8 @@ class DocumentDetailPage extends ConsumerWidget {
             ],
             if (doc.type == DocType.invoice &&
                 doc.status != DocStatus.paid &&
-                doc.status != DocStatus.cancelled) ...[
+                doc.status != DocStatus.cancelled &&
+                doc.status != DocStatus.draft) ...[
               const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: () {

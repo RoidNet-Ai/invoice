@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:invoice/core/models/models.dart';
 import 'package:invoice/core/store/app_store.dart';
+import 'package:invoice/features/documents/document_detail_page.dart';
 import 'package:invoice/features/home/home_page.dart';
 import 'package:invoice/features/reports/reports_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -95,5 +96,38 @@ void main() {
       'Reports invoiced: $invoicedAmount | '
       'Reports collected: $collectedAmount',
     );
+  });
+
+  testWidgets('a draft invoice offers no payment action', (tester) async {
+    tester.view.physicalSize = const Size(1200, 4200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final base = seedState();
+    final draft = InvoiceDocument(
+      id: 'draft-proof',
+      type: DocType.invoice,
+      number: 'INV-0004',
+      clientName: 'Draft client',
+      issueDate: '2026-11-21',
+      currency: 'SAR',
+      items: [LineItem(description: 'Draft work', quantity: 1, unitPrice: 100)],
+      status: DocStatus.draft,
+    );
+    final state = base.copyWith(documents: [...base.documents, draft]);
+    await tester.pumpWidget(
+      wrap(const DocumentDetailPage(docId: 'draft-proof'), state),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Record payment'), findsNothing);
+    expect(find.text('Mark as paid'), findsNothing);
+
+    // Control: an issued invoice still offers both.
+    await tester.pumpWidget(
+      wrap(const DocumentDetailPage(docId: 'd4'), state),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Record payment'), findsOneWidget);
+    expect(find.text('Mark as paid'), findsOneWidget);
   });
 }

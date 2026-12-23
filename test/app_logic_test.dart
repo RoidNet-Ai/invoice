@@ -146,6 +146,7 @@ void main() {
         id: '',
         type: DocType.invoice,
         number: 'INV-0001',
+        status: DocStatus.sent,
         items: [LineItem(description: 'a', quantity: 1, unitPrice: 100)],
       ));
       ctrl.recordPayment(doc.id, 40);
@@ -156,6 +157,22 @@ void main() {
       d = container.read(appProvider).documents.first;
       expect(d.status, DocStatus.paid);
       expect(d.balanceDue, closeTo(0, 0.0001));
+    });
+
+    test('recordPayment refuses a draft invoice', () {
+      final container = makeContainer();
+      final ctrl = container.read(appProvider.notifier);
+      final doc = ctrl.saveDocument(const InvoiceDocument(
+        id: '',
+        type: DocType.invoice,
+        number: 'INV-0001',
+        status: DocStatus.draft,
+        items: [LineItem(description: 'a', quantity: 1, unitPrice: 100)],
+      ));
+      ctrl.recordPayment(doc.id, 40);
+      final d = container.read(appProvider).documents.first;
+      expect(d.status, DocStatus.draft);
+      expect(d.amountPaid, 0);
     });
 
     test('estimate converts to invoice with new number and link', () {
