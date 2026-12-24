@@ -414,4 +414,9 @@ const Map<String, String> frStrings = {
   'proActiveSub': 'Documents illimités, sans filigrane, toutes les pubs supprimées.',
   'trialReminderTitle': 'Votre essai Pro se termine bientôt',
   'trialReminderBody': 'Votre essai gratuit se termine demain. Gérez-le dans votre compte store.',
+  // Rewarded ad: one extra invoice for watching a video.
+  'rewardedBonusTitle': 'Besoin d\u2019une facture en plus ?',
+  'rewardedBonusBody': 'Regardez une courte vidéo et obtenez 1 facture supplémentaire gratuite ce mois-ci.',
+  'rewardedBonusCta': 'Voir la vidéo, +1 facture',
+  'rewardedBonusDone': 'C\u2019est fait. Vous avez obtenu 1 facture supplémentaire gratuite ce mois-ci.',
 };

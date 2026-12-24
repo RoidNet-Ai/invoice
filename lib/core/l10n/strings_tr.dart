@@ -413,4 +413,9 @@ const Map<String, String> trStrings = {
   'trialReminderTitle': 'Pro denemeniz yakında bitiyor',
   'trialReminderBody':
       'Ücretsiz denemeniz yarın bitiyor. Mağaza hesabınızdan yönetebilirsiniz.',
+  // Rewarded ad: one extra invoice for watching a video.
+  'rewardedBonusTitle': 'Bir faturaya daha mı ihtiyacınız var?',
+  'rewardedBonusBody': 'Kısa bir video izleyin ve bu ay 1 ek ücretsiz fatura kazanın.',
+  'rewardedBonusCta': 'Video izle, +1 fatura',
+  'rewardedBonusDone': 'Tamam. Bu ay 1 ek ücretsiz fatura kazandınız.',
 };

@@ -415,4 +415,9 @@ const Map<String, String> ptStrings = {
   'trialReminderTitle': 'Seu teste Pro termina em breve',
   'trialReminderBody':
       'Seu teste gratuito termina amanhã. Gerencie na sua conta da loja.',
+  // Rewarded ad: one extra invoice for watching a video.
+  'rewardedBonusTitle': 'Precisa de mais uma fatura?',
+  'rewardedBonusBody': 'Assista a um vídeo curto e ganhe 1 fatura extra grátis este mês.',
+  'rewardedBonusCta': 'Ver vídeo, +1 fatura',
+  'rewardedBonusDone': 'Pronto. Você ganhou 1 fatura extra grátis este mês.',
 };

@@ -415,4 +415,9 @@ const Map<String, String> deStrings = {
   'trialReminderTitle': 'Dein Pro-Test endet bald',
   'trialReminderBody':
       'Dein Gratis-Test endet morgen. Verwalte ihn in deinem Store-Konto.',
+  // Rewarded ad: one extra invoice for watching a video.
+  'rewardedBonusTitle': 'Brauchst du noch eine Rechnung?',
+  'rewardedBonusBody': 'Sieh dir ein kurzes Video an und erhalte diesen Monat 1 zusätzliche Rechnung gratis.',
+  'rewardedBonusCta': 'Video ansehen, +1 Rechnung',
+  'rewardedBonusDone': 'Fertig. Du hast diesen Monat 1 zusätzliche Rechnung gratis erhalten.',
 };

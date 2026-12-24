@@ -412,4 +412,9 @@ const Map<String, String> esStrings = {
   'proActiveSub': 'Documentos ilimitados, sin marca de agua, todos los anuncios eliminados.',
   'trialReminderTitle': 'Tu prueba Pro termina pronto',
   'trialReminderBody': 'Tu prueba gratuita termina mañana. Gestiónala en tu cuenta de la tienda.',
+  // Rewarded ad: one extra invoice for watching a video.
+  'rewardedBonusTitle': '¿Necesitas otra factura?',
+  'rewardedBonusBody': 'Mira un vídeo corto y consigue 1 factura extra gratis este mes.',
+  'rewardedBonusCta': 'Ver vídeo, +1 factura',
+  'rewardedBonusDone': 'Listo. Has conseguido 1 factura extra gratis este mes.',
 };
