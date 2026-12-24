@@ -1,0 +1,310 @@
+{
+ "en-US": [
+  {
+   "capture": "reports",
+   "pill": "INVOICE MAKER",
+   "headline": "Invoices At A Glance",
+   "sub": "Paid, overdue and outstanding"
+  },
+  {
+   "capture": "editor",
+   "pill": "INVOICE GENERATOR",
+   "headline": "Create Invoices Fast",
+   "sub": "Client, items and tax in one form"
+  },
+  {
+   "capture": "detail",
+   "pill": "PDF INVOICE",
+   "headline": "Share As PDF",
+   "sub": "Send it in a tap"
+  },
+  {
+   "capture": "clients",
+   "pill": "CLIENT LIST",
+   "headline": "Keep Your Clients",
+   "sub": "Contacts and balances"
+  },
+  {
+   "capture": "items",
+   "pill": "PRODUCTS & SERVICES",
+   "headline": "Reuse Your Services",
+   "sub": "Add them in one tap"
+  },
+  {
+   "capture": "recurring",
+   "pill": "AUTO INVOICES",
+   "headline": "Recurring Invoices",
+   "sub": "Repeat every month"
+  },
+  {
+   "capture": "documents",
+   "pill": "DOCUMENTS",
+   "headline": "Estimates And Receipts",
+   "sub": "Search all in one place"
+  }
+ ],
+ "ar": [
+  {
+   "capture": "reports",
+   "pill": "صانع الفواتير",
+   "headline": "فواتيرك في نظرة",
+   "sub": "المدفوع والمتأخر والمستحق"
+  },
+  {
+   "capture": "editor",
+   "pill": "منشئ الفواتير",
+   "headline": "أنشئ فاتورة بسرعة",
+   "sub": "العميل والبنود والضريبة في نموذج"
+  },
+  {
+   "capture": "detail",
+   "pill": "فاتورة PDF",
+   "headline": "شارك الفاتورة PDF",
+   "sub": "أرسلها بلمسة"
+  },
+  {
+   "capture": "clients",
+   "pill": "قائمة العملاء",
+   "headline": "عملاؤك في مكان واحد",
+   "sub": "جهات الاتصال والأرصدة"
+  },
+  {
+   "capture": "items",
+   "pill": "المنتجات والخدمات",
+   "headline": "أعد استخدام خدماتك",
+   "sub": "أضفها بلمسة"
+  },
+  {
+   "capture": "recurring",
+   "pill": "فواتير تلقائية",
+   "headline": "فواتير متكررة",
+   "sub": "كررها كل شهر"
+  },
+  {
+   "capture": "documents",
+   "pill": "المستندات",
+   "headline": "عروض أسعار وإيصالات",
+   "sub": "ابحث في كل شيء"
+  }
+ ],
+ "de-DE": [
+  {
+   "capture": "reports",
+   "pill": "RECHNUNG ERSTELLEN",
+   "headline": "Rechnungen Im Überblick",
+   "sub": "Bezahlt, überfällig, offen"
+  },
+  {
+   "capture": "editor",
+   "pill": "RECHNUNGSPROGRAMM",
+   "headline": "Rechnung In Sekunden",
+   "sub": "Kunde, Positionen und Steuer"
+  },
+  {
+   "capture": "detail",
+   "pill": "PDF-RECHNUNG",
+   "headline": "Als PDF Teilen",
+   "sub": "Mit einem Tipp senden"
+  },
+  {
+   "capture": "clients",
+   "pill": "KUNDENLISTE",
+   "headline": "Deine Kunden Griffbereit",
+   "sub": "Kontakte und Salden"
+  },
+  {
+   "capture": "items",
+   "pill": "PRODUKTE & LEISTUNGEN",
+   "headline": "Leistungen Wiederverwenden",
+   "sub": "Mit einem Tipp hinzufügen"
+  },
+  {
+   "capture": "recurring",
+   "pill": "AUTO-RECHNUNGEN",
+   "headline": "Wiederkehrende Rechnungen",
+   "sub": "Jeden Monat wiederholen"
+  },
+  {
+   "capture": "documents",
+   "pill": "DOKUMENTE",
+   "headline": "Angebote Und Belege",
+   "sub": "Alles an einem Ort suchen"
+  }
+ ],
+ "es-ES": [
+  {
+   "capture": "reports",
+   "pill": "CREAR FACTURAS",
+   "headline": "Tus Facturas De Un Vistazo",
+   "sub": "Pagadas, vencidas y pendientes"
+  },
+  {
+   "capture": "editor",
+   "pill": "GENERADOR DE FACTURAS",
+   "headline": "Crea Facturas Rápido",
+   "sub": "Cliente, artículos e impuesto"
+  },
+  {
+   "capture": "detail",
+   "pill": "FACTURA PDF",
+   "headline": "Compártela En PDF",
+   "sub": "Envíala con un toque"
+  },
+  {
+   "capture": "clients",
+   "pill": "LISTA DE CLIENTES",
+   "headline": "Tus Clientes A Mano",
+   "sub": "Contactos y saldos"
+  },
+  {
+   "capture": "items",
+   "pill": "PRODUCTOS Y SERVICIOS",
+   "headline": "Reutiliza Tus Servicios",
+   "sub": "Añádelos con un toque"
+  },
+  {
+   "capture": "recurring",
+   "pill": "FACTURAS AUTOMÁTICAS",
+   "headline": "Facturas Recurrentes",
+   "sub": "Repite cada mes"
+  },
+  {
+   "capture": "documents",
+   "pill": "DOCUMENTOS",
+   "headline": "Presupuestos Y Recibos",
+   "sub": "Busca todo en un lugar"
+  }
+ ],
+ "fr-FR": [
+  {
+   "capture": "reports",
+   "pill": "CRÉER UNE FACTURE",
+   "headline": "Tes Factures En Un Clin",
+   "sub": "Payées, en retard, en attente"
+  },
+  {
+   "capture": "editor",
+   "pill": "GÉNÉRATEUR DE FACTURES",
+   "headline": "Crée Une Facture Vite",
+   "sub": "Client, articles et taxe"
+  },
+  {
+   "capture": "detail",
+   "pill": "FACTURE PDF",
+   "headline": "Partage En PDF",
+   "sub": "Envoie-la en un geste"
+  },
+  {
+   "capture": "clients",
+   "pill": "LISTE DE CLIENTS",
+   "headline": "Tes Clients À Portée",
+   "sub": "Contacts et soldes"
+  },
+  {
+   "capture": "items",
+   "pill": "PRODUITS ET SERVICES",
+   "headline": "Réutilise Tes Services",
+   "sub": "Ajoute-les en un geste"
+  },
+  {
+   "capture": "recurring",
+   "pill": "FACTURES AUTO",
+   "headline": "Factures Récurrentes",
+   "sub": "Répète chaque mois"
+  },
+  {
+   "capture": "documents",
+   "pill": "DOCUMENTS",
+   "headline": "Devis Et Reçus",
+   "sub": "Cherche tout au même endroit"
+  }
+ ],
+ "pt-BR": [
+  {
+   "capture": "reports",
+   "pill": "CRIAR FATURAS",
+   "headline": "Suas Faturas Num Relance",
+   "sub": "Pagas, vencidas e pendentes"
+  },
+  {
+   "capture": "editor",
+   "pill": "GERADOR DE FATURAS",
+   "headline": "Crie Faturas Rápido",
+   "sub": "Cliente, itens e imposto"
+  },
+  {
+   "capture": "detail",
+   "pill": "FATURA EM PDF",
+   "headline": "Compartilhe Em PDF",
+   "sub": "Envie com um toque"
+  },
+  {
+   "capture": "clients",
+   "pill": "LISTA DE CLIENTES",
+   "headline": "Seus Clientes À Mão",
+   "sub": "Contatos e saldos"
+  },
+  {
+   "capture": "items",
+   "pill": "PRODUTOS E SERVIÇOS",
+   "headline": "Reutilize Seus Serviços",
+   "sub": "Adicione com um toque"
+  },
+  {
+   "capture": "recurring",
+   "pill": "FATURAS AUTOMÁTICAS",
+   "headline": "Faturas Recorrentes",
+   "sub": "Repita todo mês"
+  },
+  {
+   "capture": "documents",
+   "pill": "DOCUMENTOS",
+   "headline": "Orçamentos E Recibos",
+   "sub": "Busque tudo em um lugar"
+  }
+ ],
+ "tr-TR": [
+  {
+   "capture": "reports",
+   "pill": "FATURA OLUŞTUR",
+   "headline": "Faturalar Tek Bakışta",
+   "sub": "Ödenen, geciken, bekleyen"
+  },
+  {
+   "capture": "editor",
+   "pill": "FATURA PROGRAMI",
+   "headline": "Hızlı Fatura Oluştur",
+   "sub": "Müşteri, kalem ve vergi tek formda"
+  },
+  {
+   "capture": "detail",
+   "pill": "PDF FATURA",
+   "headline": "PDF Olarak Paylaş",
+   "sub": "Tek dokunuşla gönder"
+  },
+  {
+   "capture": "clients",
+   "pill": "MÜŞTERİ LİSTESİ",
+   "headline": "Müşterilerin Elinin Altında",
+   "sub": "Kişiler ve bakiyeler"
+  },
+  {
+   "capture": "items",
+   "pill": "ÜRÜN VE HİZMET",
+   "headline": "Hizmetlerini Tekrar Kullan",
+   "sub": "Tek dokunuşla ekle"
+  },
+  {
+   "capture": "recurring",
+   "pill": "OTOMATİK FATURA",
+   "headline": "Tekrarlayan Faturalar",
+   "sub": "Her ay yinele"
+  },
+  {
+   "capture": "documents",
+   "pill": "BELGELER",
+   "headline": "Teklif ve Makbuzlar",
+   "sub": "Hepsinde arama yap"
+  }
+ ]
+}
