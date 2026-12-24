@@ -25,16 +25,10 @@
    "sub": "Contacts and balances"
   },
   {
-   "capture": "items",
-   "pill": "PRODUCTS & SERVICES",
-   "headline": "Reuse Your Services",
-   "sub": "Add them in one tap"
-  },
-  {
-   "capture": "recurring",
-   "pill": "AUTO INVOICES",
-   "headline": "Recurring Invoices",
-   "sub": "Repeat every month"
+   "pill": "SETTINGS",
+   "headline": "Set It Up Your Way",
+   "sub": "Currency, tax and PDF style",
+   "capture": "settings"
   },
   {
    "capture": "documents",
@@ -69,16 +63,10 @@
    "sub": "جهات الاتصال والأرصدة"
   },
   {
-   "capture": "items",
-   "pill": "المنتجات والخدمات",
-   "headline": "أعد استخدام خدماتك",
-   "sub": "أضفها بلمسة"
-  },
-  {
-   "capture": "recurring",
-   "pill": "فواتير تلقائية",
-   "headline": "فواتير متكررة",
-   "sub": "كررها كل شهر"
+   "pill": "الإعدادات",
+   "headline": "اضبطه على طريقتك",
+   "sub": "العملة والضريبة وشكل PDF",
+   "capture": "settings"
   },
   {
    "capture": "documents",
@@ -113,16 +101,10 @@
    "sub": "Kontakte und Salden"
   },
   {
-   "capture": "items",
-   "pill": "PRODUKTE & LEISTUNGEN",
-   "headline": "Leistungen Wiederverwenden",
-   "sub": "Mit einem Tipp hinzufügen"
-  },
-  {
-   "capture": "recurring",
-   "pill": "AUTO-RECHNUNGEN",
-   "headline": "Wiederkehrende Rechnungen",
-   "sub": "Jeden Monat wiederholen"
+   "pill": "EINSTELLUNGEN",
+   "headline": "So Wie Du Es Brauchst",
+   "sub": "Währung, Steuer und PDF-Stil",
+   "capture": "settings"
   },
   {
    "capture": "documents",
@@ -157,16 +139,10 @@
    "sub": "Contactos y saldos"
   },
   {
-   "capture": "items",
-   "pill": "PRODUCTOS Y SERVICIOS",
-   "headline": "Reutiliza Tus Servicios",
-   "sub": "Añádelos con un toque"
-  },
-  {
-   "capture": "recurring",
-   "pill": "FACTURAS AUTOMÁTICAS",
-   "headline": "Facturas Recurrentes",
-   "sub": "Repite cada mes"
+   "pill": "AJUSTES",
+   "headline": "A Tu Manera",
+   "sub": "Moneda, impuesto y estilo PDF",
+   "capture": "settings"
   },
   {
    "capture": "documents",
@@ -201,16 +177,10 @@
    "sub": "Contacts et soldes"
   },
   {
-   "capture": "items",
-   "pill": "PRODUITS ET SERVICES",
-   "headline": "Réutilise Tes Services",
-   "sub": "Ajoute-les en un geste"
-  },
-  {
-   "capture": "recurring",
-   "pill": "FACTURES AUTO",
-   "headline": "Factures Récurrentes",
-   "sub": "Répète chaque mois"
+   "pill": "RÉGLAGES",
+   "headline": "Comme Tu Veux",
+   "sub": "Devise, taxe et style PDF",
+   "capture": "settings"
   },
   {
    "capture": "documents",
@@ -245,16 +215,10 @@
    "sub": "Contatos e saldos"
   },
   {
-   "capture": "items",
-   "pill": "PRODUTOS E SERVIÇOS",
-   "headline": "Reutilize Seus Serviços",
-   "sub": "Adicione com um toque"
-  },
-  {
-   "capture": "recurring",
-   "pill": "FATURAS AUTOMÁTICAS",
-   "headline": "Faturas Recorrentes",
-   "sub": "Repita todo mês"
+   "pill": "AJUSTES",
+   "headline": "Do Seu Jeito",
+   "sub": "Moeda, imposto e estilo PDF",
+   "capture": "settings"
   },
   {
    "capture": "documents",
@@ -289,16 +253,10 @@
    "sub": "Kişiler ve bakiyeler"
   },
   {
-   "capture": "items",
-   "pill": "ÜRÜN VE HİZMET",
-   "headline": "Hizmetlerini Tekrar Kullan",
-   "sub": "Tek dokunuşla ekle"
-  },
-  {
-   "capture": "recurring",
-   "pill": "OTOMATİK FATURA",
-   "headline": "Tekrarlayan Faturalar",
-   "sub": "Her ay yinele"
+   "pill": "AYARLAR",
+   "headline": "Kendi Tarzında",
+   "sub": "Para birimi, vergi ve PDF stili",
+   "capture": "settings"
   },
   {
    "capture": "documents",
