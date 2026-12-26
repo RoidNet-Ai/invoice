@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'format.dart';
 
 /// Currency metadata: ISO code, symbol and localized display name.
 class CurrencyInfo {
@@ -227,10 +228,9 @@ String formatMoney(double amount, String currencyCode, String languageCode) {
   // English; the other locales keep their own grouping and decimal marks,
   // which are Latin digits already.
   final locale = languageCode == 'ar' ? 'en' : languageCode;
-  final number = NumberFormat('#,##0.00', locale);
   final formatted = info.decimals == 2
-      ? number.format(amount)
-      : NumberFormat('#,##0.${'0' * info.decimals}', locale).format(amount);
+      ? formatNumberIn(amount, locale, pattern: '#,##0.00')
+      : formatNumberIn(amount, locale, pattern: '#,##0.${'0' * info.decimals}');
   if (languageCode == 'ar') return '$formatted\u00A0${info.symbol}';
   final ascii = info.symbol.codeUnits.every((u) => u < 128);
   return ascii ? '${info.symbol}$formatted' : '${info.code} $formatted';
@@ -241,7 +241,7 @@ String formatMoney(double amount, String currencyCode, String languageCode) {
 /// a Turkish field reads 4500,00 and an English one 4500.00. Latin digits.
 String formatMoneyField(double amount, String languageCode) {
   final locale = languageCode == 'ar' ? 'en' : languageCode;
-  return NumberFormat('0.00', locale).format(amount);
+  return formatNumberIn(amount, locale, pattern: '0.00');
 }
 
 /// Plain money text: the same symbol placement as [formatMoney] but no
@@ -271,7 +271,7 @@ String formatMoneyCompact(
   final locale = languageCode == 'ar' ? 'en' : languageCode;
   final hasFraction = amount != amount.roundToDouble();
   final pattern = info.decimals == 0 || !hasFraction ? '#,##0' : '#,##0.00';
-  final formatted = NumberFormat(pattern, locale).format(amount);
+  final formatted = formatNumberIn(amount, locale, pattern: pattern);
   if (languageCode == 'ar') return '$formatted\u00A0${info.symbol}';
   final ascii = info.symbol.codeUnits.every((u) => u < 128);
   return ascii ? '${info.symbol}$formatted' : '${info.code} $formatted';
@@ -288,7 +288,7 @@ String formatDate(String key, String languageCode) {
     // month names are long enough to wrap a date chip onto two lines, so it
     // uses the numeric form Brazilians read every day.
     final formatted = languageCode == 'pt'
-        ? DateFormat('dd/MM/yyyy').format(d)
+        ? formatFixed(d, 'dd/MM/yyyy')
         : DateFormat.yMMMd(
             locales.contains(languageCode) ? languageCode : 'en',
           ).format(d);
