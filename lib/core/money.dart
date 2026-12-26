@@ -289,9 +289,11 @@ String formatDate(String key, String languageCode) {
     // uses the numeric form Brazilians read every day.
     final formatted = languageCode == 'pt'
         ? formatFixed(d, 'dd/MM/yyyy')
-        : DateFormat.yMMMd(
+        : formatSkeleton(
+            d,
             locales.contains(languageCode) ? languageCode : 'en',
-          ).format(d);
+            'yMMMd',
+          );
     return formatted.replaceAllMapped(
       RegExp(r'[\u0660-\u0669\u06F0-\u06F9]'),
       (m) {
