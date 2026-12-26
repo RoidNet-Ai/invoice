@@ -141,8 +141,18 @@ void main() {
       await after(tester);
       await tester.pumpAndSettle();
     }
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('$dir/${name}_$locale.png'));
+    // test/goldens/ is gitignored: the captures are build output, not source,
+    // so a fresh clone has no set to compare against. This used to fail the
+    // run with "Could not be compared against non-existent file", which reads
+    // as a broken app and is not one - say what is actually missing instead.
+    final golden = File('$dir/${name}_$locale.png');
+    if (!golden.existsSync()) {
+      markTestSkipped(
+          'no committed golden set at $dir - test/goldens is gitignored; '
+          'run with --update-goldens to create it');
+      return;
+    }
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile(golden.path));
   }
 
   const locales = ['en', 'ar', 'tr', 'es', 'de', 'fr', 'pt'];
